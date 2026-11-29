@@ -7,6 +7,8 @@ import type { AppData } from "@/utils/serverData";
 import { setSession } from "@/utils/session";
 import { ReactNode, useEffect, useLayoutEffect, useState } from "react";
 import Loading from "@/app/loading";
+import { parseSetCookie, REFRESH_COOKIE } from "@/utils/authCookies";
+import jsCookie from "js-cookie";
 
 /**
  * Puts what the server loaded into the stores, then shows the chat page:
@@ -26,15 +28,28 @@ export function ChatStoreProvider({
   children,
   accessToken,
   initial,
+  refreshNew,
 }: Readonly<{
   children: ReactNode;
   accessToken: string | null;
   initial: AppData | null;
+  refreshNew?: string;
 }>) {
   const [ready, setReady] = useState(false);
   const [failure, setFailure] = useState<unknown>();
 
   useLayoutEffect(() => {
+    if (refreshNew) {
+      void fetch("/token", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          token: refreshNew,
+        }),
+      });
+    }
     if (ready) return;
     if (accessToken) useAuthStore.getState().setAccessToken(accessToken);
     if (!initial) return;
@@ -46,7 +61,7 @@ export function ChatStoreProvider({
     });
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the page must not render before the stores are filled
     setReady(true);
-  }, [ready, accessToken, initial]);
+  }, [ready, accessToken, initial, refreshNew]);
 
   useEffect(() => {
     // The server did the work, or it already has been done.

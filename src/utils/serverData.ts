@@ -32,9 +32,9 @@ async function get<T>(path: string, accessToken: string): Promise<T> {
  * @throws {SessionExpired} when the API says the token is no good
  * @throws {Error} for anything else (the API being down, say): the browser can load it itself
  */
-export async function loadAppData(accessToken: string): Promise<AppData> {
-  const [user, chats] = await Promise.all([get<ApiUser>("/v1/me", accessToken), get<Chats>("/v1/chats", accessToken)]);
+export async function loadAppData(accessToken: string): Promise<Omit<AppData, "user">> {
+  const chats = await get<Chats>("/v1/chats", accessToken);
   const chatId = setSession(chats);
   const chat = await get<fullChat>(`/v1/chats/${encodeURIComponent(chatId)}`, accessToken);
-  return { user, chats, chatId, messages: chat.messages };
+  return { chats, chatId, messages: chat.messages };
 }

@@ -33,10 +33,11 @@ export interface ApiUser {
 }
 
 /** What sign-in and renewal answer. The refresh token is never in it: that stays in its cookie. */
-interface AuthResult {
+export interface AuthResult {
   accessToken: string;
   expiresIn: number;
   user: ApiUser;
+  refreshToken: string;
 }
 
 /** A failed API call. `code` is the API's machine-readable reason, when it gave one. */
