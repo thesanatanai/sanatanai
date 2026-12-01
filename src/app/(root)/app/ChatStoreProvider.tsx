@@ -2,21 +2,29 @@
 import { useAppStore } from "@/stores/appStore";
 import { useAuthStore } from "@/stores/authStore";
 import { useChatStore, withIndexes } from "@/stores/chatStore";
-import { getChat, listChats } from "@/utils/api";
-import type { AppData } from "@/utils/serverData";
+import { ensureAccessToken, getChat, listChats, type ApiUser } from "@/utils/api";
 import { setSession } from "@/utils/session";
 import { ReactNode, useEffect, useLayoutEffect, useState } from "react";
 import Loading from "@/app/loading";
-import { parseSetCookie, REFRESH_COOKIE } from "@/utils/authCookies";
-import jsCookie from "js-cookie";
+
+/** What the chat page needs at first paint. */
+export interface AppData {
+  user: ApiUser;
+  chats: Chats;
+  /** The most recent chat, which opens first. */
+  chatId: string;
+  /** Its messages, as the API stores them (without positions). */
+  messages: ChatHistory;
+}
 
 /**
- * Puts what the server loaded into the stores, then shows the chat page:
+ * Puts the chat page's data into the stores, then shows the chat page:
  * the access token goes into the in-memory auth store, the user into the app store,
  * the chats and the latest chat into the chat store.
  *
- * When the server could not load the data (`initial` is null, for example because it
- * could not reach the API) the browser loads the same things itself.
+ * The access token only ever lives in the browser's memory, so a freshly loaded page has none:
+ * the browser gets one from the API with the refresh cookie, then loads the data itself
+ * (`initial` is null). `accessToken` and `initial` are for a caller that already holds both.
  *
  * Only the first values are used. After that the stores are the source of truth, and they
  * keep their state while Next.js hides the page and shows it again.
@@ -28,28 +36,15 @@ export function ChatStoreProvider({
   children,
   accessToken,
   initial,
-  refreshNew,
 }: Readonly<{
   children: ReactNode;
   accessToken: string | null;
   initial: AppData | null;
-  refreshNew?: string;
 }>) {
   const [ready, setReady] = useState(false);
   const [failure, setFailure] = useState<unknown>();
 
   useLayoutEffect(() => {
-    if (refreshNew) {
-      void fetch("/token", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-        },
-        body: JSON.stringify({
-          token: refreshNew,
-        }),
-      });
-    }
     if (ready) return;
     if (accessToken) useAuthStore.getState().setAccessToken(accessToken);
     if (!initial) return;
@@ -61,7 +56,7 @@ export function ChatStoreProvider({
     });
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the page must not render before the stores are filled
     setReady(true);
-  }, [ready, accessToken, initial, refreshNew]);
+  }, [ready, accessToken, initial]);
 
   useEffect(() => {
     // The server did the work, or it already has been done.
@@ -69,6 +64,7 @@ export function ChatStoreProvider({
     let cancelled = false;
     async function load() {
       try {
+        await ensureAccessToken();
         await useAppStore.getState().loadProfile();
         const chats = await listChats();
         const id = setSession(chats);

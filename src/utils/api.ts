@@ -7,9 +7,10 @@ export { API_URL };
 /**
  * Client for the Sanatan AI API (the separate `sanatanai-api` service).
  *
- * - The **access token** is kept in memory only (see {@link useAuthStore}). The site's server
- *   reads it from its cookie when it renders the page and passes it down. Calls send it as
- *   `Authorization: Bearer`, without cookies, so they cannot be forged from another site.
+ * - The **access token** is kept in memory only (see {@link useAuthStore}): never in a cookie,
+ *   `localStorage` or `sessionStorage`. A page that has just loaded gets one with
+ *   {@link ensureAccessToken}. Calls send it as `Authorization: Bearer`, without cookies, so
+ *   they cannot be forged from another site.
  * - The **refresh token** is in an HttpOnly cookie that scripts cannot read. Only sign-in,
  *   renewal and sign-out send cookies (`credentials: "include"`); renewal has no body.
  * - When the API answers 401 the access token has ended: the session is renewed once for all
@@ -37,7 +38,6 @@ export interface AuthResult {
   accessToken: string;
   expiresIn: number;
   user: ApiUser;
-  refreshToken: string;
 }
 
 /** A failed API call. `code` is the API's machine-readable reason, when it gave one. */
@@ -141,6 +141,16 @@ async function spendRefreshToken(): Promise<void> {
 
 function keep(result: AuthResult) {
   useAuthStore.getState().setAccessToken(result.accessToken);
+}
+
+/**
+ * Makes sure the page holds an access token. A page that was just loaded has none, because the
+ * token only lives in memory, so the session is renewed with the refresh cookie first, instead of
+ * making a call that is bound to answer 401.
+ * @throws {ApiError} When the session could not be renewed (a refused session sends the user to sign-in)
+ */
+export async function ensureAccessToken(): Promise<void> {
+  if (!getAccessToken()) await refresh();
 }
 
 /**

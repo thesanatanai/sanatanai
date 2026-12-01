@@ -26,7 +26,7 @@ Sanatan AI API
   └─ stores users and chats in MongoDB (or an in-memory store for local development)
 ```
 
-The API sets HttpOnly access and refresh cookies during browser sign-in. The site reads the access cookie on the server and keeps the access token in memory in the browser; it is not saved in `localStorage`. The site's proxy renews an expired access token before rendering `/app`. Browser API calls use bearer authorization, and replies stream as server-sent events.
+The API sets one HttpOnly cookie, the refresh token, during browser sign-in. The access token is never a cookie: the browser keeps it in memory only (not in `localStorage`, `sessionStorage` or a cookie) and gets a fresh one with a bodiless `POST /v1/auth/refresh` whenever a page loads. Only the browser spends the refresh token, because a refresh token works once and only the browser can store the next one together with the answer. The site's proxy just reads the refresh cookie to choose between the sign-in page and the app. Browser API calls use bearer authorization, and replies stream as server-sent events.
 
 The API is maintained and deployed separately. Its endpoints, environment variables, storage, and deployment instructions are documented in the [API repository](https://github.com/thesanatanai/sanatanai-api).
 

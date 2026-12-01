@@ -3,8 +3,8 @@ import { create } from "zustand";
 interface AuthState {
   /**
    * The API access token. It lives only here, in the page's memory: never in
-   * localStorage, sessionStorage or a cookie the page can read. The server hands it
-   * over when it renders the page, and a renewal replaces it. A reload starts again from the server.
+   * localStorage, sessionStorage or a cookie. A renewal with the refresh cookie replaces it,
+   * and a reload starts again with none, so the page renews first.
    */
   accessToken: string | null;
   setAccessToken: (token: string | null) => void;

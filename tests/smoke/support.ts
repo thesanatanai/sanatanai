@@ -27,14 +27,4 @@ export const locationOf = (response: Response) => {
   return url.pathname + url.search;
 };
 
-const base64url = (value: unknown) => Buffer.from(JSON.stringify(value)).toString("base64url");
-
-/**
- * An access-token cookie as the API sets it, but signed with nothing. The site holds no
- * signing secret, so its proxy can only read the expiry; the API is what verifies.
- * @param expiresInSeconds Negative for a token that has already ended
- */
-export const accessCookie = (expiresInSeconds = 900) =>
-  `access_token=${base64url({ alg: "HS256", typ: "JWT" })}.${base64url({ sub: "smoke-user", exp: Math.floor(Date.now() / 1000) + expiresInSeconds })}.not-a-real-signature`;
-
 export const refreshCookie = () => "refresh_token=opaque-refresh-token-value-0123456789";

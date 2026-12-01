@@ -18,13 +18,14 @@ const user = { id: "u1", name: "Shivam", email: "s@example.com", picture: "me.pn
 /** The API with one chat list and one chat. */
 const stubApi = () =>
   fakeApi({
+    // A page that was just loaded has no access token: the browser gets one with the refresh cookie.
+    "POST /v1/auth/refresh": { accessToken: "renewed-access", expiresIn: 900, user },
     "GET /v1/me": user,
     "GET /v1/chats": chats,
     "GET /v1/chats/c1": { id: "c1", title: "One", timestamp: 1, messages: stored },
   });
 
 beforeEach(() => {
-  signIn();
   stubApi();
 });
 
@@ -57,8 +58,34 @@ describe("ChatStoreProvider when the browser has to load the data itself (the se
     expect(store()).toMatchObject({ isDeep: false, settingsOpen: false, historyLoading: false, btnMessage: false });
   });
 
+  it("gets its access token from the refresh cookie first, keeps it in memory only, and uses it for every call", async () => {
+    const { calls } = stubApi();
+    await mount();
+    expect(calls[0]).toMatchObject({ method: "POST", path: "/v1/auth/refresh", credentials: "include", body: undefined });
+    expect(useAuthStore.getState().accessToken).toBe("renewed-access");
+    for (const call of calls.slice(1)) expect(call.headers.authorization).toBe("Bearer renewed-access");
+    const stored = [localStorage, sessionStorage].flatMap((area) => Object.values(area));
+    expect(stored.join("\n")).not.toContain("renewed-access");
+    expect(document.cookie).not.toContain("renewed-access");
+  });
+
+  it("renews only once, not once per call", async () => {
+    const { calls } = stubApi();
+    await mount();
+    expect(calls.filter((call) => call.path === "/v1/auth/refresh")).toHaveLength(1);
+  });
+
+  it("does not renew when the page already holds a token", async () => {
+    const { calls } = stubApi();
+    signIn("already-here");
+    await mount();
+    expect(calls.some((call) => call.path === "/v1/auth/refresh")).toBe(false);
+    expect(calls[0].headers.authorization).toBe("Bearer already-here");
+  });
+
   it("opens the most recently used chat", async () => {
     fakeApi({
+      "POST /v1/auth/refresh": { accessToken: "renewed-access", expiresIn: 900, user },
       "GET /v1/me": user,
       "GET /v1/chats": [chat("old", 1), chat("new", 50), chat("mid", 20)],
       "GET /v1/chats/new": { id: "new", title: "new", timestamp: 50, messages: stored },
@@ -71,6 +98,7 @@ describe("ChatStoreProvider when the browser has to load the data itself (the se
     let release!: () => void;
     const gate = new Promise<void>((resolve) => (release = resolve));
     fakeApi({
+      "POST /v1/auth/refresh": { accessToken: "renewed-access", expiresIn: 900, user },
       "GET /v1/me": user,
       "GET /v1/chats": async () => {
         await gate;
@@ -141,7 +169,11 @@ describe("ChatStoreProvider when the browser has to load the data itself (the se
 
   it("hands a failure to the error screen instead of showing an empty chat", async () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
-    fakeApi({ "GET /v1/me": user, "GET /v1/chats": () => json({ error: "Down", code: "internal" }, { status: 500 }) });
+    fakeApi({
+      "POST /v1/auth/refresh": { accessToken: "renewed-access", expiresIn: 900, user },
+      "GET /v1/me": user,
+      "GET /v1/chats": () => json({ error: "Down", code: "internal" }, { status: 500 }),
+    });
     render(
       <Catcher>
         <ChatStoreProvider accessToken={null} initial={null}>
@@ -268,6 +300,7 @@ describe("chat store: setters", () => {
 
 describe("chat store: switching chats", () => {
   beforeEach(() => {
+    signIn();
     useChatStore.setState({ chats: [chat("c1", 1, "One"), chat("c2", 2, "old")], currentSessionId: "c1", chatHistory: messages });
   });
 

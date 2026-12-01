@@ -1,21 +1,19 @@
 import { NextRequest, NextResponse } from "next/server";
 import { hasSession } from "@/utils/authCookies";
 
-
-/** Renews the session with the refresh cookie, as the browser would, and collects the cookies the API sets. */
-
-
 /**
- * Sends visitors to the right place using the session cookies the API sets, and keeps the
- * session fresh for the chat page: the server renders it with the access token from the cookie,
- * so a token that has ended is renewed here first, and the new cookies go to the browser and to the page.
+ * Sends visitors to the right place using the refresh cookie the API sets: visitors without a
+ * session go from `/app` to sign-in, and signed-in visitors go from `/`, `/hi` and `/welcome` to the app.
  *
- * The cookies are only looked at, never trusted: the API enforces every real request.
+ * It never renews a session. A refresh token works once, and the new one has to reach the browser
+ * together with the answer, which only the browser can guarantee: the page asks the API itself
+ * (see `ensureAccessToken` in `utils/api.ts`) and keeps the access token in memory.
+ *
+ * The cookie is only looked at, never trusted: the API enforces every real request.
  */
 export function proxy(req: NextRequest) {
   const { pathname, searchParams } = req.nextUrl;
-  const get = (name: string) => req.cookies.get(name)?.value;
-  const signedIn = hasSession(get);
+  const signedIn = hasSession((name) => req.cookies.get(name)?.value);
 
   if (pathname.startsWith("/app")) {
     if (!signedIn) return NextResponse.redirect(new URL("/welcome?logout=true", req.url));
