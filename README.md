@@ -1,9 +1,9 @@
-![Sanatan AI logo](public/logo.png)
+<p align="center"><img alt="Sanatan AI logo" src="public/logo.png" width="200"></p>
 
-# Sanatan AI
+<h1 align="center">Sanatan AI</h1>
 
-**The Soul of Intelligence**\
-A bilingual (English and हिन्दी), dharma-focused conversational AI.
+<h2 align="center">The Soul of Intelligence</h2>
+<p align="center">A bilingual (English and हिन्दी), dharma-focused conversational AI.</p>
 
 [Run it locally](#run-it-locally) · [How it works](#how-it-works) · [Sign-in and navigation](#sign-in-and-navigation) · [Configuration](#configuration) · [Layout](#project-layout) · [Tests](#tests-and-checks) · [Deployment](#deployment) · [Desktop](#desktop-companion)
 
