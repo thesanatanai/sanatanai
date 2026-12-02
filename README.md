@@ -5,11 +5,40 @@
 <h2 align="center">The Soul of Intelligence</h2>
 <p align="center">A bilingual (English and हिन्दी), dharma-focused conversational AI.</p>
 
-[Run it locally](#run-it-locally) · [How it works](#how-it-works) · [Sign-in and navigation](#sign-in-and-navigation) · [Configuration](#configuration) · [Layout](#project-layout) · [Tests](#tests-and-checks) · [Deployment](#deployment) · [Desktop](#desktop-companion)
+<div align="center">
 
-![Next.js 16](https://img.shields.io/badge/Next.js-16-black) ![React 19](https://img.shields.io/badge/React-19-149eca) ![TypeScript](https://img.shields.io/badge/TypeScript-strict-3178c6) ![Node 20.9 or newer](https://img.shields.io/badge/node-%E2%89%A5%2020.9-339933) ![pnpm](https://img.shields.io/badge/pnpm-enforced-f69220) ![Version 2.4.4](https://img.shields.io/badge/version-2.4.4-blue) [![CodeQL](https://github.com/thesanatanai/sanatanai/actions/workflows/codeql.yml/badge.svg)](https://github.com/thesanatanai/sanatanai/actions/workflows/codeql.yml) ![License MIT](https://img.shields.io/badge/license-MIT-green)
+<p>
+  <a href="#how-it-works">How it works</a> ·
+  <a href="#sign-in-and-navigation">Sign-in and navigation</a> ·
+  <a href="#configuration">Configuration</a> ·
+  <a href="#project-layout">Layout</a> ·
+  <a href="#tests-and-checks">Tests</a> ·
+  <a href="#deployment">Deployment</a> ·
+  <a href="#desktop-companion">Desktop</a>
+</p>
 
-[**Live site**](https://sanatan.shivam.click) · [API repository](https://github.com/thesanatanai/sanatanai-api) · [Sanatan Calendar](https://calendar.shivam.click) · [Bhagavad Gita](https://shivamsharma999.github.io/gita) · [Changelog](CHANGELOG.md)
+<p>
+  <img src="https://img.shields.io/badge/Next.js-16-black" alt="Next.js 16">
+  <img src="https://img.shields.io/badge/React-19-149eca" alt="React 19">
+  <img src="https://img.shields.io/badge/TypeScript-strict-3178c6" alt="TypeScript strict">
+  <img src="https://img.shields.io/badge/node-%E2%89%A5%2020.9-339933" alt="Node 20.9 or newer">
+  <img src="https://img.shields.io/badge/pnpm-enforced-f69220" alt="pnpm enforced">
+  <img src="https://img.shields.io/badge/version-2.4.4-blue" alt="Version 2.4.4">
+  <a href="https://github.com/thesanatanai/sanatanai/actions/workflows/codeql.yml">
+    <img src="https://github.com/thesanatanai/sanatanai/actions/workflows/codeql.yml/badge.svg" alt="CodeQL">
+  </a>
+  <img src="https://img.shields.io/badge/license-MIT-green" alt="License MIT">
+</p>
+
+<p>
+  <a href="https://sanatan.shivam.click"><strong>Live site</strong></a> ·
+  <a href="https://github.com/thesanatanai/sanatanai-api">API repository</a> ·
+  <a href="https://calendar.shivam.click">Sanatan Calendar</a> ·
+  <a href="https://shivamsharma999.github.io/gita">Bhagavad Gita</a> ·
+  <a href="CHANGELOG.md">Changelog</a>
+</p>
+
+</div>
 
 ---
 
