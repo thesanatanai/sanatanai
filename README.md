@@ -67,6 +67,7 @@
 - [Deployment](#deployment)
 - [Installable web app](#installable-web-app)
 - [Desktop companion](#desktop-companion)
+- [Android app](#android-app)
 - [Status and roadmap](#status-and-roadmap)
 - [Privacy and limitations](#privacy-and-limitations)
 - [Contributing](#contributing)
@@ -74,7 +75,7 @@
 
 ## Overview
 
-Sanatan AI is a conversational assistant for Sanatan Dharma and general questions, answering in Hindi and English. This repository is the **web product**: the public bilingual site, the chat application, the installable PWA, and a Tauri desktop shell.
+Sanatan AI is a conversational assistant for Sanatan Dharma and general questions, answering in Hindi and English. This repository is the **web product**: the public bilingual site, the chat application, the installable PWA, and a Tauri desktop shell. A separate native [Android app](#android-app) lives in its own repository.
 
 Everything that holds state or talks to a model lives in the separate **[Sanatan AI API](https://github.com/thesanatanai/sanatanai-api)**: sign-in, profiles and memories, saved chats, and the Gemini conversation with its tools. This app only renders, and calls that API.
 
@@ -91,6 +92,7 @@ Everything that holds state or talks to a model lives in the separate **[Sanatan
 | **Public site** | A scroll-driven bilingual landing page at `/` and `/hi` with a three.js mandala, story, features, demo video, calendar showcase, FAQ, terms and privacy pages, and structured data for search. |
 | **Installable PWA** | Web app manifest with shortcuts, a service worker, cached static assets and an offline fallback page. |
 | **Desktop** | A small Tauri 2 shell that opens the hosted site and shows its own offline screen when there is no connection. |
+| **Android** | A native Kotlin and Jetpack Compose app (separate repository) that talks to the same API directly. See [Android app](#android-app). |
 
 ## Screenshots
 
@@ -103,6 +105,7 @@ Everything that holds state or talks to a model lives in the separate **[Sanatan
 | Project | What it is | Where |
 | --- | --- | --- |
 | **sanatanai** (this repo) | The web product: public site, chat app, PWA and desktop shell. | [thesanatanai/sanatanai](https://github.com/thesanatanai/sanatanai) · [sanatan.shivam.click](https://sanatan.shivam.click) |
+| **sanatan-android** | The native Android app (Kotlin, Jetpack Compose, Material 3, English and Hindi). It signs in and streams chat replies straight from the API, and updates itself from GitHub Releases. | [thesanatanai/sanatan-android](https://github.com/thesanatanai/sanatan-android) |
 | **sanatanai-api** | The backend: sign-in and sessions, profiles and memories, chats, and the Gemini conversation with web search, page reading and Panchanga tools. Express 5, TypeScript, MongoDB or an in-memory store. | [thesanatanai/sanatanai-api](https://github.com/thesanatanai/sanatanai-api) |
 | **Sanatan Calendar** | A daily Panchang and festival calendar (tithi, nakshatra, sunrise and sunset, Rahu Kalam, Choghadiya). Linked from the chat sidebar and the public site. | [calendar.shivam.click](https://calendar.shivam.click) |
 | **Bhagavad Gita viewer** | All 18 chapters with audio recitation and search. Linked from the chat sidebar and the public site. | [shivamsharma999.github.io/gita](https://shivamsharma999.github.io/gita) |
@@ -504,7 +507,31 @@ npm run tauri dev       # development
 npm run tauri build     # distributable
 ```
 
-Install the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/) first. The bundle is configured for Windows installers (NSIS and WiX, with a silent WebView2 bootstrapper), and the public site presents the desktop app as a Windows companion. A generated Tauri Android project is also checked in under `desktop/src-tauri/gen/android`, but mobile builds are not part of the documented workflow.
+Install the [Tauri 2 prerequisites](https://v2.tauri.app/start/prerequisites/) first. The bundle is configured for Windows installers (NSIS and WiX, with a silent WebView2 bootstrapper), and the public site presents the desktop app as a Windows companion.
+
+## Android app
+
+Sanatan AI also has a native Android app, developed in its own repository: **[thesanatanai/sanatan-android](https://github.com/thesanatanai/sanatan-android)**. It is not part of this codebase, and the desktop shell above no longer includes any Android or mobile build.
+
+It is written in Kotlin with Jetpack Compose (Material 3) and is **not** a web view. It signs in and streams chat replies by talking to the [Sanatan AI API](https://github.com/thesanatanai/sanatanai-api) directly, using the API's bearer-token mode for apps.
+
+| | |
+| --- | --- |
+| Package | `com.sanatanai.android` |
+| Min / target SDK | 26 (Android 8.0) / 36 |
+| Languages | English and Hindi |
+| Licence | MIT |
+
+What it offers:
+
+- **Sign-in** with an email code or Google. The refresh token is stored encrypted with a key held in the Android Keystore.
+- **Chat** with streamed replies and a Stop button, *Deep Think*, prompt enhancement, voice input and up to three attachments.
+- **Chat history** grouped by day, with rename and delete.
+- **Rich replies**: Markdown, Mermaid diagrams drawn on the device, and the same shloka, timeline, badge, meter and follow-up blocks as the website.
+- **Settings** for name, language, theme, AI memories and update preferences.
+- **Automatic updates** from the latest stable GitHub release, checked against a SHA-256 hash and the app's own signing key.
+
+Installable APKs are published on the [Releases page](https://github.com/thesanatanai/sanatan-android/releases). The Android repository's README covers building from source, configuration and release publishing.
 
 ## Status and roadmap
 
