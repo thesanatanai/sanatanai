@@ -1,3 +1,7 @@
+# Unreleased
+- **Open in app.** Android browsers show a floating *Open in app* button (`src/components/OpenInApp.tsx`, mounted in the root layout). It opens the native app through an `intent:` link; if the app is missing, the browser goes to the new `/get-app` route, which redirects to the latest stable APK of `thesanatanai/sanatan-android`. The button is hidden in an installed PWA and can be dismissed (`openInAppDismissed` in `localStorage`).
+- New `/.well-known/assetlinks.json` route, filled with the release key's fingerprint and `ANDROID_CERT_SHA256`, so Android can verify that the app may open `sanatan.shivam.click` links.
+
 # 2.4.4
 - The site now uses the separate `sanatanai-api` backend (`NEXT_PUBLIC_API_URL`, and optionally `API_INTERNAL_URL` for the server) instead of this app's own `/api/*` routes. Replies now arrive as server-sent events.
 - **The access token is only in memory, never in a cookie.** The API sets a single HttpOnly `refresh_token` cookie. A page that has just loaded has no access token, so `ChatStoreProvider` first calls `ensureAccessToken()` (`src/utils/api.ts`), a bodiless `POST /v1/auth/refresh` that uses the refresh cookie, and keeps the result in a Zustand store (`src/stores/authStore.ts`). Calls send it as a bearer token without cookies. Nothing is stored in `localStorage`.
