@@ -91,6 +91,7 @@ Everything that holds state or talks to a model lives in the separate **[Sanatan
 | **Personalisation** | Display name, preferred language (`en` / `hi`), theme (light, dark or automatic), and AI-managed memories that you can review and delete. |
 | **Public site** | A scroll-driven bilingual landing page at `/` and `/hi` with a three.js mandala, story, features, demo video, calendar showcase, FAQ, terms and privacy pages, and structured data for search. |
 | **Installable PWA** | Web app manifest with shortcuts, a service worker, cached static assets and an offline fallback page. |
+| **Open in app** | On Android browsers a floating *Open in app* button opens the native app. If it is not installed, the browser goes to `/get-app`, which redirects to the latest stable APK from GitHub Releases. The button is hidden when the site is installed as a PWA, and can be dismissed. |
 | **Desktop** | A small Tauri 2 shell that opens the hosted site and shows its own offline screen when there is no connection. |
 | **Android** | A native Kotlin and Jetpack Compose app (separate repository) that talks to the same API directly. See [Android app](#android-app). |
 
@@ -328,8 +329,11 @@ Browser-facing values are compiled into the build. Changing them needs a rebuild
 | `theme` | Light, dark or automatic |
 | `persona` | The custom instruction the user wrote in Settings |
 | `termsAgreed` | The terms have been accepted |
+| `openInAppDismissed` | The *Open in app* button was dismissed |
 
 The access token is **never** stored in `localStorage`, `sessionStorage` or a cookie. The refresh token is an HttpOnly cookie that scripts cannot read.
+
+**Android app links.** `/.well-known/assetlinks.json` lists the Android app's release signing key (built in) plus any extra SHA-256 fingerprints in `ANDROID_CERT_SHA256` (comma-separated; add the Play App Signing key if the app is on Google Play). It is read at build time, so rebuild after changing it. The *Open in app* button works even without link verification. `/get-app` uses `GITHUB_TOKEN` if set, to avoid GitHub's request limit; it is optional.
 
 **Attachments.** At most three files per message, each up to about 4 MB, sent inline as base64. A file is accepted when its extension is on the supported list (a long list of code, text, document, image, audio and video formats) or when it is plain text; anything else is refused with a notification.
 

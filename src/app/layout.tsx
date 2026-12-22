@@ -3,6 +3,7 @@ import "@/components/Fonts";
 import localFont from "next/font/local";
 import { buildMetadata } from "./(main)/lib/metadata";
 import Analytics from "@/components/Analytics";
+import OpenInApp from "@/components/OpenInApp";
 
 export const metadata = buildMetadata("en");
 
@@ -72,6 +73,7 @@ export default function RootLayout({
       <body>
         <Analytics />
         {children}
+        <OpenInApp />
       </body>
     </html>
   );
