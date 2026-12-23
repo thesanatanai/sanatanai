@@ -1,0 +1,107 @@
+name: Desktop release
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "desktop/**"
+  workflow_dispatch:
+    inputs:
+      prerelease:
+        description: Mark the release as a pre-release
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: desktop-release
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: Build for Windows
+    runs-on: windows-latest
+    timeout-minutes: 45
+    outputs:
+      version: ${{ steps.version.outputs.version }}
+    defaults:
+      run:
+        working-directory: desktop
+        shell: bash
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v7
+        with:
+          # The repository root uses pnpm, but the desktop shell uses npm.
+          package-manager-cache: false
+
+      - name: Pick the version
+        id: version
+        # major.minor from tauri.conf.json, then the run number, so every release upgrades the last.
+        run: |
+          base=$(node -p 'require("./src-tauri/tauri.conf.json").version.split(".").slice(0, 2).join(".")')
+          echo "version=$base.$GITHUB_RUN_NUMBER" >> "$GITHUB_OUTPUT"
+
+      - run: npm ci
+
+      - name: Build the installers
+        env:
+          VERSION: ${{ steps.version.outputs.version }}
+        run: npx tauri build --config "{\"version\":\"$VERSION\"}"
+
+      - uses: actions/upload-artifact@v7
+        with:
+          name: desktop-installers
+          path: |
+            desktop/src-tauri/target/release/bundle/nsis/*.exe
+            desktop/src-tauri/target/release/bundle/msi/*.msi
+          if-no-files-found: error
+
+  release:
+    name: Publish release
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/download-artifact@v8
+        with:
+          name: desktop-installers
+          path: installers
+
+      - name: Get the latest Android APK
+        id: android
+        # The Android repository is public, so this repository's token can read it.
+        run: |
+          set -euo pipefail
+          repo=thesanatanai/sanatan-android
+          tag=$(gh release view --repo "$repo" --json tagName --jq .tagName)
+          gh release download "$tag" --repo "$repo" --dir android --pattern '*.apk' --pattern SHA256SUMS.txt
+          (cd android && sha256sum --check SHA256SUMS.txt)
+          echo "tag=$tag" >> "$GITHUB_OUTPUT"
+
+      - name: Create the release
+        env:
+          VERSION: ${{ needs.build.outputs.version }}
+          ANDROID_TAG: ${{ steps.android.outputs.tag }}
+          PRERELEASE: ${{ inputs.prerelease }}
+        run: |
+          set -euo pipefail
+          mkdir release
+          find installers android -type f \( -name '*.exe' -o -name '*.msi' -o -name '*.apk' \) -exec cp {} release/ \;
+          (cd release && sha256sum -- * > SHA256SUMS.txt)
+
+          flags=()
+          if [ "$PRERELEASE" = "true" ]; then flags+=(--prerelease); fi
+
+          gh release create "desktop-v$VERSION" release/* \
+            --repo "$GITHUB_REPOSITORY" \
+            --target "$GITHUB_SHA" \
+            --title "Sanatan AI $VERSION" \
+            --notes "Windows installers for desktop $VERSION, and the Android APK from thesanatanai/sanatan-android ($ANDROID_TAG)." \
+            "${flags[@]}"

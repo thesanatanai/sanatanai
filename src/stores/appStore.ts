@@ -51,7 +51,7 @@ interface AppState {
   /** Takes the user as the server loaded it. Nothing is saved back. */
   hydrateProfile: (user: ApiUser) => void;
   /** Loads the user from the API in the browser, for when the server could not. */
-  loadProfile: () => Promise<void>;
+  loadProfile: () => Promise<ApiUser | undefined>;
   setNotification: (patch: Partial<NotificationState>) => void;
   notify: (message: string, props?: NotificationProps<boolean>) => void;
 }
@@ -172,10 +172,15 @@ export const useAppStore = create<AppState>()((set, get) => {
 
     loadProfile: async () => {
       try {
-        get().hydrateProfile(await getProfile());
+        const user = await getProfile();
+        get().hydrateProfile(user);
+        return user;
       } catch (e) {
         logger(e);
-        if (!globalThis.window) return get().setFetched(true);
+        if (!globalThis.window) {
+          get().setFetched(true);
+          return;
+        }
         // A session the API refuses even after renewing it is over. Trouble that is only the
         // network or the server keeps the session: the profile just stays empty.
         if (e instanceof ApiError && e.status === 401) endSession();

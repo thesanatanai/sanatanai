@@ -61,6 +61,7 @@ export const locales = {
     ],
     privacySectionUse: "How We Use It",
     privacyUse: [
+      "To open chats and memories quickly, a copy of them is kept in this browser's storage (IndexedDB). Signing out removes it.",
       "To run your account, save your chat history, and remember your preferences and AI memories.",
       <>
         To generate responses using <b>Google Gemini</b>, and to search the web
@@ -172,6 +173,9 @@ export const locales = {
     historyLast7Days: "Previous 7 Days",
     historyOlder: "Older",
     greetingHello: "Hello",
+    chatUpdating: "Updating this chat…",
+    chatUpdateFailed: "Could not update this chat.",
+    retry: "Retry",
     guestName: "Guest",
     samplePrompts: [
       "What should I do when bored?",
@@ -253,6 +257,7 @@ export const locales = {
     ],
     privacySectionUse: "हम इसका उपयोग कैसे करते हैं",
     privacyUse: [
+      "चैट और मेमोरी जल्दी खोलने के लिए उनकी एक प्रति इस ब्राउज़र के स्टोरेज (IndexedDB) में रखी जाती है। साइन-आउट करने पर वह हट जाती है।",
       "आपका खाता चलाने, चैट इतिहास सहेजने, और आपकी प्राथमिकताओं व एआई मेमोरी को याद रखने के लिए।",
       <>
         <b>Google Gemini</b> का उपयोग करके उत्तर तैयार करने के लिए, और जब सहायक
@@ -364,6 +369,9 @@ export const locales = {
     historyLast7Days: "पिछले 7 दिन",
     historyOlder: "पुराने",
     greetingHello: "नमस्ते",
+    chatUpdating: "चैट अपडेट हो रही है…",
+    chatUpdateFailed: "यह चैट अपडेट नहीं हो सकी।",
+    retry: "फिर कोशिश करें",
     guestName: "अतिथि",
     samplePrompts: [
       "उब जाने पर मुझे क्या करना चाहिए?",

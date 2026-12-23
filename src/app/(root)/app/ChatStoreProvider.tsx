@@ -2,10 +2,18 @@
 import { useAppStore } from "@/stores/appStore";
 import { useAuthStore } from "@/stores/authStore";
 import { useChatStore, withIndexes } from "@/stores/chatStore";
+import { persistChats } from "@/stores/persistChats";
+import { saveMemories } from "@/utils/chatCache";
 import { ensureAccessToken, getChat, listChats, type ApiUser } from "@/utils/api";
 import { setSession } from "@/utils/session";
 import { ReactNode, useEffect, useLayoutEffect, useState } from "react";
 import Loading from "@/app/loading";
+
+/** Starts the browser's copy of this user's chats and memories with what the server sent. */
+function keepCopy(user: ApiUser) {
+  persistChats(user.id);
+  if (user.memories) void saveMemories(user.memories);
+}
 
 /** What the chat page needs at first paint. */
 export interface AppData {
@@ -54,6 +62,7 @@ export function ChatStoreProvider({
       currentSessionId: initial.chatId,
       chatHistory: withIndexes(initial.messages),
     });
+    keepCopy(initial.user);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- the page must not render before the stores are filled
     setReady(true);
   }, [ready, accessToken, initial]);
@@ -65,7 +74,7 @@ export function ChatStoreProvider({
     async function load() {
       try {
         await ensureAccessToken();
-        await useAppStore.getState().loadProfile();
+        const user = await useAppStore.getState().loadProfile();
         const chats = await listChats();
         const id = setSession(chats);
         const chat = await getChat(id);
@@ -75,6 +84,7 @@ export function ChatStoreProvider({
           currentSessionId: id,
           chatHistory: withIndexes(chat.messages),
         });
+        if (user) keepCopy(user);
         setReady(true);
       } catch (error) {
         if (!cancelled) setFailure(error);

@@ -331,6 +331,8 @@ Browser-facing values are compiled into the build. Changing them needs a rebuild
 | `termsAgreed` | The terms have been accepted |
 | `openInAppDismissed` | The *Open in app* button was dismissed |
 
+**IndexedDB** (`sanatan-cache`, `src/utils/chatCache.ts`) holds a copy of the chat names, the chats that were opened (with attachments) and the AI memories, keyed by user id and cleared on sign-out. The first chat on screen always comes from the API. Opening another chat from the menu shows the stored copy at once and updates it from the API; sending and deleting are paused until that succeeds. The memories panel works the same way.
+
 The access token is **never** stored in `localStorage`, `sessionStorage` or a cookie. The refresh token is an HttpOnly cookie that scripts cannot read.
 
 **Android app links.** `/.well-known/assetlinks.json` lists the Android app's release signing key (built in) plus any extra SHA-256 fingerprints in `ANDROID_CERT_SHA256` (comma-separated; add the Play App Signing key if the app is on Google Play). It is read at build time, so rebuild after changing it. The *Open in app* button works even without link verification. `/get-app` uses `GITHUB_TOKEN` if set, to avoid GitHub's request limit; it is optional.
@@ -446,6 +448,7 @@ Known bugs are tracked as `it.fails` tests, so CI stays green while the bug exis
 | --- | --- | --- |
 | **CI** (`ci.yml`) | Pull requests, manual runs and reuse from other workflows | Lint and types, unit tests with coverage (summary and report uploaded), production build and smoke test, an informational dependency audit, and a single **CI passed** gate for branch protection |
 | **CodeQL** (`codeql.yml`) | Pushes and pull requests to `main` or `master`, and weekly | JavaScript and TypeScript code scanning |
+| **Desktop release** (`desktop-release.yml`) | Pushes to `main` that change `desktop/`, and manual runs (optionally as a pre-release) | Builds the Windows installers, adds the latest Android APK and publishes them as a GitHub release |
 | **Dependabot** | Weekly for the web app (grouped minor and patch updates); monthly for GitHub Actions, the desktop npm packages and the Rust crates | Dependency update pull requests |
 
 ## Deployment

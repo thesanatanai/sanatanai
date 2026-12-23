@@ -29,7 +29,14 @@ function useSendMessage(
         setChats,
         currentSessionId: id,
         isDeep,
+        chatSync,
       } = useChatStore.getState();
+
+      // The message stays in the box until the chat is up to date.
+      if (chatSync !== "idle") {
+        ev?.nativeEvent?.preventDefault();
+        return;
+      }
 
       setResponding(true);
       const copied = structuredClone(chats);
@@ -169,7 +176,8 @@ function updateHistory(
       if (prev.length === 0) return prev;
       const next = structuredClone(prev);
       const last = next.at(-1) as ChatHistory[0];
-      if (last.role === "model") query(last);
+      // Only the reply being written: the user may have opened another chat meanwhile.
+      if (last.role === "model" && last.streaming) query(last);
       return next;
     });
   return { updateFinish, updateText };

@@ -1,6 +1,9 @@
 import { create } from "zustand";
 import { resolve, type Updater } from "./updater";
-import { getChat } from "@/utils/api";
+import { logger } from "@/utils/utils";
+import { ApiError, getChat, listChats } from "@/utils/api";
+import { readMessages, removeMessages } from "@/utils/chatCache";
+import { setSession } from "@/utils/session";
 
 interface ChatState {
   isDeep: boolean;
@@ -8,6 +11,8 @@ interface ChatState {
   /** True on a landscape (desktop-like) window. Measured when the chat page opens. */
   isPC: boolean;
   historyLoading: boolean;
+  /** Whether the open chat is what the API has. Nothing may be sent or deleted unless it is "idle". */
+  chatSync: "idle" | "syncing" | "failed";
   chatHistory: ChatHistory;
   /** A message a chat button asked to send, or false when there is none. */
   btnMessage: string | false;
@@ -25,8 +30,9 @@ interface ChatState {
   /** Also saves the persona in the browser. */
   setPersona: (value: Updater<string>) => void;
   setChats: (value: Updater<Chats>) => void;
-  /** Opens another chat and loads its messages. */
+  /** Opens another chat. */
   setCurrentSessionId: (id: string) => void;
+  /** Shows the stored copy of a chat at once, if there is one, and then what the API has. */
   loadChat: (id: string) => Promise<void>;
 }
 
@@ -35,6 +41,7 @@ const defaults = {
   settingsOpen: false,
   isPC: false,
   historyLoading: false,
+  chatSync: "idle" as "idle" | "syncing" | "failed",
   chatHistory: [] as ChatHistory,
   btnMessage: false as string | false,
   persona: "",
@@ -42,10 +49,14 @@ const defaults = {
   currentSessionId: "",
 };
 
+/** Numbers each load, so that a slow answer for a chat the user has left is ignored. */
+let latestLoad = 0;
+
 export const useChatStore = create<ChatState>()((set, get) => ({
   ...defaults,
 
-  initialize: ({ chats, currentSessionId, chatHistory }) =>
+  initialize: ({ chats, currentSessionId, chatHistory }) => {
+    latestLoad++;
     set({
       ...defaults,
       chats,
@@ -53,7 +64,8 @@ export const useChatStore = create<ChatState>()((set, get) => ({
       chatHistory,
       persona: localStorage.getItem("persona") || "",
       isPC: window.innerWidth / window.innerHeight > 1,
-    }),
+    });
+  },
 
   setIsDeep: (value) => set((s) => ({ isDeep: resolve(value, s.isDeep) })),
   setSettingsOpen: (value) => set((s) => ({ settingsOpen: resolve(value, s.settingsOpen) })),
@@ -68,24 +80,64 @@ export const useChatStore = create<ChatState>()((set, get) => ({
   setChats: (value) => set((s) => ({ chats: resolve(value, s.chats) })),
 
   setCurrentSessionId: (id) => {
-    if (get().currentSessionId === id) return;
-    set({ currentSessionId: id });
+    if (get().currentSessionId === id && get().chatSync !== "failed") return;
     void get().loadChat(id);
   },
 
   loadChat: async (id) => {
-    set({ historyLoading: true });
-    const chat = await getChat(id);
-    set((s) => {
-      const idx = s.chats.findIndex((c) => c.id == id);
-      let chats = s.chats;
-      if (idx >= 0) {
-        chats = structuredClone(s.chats);
-        chats[idx].timestamp = chat.timestamp;
-        chats[idx].title = chat.title;
+    const load = ++latestLoad;
+    const reopened = get().currentSessionId === id;
+    // One update, so the previous chat's messages are never taken for this one's.
+    set((s) => ({
+      currentSessionId: id,
+      chatSync: "syncing",
+      chatHistory: reopened ? s.chatHistory : [],
+      historyLoading: !reopened || s.chatHistory.length === 0,
+      btnMessage: false,
+    }));
+
+    let answered = false;
+    const request = getChat(id);
+    const showingStored = reopened
+      ? Promise.resolve()
+      : readMessages(id).then((stored) => {
+          // Not once the API has answered: what it said is newer.
+          if (stored && !answered && load === latestLoad) {
+            set({ chatHistory: withIndexes(stored), historyLoading: false });
+          }
+        });
+
+    try {
+      const chat = await request;
+      answered = true;
+      if (load !== latestLoad) return;
+      set((s) => {
+        const idx = s.chats.findIndex((c) => c.id == id);
+        let chats = s.chats;
+        if (idx >= 0) {
+          chats = structuredClone(s.chats);
+          chats[idx].timestamp = chat.timestamp;
+          chats[idx].title = chat.title;
+        }
+        return { chatHistory: withIndexes(chat.messages), historyLoading: false, chatSync: "idle", chats };
+      });
+    } catch (error) {
+      // Offline, the request can fail before the browser's copy has been read.
+      await showingStored;
+      if (load !== latestLoad) return;
+      logger("Could not load the chat:", error);
+      set({ historyLoading: false, chatSync: "failed" });
+      // Deleted somewhere else: forget it and open the latest chat instead.
+      if (error instanceof ApiError && error.status === 404) {
+        await removeMessages(id);
+        try {
+          const chats = await listChats();
+          if (load !== latestLoad || chats.some((c) => c.id === id)) return;
+          set({ chats });
+          if (chats.length) setSession(chats, get().setCurrentSessionId);
+        } catch {}
       }
-      return { chatHistory: withIndexes(chat.messages), historyLoading: false, chats };
-    });
+    }
   },
 }));
 

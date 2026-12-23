@@ -10,6 +10,7 @@ import { initGestures } from "@/utils/gestures";
 import useFileManager, { useStartRecording } from "@/utils/useFileManager";
 import useSendMessage from "@/utils/useSendMessage";
 import MagicMenu from "@/utils/MagicMenu";
+import ChatSyncStatus from "./ChatSyncStatus";
 
 export default function Footer() {
   // Default context values for the footer component, including deep thinking mode and file management.
@@ -17,6 +18,7 @@ export default function Footer() {
   const btnMessage = useChatStore((s) => s.btnMessage);
   const setBtnMessage = useChatStore((s) => s.setBtnMessage);
   const [files, setFiles] = useState<UserFileData[]>([]);
+  const upToDate = useChatStore((s) => s.chatSync === "idle");
 
   // Custom hook to manage file uploads and previews.
   const { handleInput, FilePreview } = useFileManager([files, setFiles]);
@@ -40,10 +42,10 @@ export default function Footer() {
   useEffect(() => typed(placeHolders, setPlaceHolder), [placeHolders]);
 
   useEffect(() => {
-    if (!btnMessage) return;
+    if (!btnMessage || !upToDate) return;
     sendMessage(btnMessage);
     setBtnMessage(false);
-  }, [btnMessage]);
+  }, [btnMessage, upToDate]);
 
   useEffect(() => {
     textareaRef.afterAvail((textarea) => {
@@ -64,6 +66,7 @@ export default function Footer() {
   return (
     <div className="chat-footer center-flex">
       <div className="relative w-full max-w-230 flex justify-center gap-4 items-end">
+        <ChatSyncStatus />
         <button
           className="bg-(--glass-bg) rounded-full p-2 center-flex w-11 h-11 text-xl backdrop-blur-md transition duration-500 rotate-45 hover:rotate-135 add-btn"
           onClick={() =>
@@ -128,7 +131,7 @@ export default function Footer() {
           <button
             className="bg-(--glass-bg) rounded-full p-2 center-flex w-11 h-11 text-xl backdrop-blur-md"
             onClick={(e) => sendMessage(userMessage, e)}
-            disabled={responding}
+            disabled={responding || !upToDate}
           >
             <Lordicon target="parent" size={24} src="plane" />
           </button>

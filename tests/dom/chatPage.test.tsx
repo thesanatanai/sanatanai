@@ -287,6 +287,19 @@ describe("chat page: composer", () => {
     expect(store().btnMessage).toBe(false);
   });
 
+  it("keeps the message while the chat is being updated", async () => {
+    await mountPage();
+    act(() => useChatStore.setState({ chatSync: "syncing" }));
+    type("Wait for me");
+
+    // false: the key press was cancelled, so no newline is typed either.
+    expect(fireEvent.keyDown(document.getElementById("message")!, { key: "Enter" })).toBe(false);
+
+    expect(mocks.stream).not.toHaveBeenCalled();
+    expect((document.getElementById("message") as HTMLTextAreaElement).value).toBe("Wait for me");
+    expect(screen.getByRole("status").textContent).toContain("Updating this chat");
+  });
+
   it("sends with Enter on a landscape window", async () => {
     await mountPage();
     type("Enter sends");

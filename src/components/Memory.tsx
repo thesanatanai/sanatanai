@@ -4,25 +4,38 @@ import MemorySkeleton from "./skeletons/Memory";
 import { Trash } from "lucide-react";
 import { useNotification } from "./Notification";
 import { deleteMemory as apiDeleteMemory, getMemories } from "@/utils/api";
+import { readMemories, removeMemory, saveMemories } from "@/utils/chatCache";
 
 export default function Memory({
   setIsOpen,
 }: Readonly<{
   setIsOpen: (value: boolean) => void;
 }>) {
-  const [fetched, setFetched] = useState(false);
+  // `shown` is true once there is a list to show, `fresh` once it is the server's.
+  const [shown, setShown] = useState(false);
+  const [fresh, setFresh] = useState(false);
   const [error, setError] = useState(false);
   const [memories, setMemories] = useState<string[]>([]);
   const deleteMemory = useDeleteMemory(setMemories);
 
   useEffect(() => {
+    let answered = false;
+    void readMemories().then((stored) => {
+      if (!stored || answered) return;
+      setMemories(stored);
+      setShown(true);
+    });
     async function get() {
       try {
-        setMemories(await getMemories());
-        setFetched(true);
+        const latest = await getMemories();
+        answered = true;
+        setMemories(latest);
+        setShown(true);
+        setFresh(true);
+        void saveMemories(latest);
       } catch {
+        // A stored list that is already on screen stays there.
         setError(true);
-        setFetched(true);
       }
     }
     void get();
@@ -45,9 +58,10 @@ export default function Memory({
         </header>
         <div className="p-4 overflow-y-auto h-full col gap-0.5">
           {error && <p className="text-red-500">Failed to load memories.</p>}
-          {!error && !fetched && <MemorySkeleton />}
-          {fetched && memories.length === 0 && <p>No memories found.</p>}
-          {fetched && memories.length > 0 && (
+          {!error && !shown && <MemorySkeleton />}
+          {!error && shown && !fresh && <p role="status" className="text-sm opacity-70">Updating memories…</p>}
+          {shown && memories.length === 0 && <p>No memories found.</p>}
+          {shown && memories.length > 0 && (
             <ul className="list-disc pl-5">
               {memories.map((memory, index) => (
                 <li
@@ -56,8 +70,9 @@ export default function Memory({
                 >
                   {memory}
                   <Trash
-                    className="rounded-full p-1 transition-all duration-300 hover:bg-red-500/50 cursor-pointer"
-                    onClick={() => deleteMemory(memory)}
+                    className={`rounded-full p-1 transition-all duration-300 ${fresh ? "hover:bg-red-500/50 cursor-pointer" : "opacity-30"}`}
+                    aria-disabled={!fresh}
+                    onClick={fresh ? () => deleteMemory(memory) : undefined}
                   />
                 </li>
               ))}
@@ -77,12 +92,13 @@ function useDeleteMemory(
     setMemories((memories) => memories.filter((item) => item !== memory));
 
     apiDeleteMemory(memory)
-      .then(() =>
+      .then(() => {
+        void removeMemory(memory);
         notification("deletedMemory", {
           language: true,
           type: "success",
-        }),
-      )
+        });
+      })
       .catch(() =>
         notification("errorMemory", {
           language: true,

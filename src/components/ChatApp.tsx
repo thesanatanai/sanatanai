@@ -17,7 +17,8 @@ sign();
 //#region Chat
 const ChatApp = () => {
   const history = useChatStore((s) => s.chatHistory);
-  return history?.length ? (
+  const loading = useChatStore((s) => s.historyLoading);
+  return history?.length || loading ? (
     <>
       <div aria-live="polite" className="chat-body col h-full">
         <FormatChat history={history} />
@@ -37,6 +38,7 @@ interface ChatItemProps {
 }
 const ChatItem: React.FC<ChatItemProps> = React.memo(
   ({ chat, isPC, index }) => {
+    const upToDate = useChatStore((s) => s.chatSync === "idle");
     if (chat.role == "user") {
       const text = chat.parts.map((part) => part.text).join("");
       if (!text) return "";
@@ -77,7 +79,7 @@ const ChatItem: React.FC<ChatItemProps> = React.memo(
             >
               <Lordicon size={25} src="copy" />
             </button>
-            <button onClick={() => deleteMessage(index)} className="icon">
+            <button onClick={() => deleteMessage(index)} className="icon" disabled={!upToDate}>
               <Lordicon size={25} src="trash" />
             </button>
           </p>
@@ -131,7 +133,7 @@ const ChatItem: React.FC<ChatItemProps> = React.memo(
             >
               <Lordicon size={25} src="copy" />
             </button>
-            <button onClick={() => deleteMessage(index)} className="icon">
+            <button onClick={() => deleteMessage(index)} className="icon" disabled={!upToDate}>
               <Lordicon size={25} src="trash" />
             </button>
           </div>)}

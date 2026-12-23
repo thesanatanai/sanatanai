@@ -1,6 +1,7 @@
 import { useChatStore } from "@/stores/chatStore";
 import { setSession } from "./session";
 import { createChat, listChats, patchChat, removeChat } from "./api";
+import { removeMessages } from "./chatCache";
 
 export async function createNewChat() {
   try {
@@ -32,6 +33,7 @@ export async function deleteChat(id: string) {
   const isOpen = id === useChatStore.getState().currentSessionId;
   try {
     await removeChat(id);
+    void removeMessages(id);
     // The API gives a user who has no chats left a new empty one.
     await getChats(isOpen);
   } catch {}
@@ -46,8 +48,9 @@ export async function updateChat<K extends keyof fullChat>(id: string, changes: 
 
 /** Removes one message from the open chat and saves the shortened chat. */
 export async function deleteMessage(index: number) {
-  const { chatHistory, currentSessionId, setChatHistory } = useChatStore.getState();
-  if (!chatHistory[index]) return;
+  const { chatHistory, currentSessionId, setChatHistory, chatSync } = useChatStore.getState();
+  // Saving a stored copy that is not up to date would overwrite newer messages.
+  if (chatSync !== "idle" || !chatHistory[index]) return;
   const newHistory = structuredClone(chatHistory);
   newHistory.splice(index, 1);
   setChatHistory(newHistory);

@@ -1,4 +1,7 @@
 # Unreleased
+- **Chats open from the browser's copy.** Chat names, opened chats and memories are stored in IndexedDB. A chat picked from the menu appears at once and is then updated from the API; sending and deleting wait for the update. Signing out clears the copy.
+- A reply that is still being written no longer overwrites messages in another chat the user switched to.
+- New **Desktop release** workflow: Windows installers plus the latest Android APK.
 - **Open in app.** Android browsers show a floating *Open in app* button (`src/components/OpenInApp.tsx`, mounted in the root layout). It opens the native app through an `intent:` link; if the app is missing, the browser goes to the new `/get-app` route, which redirects to the latest stable APK of `thesanatanai/sanatan-android`. The button is hidden in an installed PWA and can be dismissed (`openInAppDismissed` in `localStorage`).
 - New `/.well-known/assetlinks.json` route, filled with the release key's fingerprint and `ANDROID_CERT_SHA256`, so Android can verify that the app may open `sanatan.shivam.click` links.
 

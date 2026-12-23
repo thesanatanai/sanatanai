@@ -1,6 +1,7 @@
 import { API_URL } from "./apiUrl";
 import { getAccessToken, useAuthStore } from "@/stores/authStore";
 import { readEvents } from "./sse";
+import { clearCache } from "./chatCache";
 
 export { API_URL };
 
@@ -56,12 +57,14 @@ export class ApiError extends Error {
 /** Forgets the session in this page and shows the sign-in page. The API has already cleared its cookies. */
 export function endSession() {
   useAuthStore.getState().setAccessToken(null);
+  void clearCache();
   if (globalThis.window) globalThis.location.replace("/welcome?logout=true");
 }
 
 /** Ends the session on the server, which clears the cookies. Works offline too: the session then expires by itself. */
 export async function signOut() {
   useAuthStore.getState().setAccessToken(null);
+  await clearCache();
   try {
     await rawRequest("/v1/auth/logout", { method: "POST" }, true);
   } catch {}
