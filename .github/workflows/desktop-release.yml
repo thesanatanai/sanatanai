@@ -69,6 +69,11 @@ jobs:
     env:
       GH_TOKEN: ${{ github.token }}
     steps:
+      # Full history and tags, to list what changed since the last desktop release.
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
       - uses: actions/download-artifact@v8
         with:
           name: desktop-installers
@@ -96,6 +101,32 @@ jobs:
           find installers android -type f \( -name '*.exe' -o -name '*.msi' -o -name '*.apk' \) -exec cp {} release/ \;
           (cd release && sha256sum -- * > SHA256SUMS.txt)
 
+          previous=$(git describe --tags --match 'desktop-v*' --abbrev=0 "$GITHUB_SHA" 2>/dev/null || true)
+          changes=$(git log --no-merges --max-count=30 --format='- %s (%h)' "${previous:+$previous..}$GITHUB_SHA" -- desktop)
+
+          {
+            echo "## What's new in $VERSION"
+            echo
+            echo "${changes:-- Rebuilt with no changes to the desktop app.}"
+            echo
+            echo "## Downloads"
+            echo
+            for file in release/*; do
+              name=$(basename "$file")
+              case "$name" in
+                *.exe) echo "- \`$name\`: Windows installer (recommended)" ;;
+                *.msi) echo "- \`$name\`: Windows MSI package" ;;
+                *.apk) echo "- \`$name\`: Android app, [release $ANDROID_TAG](https://github.com/thesanatanai/sanatan-android/releases/tag/$ANDROID_TAG)" ;;
+              esac
+            done
+            echo
+            echo "Verify your download against \`SHA256SUMS.txt\`."
+            if [ -n "$previous" ]; then
+              echo
+              echo "**Full changelog:** $GITHUB_SERVER_URL/$GITHUB_REPOSITORY/compare/$previous...desktop-v$VERSION"
+            fi
+          } > notes.md
+
           flags=()
           if [ "$PRERELEASE" = "true" ]; then flags+=(--prerelease); fi
 
@@ -103,5 +134,5 @@ jobs:
             --repo "$GITHUB_REPOSITORY" \
             --target "$GITHUB_SHA" \
             --title "Sanatan AI $VERSION" \
-            --notes "Windows installers for desktop $VERSION, and the Android APK from thesanatanai/sanatan-android ($ANDROID_TAG)." \
+            --notes-file notes.md \
             "${flags[@]}"

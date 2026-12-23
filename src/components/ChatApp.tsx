@@ -2,6 +2,7 @@
 import { useAppStore } from "@/stores/appStore";
 import { useChatStore } from "@/stores/chatStore";
 import React from "react";
+import { startHeadings } from "@/utils/startHeadings";
 import Lordicon from "./Lordicon";
 import Image from "next/image";
 import Markdown from "@/utils/md";
@@ -167,6 +168,17 @@ function Home() {
   const initialName = useAppStore((s) => s.name);
   const t = useT();
   const name = initialName || t("guestName");
+  const language = useAppStore((s) => s.language);
+  // Null on the server and during hydration, so the random pick cannot cause a mismatch.
+  const [seed] = React.useState(Math.random);
+  const pick = React.useSyncExternalStore(
+    () => () => {},
+    () => seed,
+    () => null,
+  );
+  const headings = startHeadings[language];
+  const heading =
+    pick === null ? "\u00a0" : headings[Math.floor(pick * headings.length)];
   return (
     <div className="home">
       <div className="imgWrapper">
@@ -183,7 +195,7 @@ function Home() {
         <Language need="greetingHello" /> {name}
       </h3>
       <h1 className="logoTxt animated-gradient-text fast-transition font-medium font-display">
-        <Language need="searchGeetaTooltip" />
+        {heading}
       </h1>
     </div>
   );
