@@ -78,6 +78,7 @@ export default function Header({ lang, t, prefix }: Readonly<{ lang: Lang; t: Co
                 {segment("hi", "हिं")}
               </div>
             </nav>
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full load keeps the landing page's styles out of the app */}
             <a
               href="/app"
               className="rounded-full bg-ember px-4 py-2 text-sm font-medium text-night transition-transform hover:scale-105 md:px-5"

@@ -6,6 +6,7 @@ import { persistChats } from "@/stores/persistChats";
 import { saveMemories } from "@/utils/chatCache";
 import { ensureAccessToken, getChat, listChats, type ApiUser } from "@/utils/api";
 import { setSession } from "@/utils/session";
+import { chatIdFromPath } from "@/utils/chatRoute";
 import { ReactNode, useEffect, useLayoutEffect, useState } from "react";
 import Loading from "@/app/loading";
 
@@ -28,7 +29,7 @@ export interface AppData {
 /**
  * Puts the chat page's data into the stores, then shows the chat page:
  * the access token goes into the in-memory auth store, the user into the app store,
- * the chats and the latest chat into the chat store.
+ * the chats and the open chat into the chat store.
  *
  * The access token only ever lives in the browser's memory, so a freshly loaded page has none:
  * the browser gets one from the API with the refresh cookie, then loads the data itself
@@ -76,7 +77,9 @@ export function ChatStoreProvider({
         await ensureAccessToken();
         const user = await useAppStore.getState().loadProfile();
         const chats = await listChats();
-        const id = setSession(chats);
+        // The chat in the address, if it is this user's; otherwise the latest one.
+        const requested = chatIdFromPath(window.location.pathname);
+        const id = chats.find((chat) => chat.id === requested)?.id ?? setSession(chats);
         const chat = await getChat(id);
         if (cancelled) return;
         useChatStore.getState().initialize({

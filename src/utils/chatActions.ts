@@ -2,11 +2,18 @@ import { useChatStore } from "@/stores/chatStore";
 import { setSession } from "./session";
 import { createChat, listChats, patchChat, removeChat } from "./api";
 import { removeMessages } from "./chatCache";
+import { showInUrl } from "./chatRoute";
+
+/** Opens a chat the person chose: writes `/app/[id]` into the address and shows it, without a navigation. */
+export function openChat(id: string) {
+  showInUrl(id, "push");
+  useChatStore.getState().setCurrentSessionId(id);
+}
 
 export async function createNewChat() {
   try {
     const { id } = await createChat();
-    useChatStore.getState().setCurrentSessionId(id);
+    openChat(id);
     void getChats();
   } catch {}
 }

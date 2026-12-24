@@ -3,6 +3,7 @@
 import { Suspense, useSyncExternalStore } from "react";
 import { usePathname } from "next/navigation";
 import { useAppStore } from "@/stores/appStore";
+import { isAppPath } from "@/utils/chatRoute";
 
 /** The Android app's package id. Must match `applicationId` in thesanatanai/sanatan-android. */
 const ANDROID_PACKAGE = "com.sanatanai.android";
@@ -53,8 +54,10 @@ function subscribe(onChange: () => void) {
  */
 function openInApp() {
   const fallback = `${location.origin}/get-app`;
+  // From a chat, the app opens that same chat.
+  const path = isAppPath(location.pathname) ? location.pathname : "/app";
   location.href =
-    `intent://${location.host}/app#Intent;scheme=https;package=${ANDROID_PACKAGE};` +
+    `intent://${location.host}${path}#Intent;scheme=https;package=${ANDROID_PACKAGE};` +
     `S.browser_fallback_url=${encodeURIComponent(fallback)};end`;
 }
 

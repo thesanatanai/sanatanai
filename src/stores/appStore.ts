@@ -1,4 +1,5 @@
 import { create } from "zustand";
+import { isAppPath } from "@/utils/chatRoute";
 import { logger } from "@/utils/utils";
 import { ApiError, endSession, getProfile, updateProfile, type ApiUser } from "@/utils/api";
 import { resolve, type Updater } from "./updater";
@@ -126,7 +127,7 @@ export const useAppStore = create<AppState>()((set, get) => {
       if (value === current) return;
       const final = resolve(value, current);
       set({ [field]: final } as Partial<AppState>);
-      if (globalThis.location?.pathname === "/app" && onDb) void saveProfileField(dbField(field), final);
+      if (isAppPath(globalThis.location?.pathname ?? "") && onDb) void saveProfileField(dbField(field), final);
     };
 
   return {

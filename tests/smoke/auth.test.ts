@@ -20,6 +20,7 @@ describe("the chat page", () => {
 
   it("opens for a visitor whose refresh cookie is present", async () => {
     expect((await request("/app", { cookie: refreshCookie() })).status).toBe(200);
+    expect((await request("/app/some-chat-id", { cookie: refreshCookie() })).status).toBe(200);
   });
 
   it("is a static shell: the page itself holds no chat or user data", async () => {
