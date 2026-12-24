@@ -118,7 +118,7 @@ flowchart LR
   subgraph Browser["Browser"]
     Site["Public site<br/>/ · /hi · /privacy · /terms"]
     Welcome["Sign-in<br/>/welcome"]
-    App["Chat app<br/>/app"]
+    App["Chat app<br/>/app/[id]"]
     Mem[("In-memory<br/>access token")]
   end
 
@@ -199,8 +199,10 @@ sequenceDiagram
 
 1. The proxy sees the refresh cookie and lets the page through.
 2. `ChatStoreProvider` shows the loading screen. It calls `ensureAccessToken()`, which asks the API to renew the session (`POST /v1/auth/refresh`, no body, cookie only). The new access token stays in memory.
-3. It loads the profile (`GET /v1/me`), the chat list (`GET /v1/chats`) and the most recently used chat (`GET /v1/chats/:id`).
+3. It loads the profile (`GET /v1/me`), the chat list (`GET /v1/chats`) and the chat named in the address, or the most recently used one (`GET /v1/chats/:id`).
 4. The stores are filled and the chat appears. A failure is thrown during render, so the app's error screen (logout, reload, report by email) takes over.
+
+Every chat has its own address, `/app/[id]`. The page itself is `src/app/(root)/app/layout.tsx`, so choosing a chat only rewrites the address with the History API (`src/utils/chatRoute.ts`): nothing is navigated or reloaded. `ChatRoute` follows Back and Forward, and replaces the address when the app changes chat by itself (for example after the open chat is deleted).
 
 ### Keeping the session alive
 
@@ -235,7 +237,7 @@ sequenceDiagram
 | `/hi` | Hindi public site |
 | `/home`, `/home/hi` | The same sites under a `/home` prefix. The proxy does not redirect these, so signed-in visitors can still read the public site; the PWA's *Home* shortcut points here |
 | `/welcome` | Terms, language and sign-in |
-| `/app` | Chat application (not indexed: `robots.txt` disallows it) |
+| `/app`, `/app/[id]` | Chat application: the latest chat, or the chat with that id (not indexed: `robots.txt` disallows it) |
 | `/privacy`, `/privacy/hi`, `/terms`, `/terms/hi` | Legal pages |
 | `/sw.js`, `/manifest.webmanifest`, `/offline.html` | PWA service worker, manifest and offline fallback |
 | `/robots.txt`, `/sitemap.xml` | Crawling and search metadata |
@@ -362,7 +364,7 @@ src/
 │   │   ├── components/         Hero, Story, Features, Marquee, VideoStage, Inside, Cta, Family, Stack, Faq, MandalaScene, JsonLd
 │   │   └── lib/                content/ (en, hi), metadata, constants
 │   ├── (root)/                 App shell and sign-in
-│   │   ├── app/                /app: ChatStoreProvider, static shell
+│   │   ├── app/                /app and /app/[id]: the chat layout (static shell), ChatStoreProvider
 │   │   ├── welcome/            /welcome: terms, Google, email code, handleLogin
 │   │   ├── AppBootstrap.tsx    Theme, language and service worker start-up
 │   │   └── globals.css

@@ -7,7 +7,7 @@ import { Language, useT } from "@/utils/i18n";
 import useRefManager from "@/utils/useRefManager";
 import { Menu } from "lucide-react";
 import { initGestures } from "@/utils/gestures";
-import { deleteChat } from "@/utils/chatActions";
+import { deleteChat, openChat } from "@/utils/chatActions";
 import Image from "next/image";
 
 const MenuBar = () => {
@@ -16,10 +16,9 @@ const MenuBar = () => {
   const setShow = useChatStore((s) => s.setSettingsOpen);
   const chats = useChatStore((s) => s.chats);
   const sessionId = useChatStore((s) => s.currentSessionId);
-  const setSessionId = useChatStore((s) => s.setCurrentSessionId);
   const t = useT();
   const menuRef = useRefManager<HTMLDivElement>();
-  const chatSections = useMemo(() => chatList(chats, sessionId, setSessionId), [chats, sessionId, setSessionId]);
+  const chatSections = useMemo(() => chatList(chats, sessionId, openChat), [chats, sessionId]);
 
   useEffect(() => {
     return menuRef.afterAvail(initGestures);

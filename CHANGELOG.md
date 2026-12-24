@@ -1,4 +1,5 @@
 # Unreleased
+- **Every chat has its own address, `/app/[id]`.** Choosing a chat updates the address without reloading; Back and Forward move between chats, and reloading or sharing the address opens the same chat. *Open in app* passes the open chat to the Android app.
 - **Chats open from the browser's copy.** Chat names, opened chats and memories are stored in IndexedDB. A chat picked from the menu appears at once and is then updated from the API; sending and deleting wait for the update. Signing out clears the copy.
 - A reply that is still being written no longer overwrites messages in another chat the user switched to.
 - New **Desktop release** workflow: Windows installers plus the latest Android APK.

@@ -15,6 +15,7 @@ export default function Footer({ t, externalLabel }: Readonly<{ t: Content["foot
           <p className="mt-4 text-sm text-ivory/65">{t.disclaimer}</p>
         </div>
         <nav aria-label="Footer" className="flex flex-col gap-2 text-sm text-ivory/80">
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- opens in a new tab */}
           <a href="/app" {...ext} className="hover:text-ember">
             {t.open}
           </a>
