@@ -89,7 +89,7 @@ Everything that holds state or talks to a model lives in the separate **[Sanatan
 | **Rich responses** | Markdown with syntax-highlighted code, KaTeX maths, interactive Mermaid diagrams, and custom blocks for shlokas, timelines, badges, meters and follow-up buttons. See [Rich responses in chat](#rich-responses-in-chat). |
 | **Sign-in** | Google sign-in (with One Tap) and one-time six-digit email codes. Both are verified and issued by the API. |
 | **Export / import** | A chat can be saved as `<chat name>.sanatan` (zipped JSON, with its attachments) from Settings or the chat menu, and imported as a new chat, here or in the Android app. |
-| **Personalisation** | Display name, preferred language (`en` / `hi`), theme (light, dark or automatic), and AI-managed memories that you can review and delete. |
+| **Personalisation** | Display name, preferred language (`en` / `hi`), theme (light, dark or automatic), a custom instruction for the AI, and AI-managed memories that you can review and delete. Log out of this device or of all devices from Settings. |
 | **Public site** | A scroll-driven bilingual landing page at `/` and `/hi` with a three.js mandala, story, features, demo video, calendar showcase, FAQ, terms and privacy pages, and structured data for search. |
 | **Installable PWA** | Web app manifest with shortcuts, a service worker, cached static assets and an offline fallback page. |
 | **Open in app** | On Android browsers a floating *Open in app* button opens the native app. If it is not installed, the browser goes to `/get-app`, which redirects to the latest stable APK from GitHub Releases. The button is hidden when the site is installed as a PWA, and can be dismissed. |
@@ -228,7 +228,7 @@ sequenceDiagram
   A-->>C: done event
 ```
 
-`useSendMessage` → `sendMessage` → `streamReply` → `POST /v1/chats/:id/messages` with `Accept: text/event-stream`. Each `text` event is appended to the visible reply as it arrives. The thinking level is `high` when Deep Think is on and `medium` otherwise. The server saves the finished conversation itself, so the client never sends the history back. Starting a new message aborts any reply still streaming, and the first message of a chat also asks the API for a title (`POST /v1/chats/:id/title`).
+`useSendMessage` → `sendMessage` → `streamReply` → `POST /v1/chats/:id/messages` with `Accept: text/event-stream`. Each `text` event is appended to the visible reply as it arrives. The thinking level is `high` when Deep Think is on and `medium` otherwise. The custom instruction from Settings, if any, is sent as `persona` (up to 2000 characters). The server saves the finished conversation itself, so the client never sends the history back. Starting a new message aborts any reply still streaming, and the first message of a chat also asks the API for a title (`POST /v1/chats/:id/title`).
 
 ### Pages and routes
 
@@ -249,7 +249,7 @@ All paths are relative to `NEXT_PUBLIC_API_URL`. The API's own README is the sou
 
 | Area | Calls |
 | --- | --- |
-| Sign-in (send cookies) | `POST /v1/auth/google` · `POST /v1/auth/otp/request` · `POST /v1/auth/otp/verify` · `POST /v1/auth/refresh` · `POST /v1/auth/logout` |
+| Sign-in (send cookies) | `POST /v1/auth/google` · `POST /v1/auth/otp/request` · `POST /v1/auth/otp/verify` · `POST /v1/auth/refresh` · `POST /v1/auth/logout` · `POST /v1/auth/logout-all` (bearer token, no cookies) |
 | Profile | `GET /v1/me` · `PATCH /v1/me` (name and language only) · `GET /v1/me/memories` · `DELETE /v1/me/memories` |
 | Chats | `GET /v1/chats` · `POST /v1/chats` · `GET`, `PATCH`, `DELETE /v1/chats/:id` · `GET /v1/chats/:id/export` · `POST /v1/chats/import` · `POST /v1/chats/:id/title` |
 | AI | `POST /v1/chats/:id/messages` (server-sent events) · `POST /v1/enhance` |
@@ -549,12 +549,11 @@ Current release: **2.4.4** (see the [changelog](CHANGELOG.md)).
 
 Settings and chat controls that are visible in the interface but not finished yet:
 
-- **Custom instruction.** It is saved in the browser, but is not yet sent with chat requests.
-- **Import and export of chats**, **delete all messages**, and **search in chat** are placeholders.
+- **Search in chat** is a placeholder.
 
 Cleanup candidates: `zod`, `js-cookie` and `@next/third-parties` are still declared in `package.json` but nothing in `src/` imports them since the move to the separate API.
 
-The wider plan lives in [`Sanatan AI — Build Plan.md`](Sanatan%20AI%20%E2%80%94%20Build%20Plan.md): setting actions, custom instructions, alerts, search in chat, and a daily shloka widget.
+The wider plan lives in [`Sanatan AI — Build Plan.md`](Sanatan%20AI%20%E2%80%94%20Build%20Plan.md): setting actions, alerts, search in chat, and a daily shloka widget.
 
 ## Privacy and limitations
 

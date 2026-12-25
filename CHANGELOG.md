@@ -1,4 +1,9 @@
 # Unreleased
+- **Custom instruction is now used.** The instruction written in Settings is sent with each message (up to 2000 characters). Needs a `sanatanai-api` that accepts `persona`.
+- **Logout** and **Logout from all devices** buttons in Settings. The unfinished *Delete All Messages* button is removed.
+- Fix: attaching several files at once keeps all of them, a removed file can be picked again, upper-case extensions are accepted and duplicate files are refused.
+- Fix: Enter no longer sends while an IME is composing.
+- The privacy text (English and Hindi) lists more of the data collected, who receives it and the choices available.
 - **Export and import chats.** *Export current Chat* (Settings and the chat menu) saves the chat, attachments included, as `<chat name>.sanatan` (zipped JSON); *Import a Chat* adds such a file as a new chat and opens it. The same files work in the Android app. Needs `sanatanai-api` with `GET /v1/chats/:id/export` and `POST /v1/chats/import`.
 - Fix: the shine on Settings cards no longer catches taps meant for the buttons under it.
 - **Every chat has its own address, `/app/[id]`.** Choosing a chat updates the address without reloading; Back and Forward move between chats, and reloading or sharing the address opens the same chat. *Open in app* passes the open chat to the Android app.
