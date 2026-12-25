@@ -58,11 +58,18 @@ export const locales = {
       "Conversation data: the messages, attachments, and AI-saved memories in your chats.",
       "Sign-in data: a Google sign-in token, or a one-time passcode emailed to you — verification codes are deleted automatically within minutes.",
       "Basic technical data, such as the secure cookie that keeps you signed in.",
+      "A record of each signed-in session, including your browser and device details. It expires after a period of inactivity.",
+      "Your IP address and browser details, in server logs and to limit abuse.",
+      "Usage data through Google Analytics, such as pages visited, device and browser type, and approximate location. Google Analytics uses cookies.",
+      "Your custom instruction for the AI, if you write one. It is kept in your browser and sent with your messages, and we do not save it on our servers.",
+      "Voice input is turned into text by your browser's speech recognition, which may send audio to the browser's provider. We receive only the text you send.",
     ],
     privacySectionUse: "How We Use It",
     privacyUse: [
       "To open chats and memories quickly, a copy of them is kept in this browser's storage (IndexedDB). Signing out removes it.",
       "To run your account, save your chat history, and remember your preferences and AI memories.",
+      "Your theme, custom instruction and terms acceptance are kept in this browser's local storage, and stay there after you sign out.",
+      "To understand how Sanatan AI is used, through Google Analytics.",
       <>
         To generate responses using <b>Google Gemini</b>, and to search the web
         using <b>Tavily</b> when the assistant decides it&apos;s needed.
@@ -76,12 +83,15 @@ export const locales = {
     privacySectionShare: "Who We Share It With",
     privacyShare: [
       "We share data only with the service providers that run Sanatan AI — Google, Tavily, Resend, MongoDB, and Vercel — solely to operate the features above.",
+      "Your messages, attachments, name, saved memories and custom instruction are sent to Google Gemini to write replies. Web searches and page addresses are sent to Tavily.",
       "We do not sell your personal data.",
     ],
     privacySectionChoices: "Your Choices",
     privacyChoices: [
-      "Delete individual chats or messages, or delete all messages, at any time.",
+      "Delete individual chats or messages at any time. Your chats and memories are kept until you delete them or ask us to delete your data.",
       "View or remove your saved AI memories from settings.",
+      "Export or import chats, and change or clear your custom instruction, from settings.",
+      "Log out of this device, or of all devices, from settings.",
       <>
         Request access to or deletion of your data by contacting{" "}
         <a href="mailto:great.sanatan.ai@gmail.com" className="underline">
@@ -119,7 +129,6 @@ export const locales = {
     search: "Search in Chat",
     voice: "Speak",
     send: "Send",
-    deleteAllMessages: "Delete All Messages",
     profileTooltip: "Customize your Sanatan AI experience",
     searchGeetaTooltip: "Search and explore Bhagavad Gita verses",
     calendarTooltip: "Explore Hindu Calendar",
@@ -133,6 +142,7 @@ export const locales = {
     pleaseWriteMessage: "Please write a message...",
     fileLimitExceeded: "File limit exceeded",
     unsupportedFileType: "This file type is not supported",
+    fileAlreadyAdded: "This file is already attached",
     messageCopied: "Message copied",
     termsAgree: (
       <>
@@ -146,7 +156,6 @@ export const locales = {
         </a>
       </>
     ),
-    deleteAllConfirmation: "Are you sure you want to delete all messages?",
     pleaseEnterTextToEnhance: "Please enter text to enhance.",
     failedToEnhancePrompt: "Unable to enhance prompt.",
     memoryAdded: "Memory added",
@@ -190,6 +199,10 @@ export const locales = {
     ],
     googleLogin: "Sign in with Google",
     persona: "Custom instruction for AI",
+    account: "Account",
+    logout: "Logout",
+    logoutAll: "Logout from all devices",
+    logoutAllFailed: "Could not log out from all devices",
     chatActions: "Chat Actions",
     import: "Import / Export",
     importChat: "Import a Chat",
@@ -261,11 +274,18 @@ export const locales = {
       "बातचीत का डेटा: आपकी चैट में मौजूद संदेश, अटैचमेंट, और एआई द्वारा सहेजी गई मेमोरी।",
       "साइन-इन डेटा: Google साइन-इन टोकन, या आपके ईमेल पर भेजा गया एक बार का पासकोड — सत्यापन कोड कुछ ही मिनटों में स्वतः हटा दिए जाते हैं।",
       "बुनियादी तकनीकी डेटा, जैसे वह सुरक्षित कुकी जो आपको साइन-इन रखती है।",
+      "हर साइन-इन सत्र का रिकॉर्ड, जिसमें आपके ब्राउज़र और डिवाइस का विवरण शामिल है। कुछ समय तक उपयोग न होने पर यह समाप्त हो जाता है।",
+      "सर्वर लॉग में और दुरुपयोग रोकने के लिए आपका IP पता और ब्राउज़र का विवरण।",
+      "Google Analytics के माध्यम से उपयोग का डेटा, जैसे देखे गए पेज, डिवाइस और ब्राउज़र का प्रकार, और अनुमानित स्थान। Google Analytics कुकी का उपयोग करता है।",
+      "एआई के लिए आपका खास निर्देश, यदि आप लिखते हैं। यह आपके ब्राउज़र में रखा जाता है और आपके संदेशों के साथ भेजा जाता है, हम इसे अपने सर्वर पर सहेजते नहीं हैं।",
+      "वॉइस इनपुट को आपके ब्राउज़र की स्पीच रिकग्निशन सेवा टेक्स्ट में बदलती है, जो ऑडियो ब्राउज़र के प्रदाता को भेज सकती है। हमें केवल आपका भेजा हुआ टेक्स्ट मिलता है।",
     ],
     privacySectionUse: "हम इसका उपयोग कैसे करते हैं",
     privacyUse: [
       "चैट और मेमोरी जल्दी खोलने के लिए उनकी एक प्रति इस ब्राउज़र के स्टोरेज (IndexedDB) में रखी जाती है। साइन-आउट करने पर वह हट जाती है।",
       "आपका खाता चलाने, चैट इतिहास सहेजने, और आपकी प्राथमिकताओं व एआई मेमोरी को याद रखने के लिए।",
+      "आपकी थीम, खास निर्देश और नियमों की स्वीकृति इस ब्राउज़र के लोकल स्टोरेज में रखी जाती है, और साइन-आउट करने के बाद भी वहीं रहती है।",
+      "Google Analytics के माध्यम से यह समझने के लिए कि सनातन एआई का उपयोग कैसे होता है।",
       <>
         <b>Google Gemini</b> का उपयोग करके उत्तर तैयार करने के लिए, और जब सहायक
         आवश्यक समझे तब <b>Tavily</b> से वेब खोजने के लिए।
@@ -279,12 +299,15 @@ export const locales = {
     privacySectionShare: "हम इसे किसके साथ साझा करते हैं",
     privacyShare: [
       "हम डेटा केवल उन सेवा प्रदाताओं के साथ साझा करते हैं जो सनातन एआई को चलाते हैं — Google, Tavily, Resend, MongoDB, और Vercel — और केवल ऊपर बताई गई सुविधाओं के लिए।",
+      "उत्तर लिखने के लिए आपके संदेश, अटैचमेंट, नाम, सहेजी गई मेमोरी और खास निर्देश Google Gemini को भेजे जाते हैं। वेब खोज और पेज के पते Tavily को भेजे जाते हैं।",
       "हम आपका व्यक्तिगत डेटा नहीं बेचते।",
     ],
     privacySectionChoices: "आपके विकल्प",
     privacyChoices: [
-      "किसी भी समय अलग-अलग चैट या संदेश हटाएं, या सभी संदेश एक साथ हटाएं।",
+      "किसी भी समय अलग-अलग चैट या संदेश हटाएं। आपकी चैट और मेमोरी तब तक रखी जाती हैं जब तक आप उन्हें हटा न दें या हमसे अपना डेटा हटाने को न कहें।",
       "सेटिंग्स से अपनी सहेजी गई एआई मेमोरी देखें या हटाएं।",
+      "सेटिंग्स से चैट निर्यात या आयात करें, और अपना खास निर्देश बदलें या हटाएं।",
+      "सेटिंग्स से इस डिवाइस या सभी डिवाइस से लॉग आउट करें।",
       <>
         अपने डेटा तक पहुंच या उसे हटाने का अनुरोध करने के लिए{" "}
         <a href="mailto:great.sanatan.ai@gmail.com" className="underline">
@@ -336,7 +359,6 @@ export const locales = {
     sendOTP: "ओटीपी भेजें",
     resendOTP: "ओटपी वापस भेजें",
     requestOtpIn: "नए ओटपी के लिए प्रतीक्षा करें: ",
-    deleteAllMessages: "सभी संदेश हटाएं",
     profileTooltip: "अपने Sanatan AI अनुभव को अनुकूलित करें",
     searchGeetaTooltip: "भगवद गीता के श्लोक खोजें और देखें",
     errorInvalidOtp: "ओटीपी गलत है",
@@ -350,9 +372,8 @@ export const locales = {
     pleaseWriteMessage: "कृपया एक संदेश लिखें...",
     fileLimitExceeded: "फ़ाइल सीमा पार हो गई",
     unsupportedFileType: "यह फ़ाइल समर्थित नहीं है",
+    fileAlreadyAdded: "यह फ़ाइल पहले से जुड़ी हुई है",
     messageCopied: "संदेश कॉपी किया गया",
-    deleteAllConfirmation:
-      "क्या आप सुनिश्चित हैं कि आप सभी संदेश हटाना चाहते हैं?",
     pleaseEnterTextToEnhance: "कृपया सुधारने के लिए पाठ दर्ज करें।",
     failedToEnhancePrompt: "प्रॉम्प्ट को सुधारने में विफल",
     memoryAdded: "मेमोरी जोड़ी गई",
@@ -393,6 +414,10 @@ export const locales = {
     ],
     googleLogin: "Google से साइन इन करें",
     persona: "एआई को खास निर्देश",
+    account: "खाता",
+    logout: "लॉग आउट",
+    logoutAll: "सभी डिवाइस से लॉग आउट",
+    logoutAllFailed: "सभी डिवाइस से लॉग आउट नहीं हो सका",
     chatActions: "चैट संबंधी क्रियाएं",
     import: "आयात / निर्यात",
     importChat: "चैट आयात करें",

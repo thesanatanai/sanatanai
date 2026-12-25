@@ -1,5 +1,6 @@
 import { streamReply } from "./api";
 import { logger } from "./utils";
+import { useChatStore } from "@/stores/chatStore";
 
 let activeAbortController: AbortController | null = null;
 let activeAnimationFrame: number | null = null;
@@ -29,7 +30,13 @@ export async function sendMessage(
 
   let buffer = "";
   try {
-    const reply = streamReply(id, message, deepThink ? "high" : "medium", abortController.signal);
+    const reply = streamReply(
+      id,
+      message,
+      deepThink ? "high" : "medium",
+      abortController.signal,
+      useChatStore.getState().persona,
+    );
     for await (const event of reply) {
       if (abortController.signal.aborted) break;
       if (event.type === "error") {

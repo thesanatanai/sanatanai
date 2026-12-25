@@ -70,6 +70,13 @@ export async function signOut() {
   } catch {}
 }
 
+/** Ends every session of the user, on every device. Throws when the server could not do it. */
+export async function signOutEverywhere() {
+  const response = await apiFetch("/v1/auth/logout-all", { method: "POST" });
+  if (!response.ok) throw await toError(response);
+  endSession();
+}
+
 // ---------------------------------------------------------------- requests
 
 interface RequestOptions extends Omit<RequestInit, "body" | "credentials"> {
@@ -289,10 +296,16 @@ export async function* streamReply(
   message: Pick<ChatHistory[0], "parts">,
   thinking: "low" | "medium" | "high",
   signal?: AbortSignal,
+  persona?: string,
 ): AsyncGenerator<ChatEvent> {
   const response = await apiFetch(`/v1/chats/${encodeURIComponent(id)}/messages`, {
     method: "POST",
-    json: { message: { parts: message.parts }, thinking },
+    json: {
+      message: { parts: message.parts },
+      thinking,
+      // The API accepts at most 2000 characters.
+      persona: persona?.trim().slice(0, 2000) || undefined,
+    },
     headers: { Accept: "text/event-stream" },
     signal,
   });

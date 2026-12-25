@@ -106,6 +106,8 @@ export default function Footer() {
             placeholder={placeHolder}
             onChange={(e) => setUserMessage(e.target.value)}
             onKeyDown={(e) => {
+              // Enter while composing (IME) confirms the text, it does not send.
+              if (e.nativeEvent.isComposing) return;
               if (e.key == "Enter" && (e.ctrlKey || (isPC && !e.shiftKey)))
                 return sendMessage(userMessage, {
                   ...e,

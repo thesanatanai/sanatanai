@@ -15,6 +15,8 @@ export default function useFileManager([stateFiles, setFiles]: uStat<
 
   function handleInput(ev: ChangeEvent<HTMLInputElement, HTMLInputElement>) {
     const files = Array.from((ev.target as HTMLInputElement).files as FileList);
+    // Cleared so that picking the same file again still fires `change`.
+    ev.target.value = "";
     if (!files?.length) return;
     handleFiles(files);
   }
@@ -45,7 +47,7 @@ export default function useFileManager([stateFiles, setFiles]: uStat<
       const name = file.name;
       const isPlainTextFallback =
         file.type === "" || file.type.startsWith("text/");
-      if (!fileExtensions.includes(name.split(".").at(-1)!) && !isPlainTextFallback) {
+      if (!fileExtensions.includes(name.split(".").at(-1)!.toLowerCase()) && !isPlainTextFallback) {
         notification("unsupportedFileType", {
           language: true,
           type: "error",
@@ -57,19 +59,30 @@ export default function useFileManager([stateFiles, setFiles]: uStat<
       reader.onload = (e) => {
         const result = e.target?.result;
         if (!result || typeof result !== "string") return;
+        const content = result.split(",")[1];
+        // The same name or the same contents counts as the same file.
+        const isSame = (f: UserFileData) =>
+          f.filename == name || f.maindata.content === content;
+        if (stateFiles.some(isSame)) {
+          notification("fileAlreadyAdded", { language: true, type: "error" });
+          return;
+        }
         const fileData: UserFileData = {
           maindata: {
             file: file,
             type: type,
-            content: result.split(",")[1],
+            content: content,
           },
           filename: name,
           isImage: isImage,
           wholeData: result,
         };
-        if (!stateFiles.some((f) => f.filename == name)) {
-          setFiles([...stateFiles, fileData]);
-        }
+        // Functional form: several files finish reading before the next render.
+        setFiles((current) =>
+          current.length >= 3 || current.some(isSame)
+            ? current
+            : [...current, fileData],
+        );
       };
       reader.onerror = () => {
         notification("errorReading", {
@@ -116,7 +129,7 @@ export default function useFileManager([stateFiles, setFiles]: uStat<
   }
 
   function removeFile(name: string) {
-    setFiles(stateFiles.filter((file) => file.filename !== name));
+    setFiles((current) => current.filter((file) => file.filename !== name));
     notification("successfullyRemoved", {
       language: true,
       type: "success",

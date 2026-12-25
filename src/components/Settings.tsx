@@ -1,6 +1,7 @@
 "use client";
 import "@/css/settings.css";
-import { SettingsIcon } from "lucide-react";
+import { LogOut, MonitorSmartphone, SettingsIcon } from "lucide-react";
+import { endSession, signOut, signOutEverywhere } from "@/utils/api";
 import Lordicon from "./Lordicon";
 import { useAppStore } from "@/stores/appStore";
 import { useChatStore } from "@/stores/chatStore";
@@ -28,6 +29,11 @@ export default function Settings() {
   const setTheme = modifySetter(setTheTheme, t("themeLabel"), notification);
   const setLanguage = modifySetter(setTheLanguage, t("languageLabel"), notification);
   const [memoryOpen, setMemoryOpen] = useState(false);
+  const logout = () => void signOut().then(endSession);
+  const logoutAll = () =>
+    void signOutEverywhere().catch(() =>
+      notification("logoutAllFailed", { type: "error", language: true }),
+    );
   return (
     <>
       {open ? (
@@ -125,10 +131,6 @@ export default function Settings() {
                 <label>
                   <Language need="chatActions" />
                 </label>
-                <button className="btn-gradient mb-2 gap-1 center-flex">
-                  <Lordicon src="trash" target="parent" />
-                  <Language need="deleteAllMessages" />
-                </button>
                 <button className="btn-gradient gap-1 center-flex" onClick={() => setMemoryOpen(true)}>
                   <Lordicon src="manage" target="parent" />
                   <Language need="manageAIMemory" />
@@ -150,6 +152,19 @@ export default function Settings() {
                   <Language need="exportChat" />
                 </button>
               </SettingItem>
+              <SettingItem className="col">
+                <label>
+                  <Language need="account" />
+                </label>
+                <button className="btn-gradient center-flex gap-1 mb-2" onClick={logout}>
+                  <LogOut size={20} />
+                  <Language need="logout" />
+                </button>
+                <button className="btn-gradient center-flex gap-1" onClick={logoutAll}>
+                  <MonitorSmartphone size={20} />
+                  <Language need="logoutAll" />
+                </button>
+              </SettingItem>
             </div>
             <SettingItem className="min-w-full mt-5">
               <label>
@@ -160,6 +175,7 @@ export default function Settings() {
               </label>
               <textarea
                 value={custom}
+                maxLength={2000}
                 onChange={(e) => setCustom(e.target.value)}
                 className="modern-input resize-none h-40"
               />

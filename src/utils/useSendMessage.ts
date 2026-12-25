@@ -68,7 +68,7 @@ function useSendMessage(
       files.forEach((file) => {
         newMessage.parts.push({
           inlineData: {
-            mimeType: file.maindata.file.type.replace(
+            mimeType: file.maindata.type.replace(
               "application/json",
               "text/plain",
             ),
