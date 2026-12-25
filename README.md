@@ -79,7 +79,8 @@ Sanatan AI is a conversational assistant for Sanatan Dharma and general question
 
 Everything that holds state or talks to a model lives in the separate **[Sanatan AI API](https://github.com/thesanatanai/sanatanai-api)**: sign-in, profiles and memories, saved chats, and the Gemini conversation with its tools. This app only renders, and calls that API.
 
-> \[!NOTE\] AI output is informational and can be wrong. It is not a substitute for qualified spiritual, medical, legal or financial advice.
+> [!NOTE]
+> AI output is informational and can be wrong. It is not a substitute for qualified spiritual, medical, legal or financial advice.
 
 ## Features
 
