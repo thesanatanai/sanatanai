@@ -1,4 +1,4 @@
-/** Export and import of a chat as a file. */
+/** Export and import of a chat as a `.sanatan` file. */
 import notification from "@/components/Notification";
 import { useChatStore } from "@/stores/chatStore";
 import { ApiError, exportChatFile, importChatFile } from "./api";
@@ -10,11 +10,12 @@ export function chatFileName(title: string) {
   const clean = title.replace(/[\\/:*?"<>|\u0000-\u001f]+/g, " ").replace(/\s+/g, " ");
   // Cut by characters, not UTF-16 units, so an emoji is never halved.
   const name = Array.from(clean.replace(/^[. ]+/, "")).slice(0, 60).join("").replace(/[. ]+$/, "");
-  return `${name || "chat"}.sanatan.json`;
+  return `${name || "chat"}.sanatan`;
 }
 
-function download(name: string, content: string) {
-  const url = URL.createObjectURL(new Blob([content], { type: "application/json" }));
+function download(name: string, content: ArrayBuffer) {
+  // Not "application/zip": some browsers would add ".zip" to the name.
+  const url = URL.createObjectURL(new Blob([content], { type: "application/octet-stream" }));
   const link = document.createElement("a");
   link.href = url;
   link.download = name;
@@ -29,7 +30,8 @@ function download(name: string, content: string) {
 export async function exportChat(id: string) {
   try {
     const file = await exportChatFile(id);
-    download(chatFileName(file.title), JSON.stringify(file, null, 2));
+    const title = useChatStore.getState().chats.find((chat) => chat.id === id)?.title ?? "";
+    download(chatFileName(title), file);
     notification("chatExported", { type: "success" });
   } catch (error) {
     logger("Could not export the chat:", error);
@@ -45,13 +47,7 @@ export async function importChat(file: Blob) {
   if (importing) return;
   importing = true;
   try {
-    let content: unknown;
-    try {
-      content = JSON.parse(await file.text());
-    } catch {
-      return notification("invalidChatFile", { type: "error" });
-    }
-    const { id } = await importChatFile(content);
+    const { id } = await importChatFile(file);
     // The list first, so that the new chat is in it when it opens. The import has worked either way.
     await getChats().catch(() => {});
     openChat(id);
@@ -72,7 +68,8 @@ export async function importChat(file: Blob) {
 export function pickChatFile() {
   const input = document.createElement("input");
   input.type = "file";
-  input.accept = ".json,application/json";
+  // The types as well: some phones grey out an extension they do not know.
+  input.accept = ".sanatan,application/zip,application/octet-stream";
   input.onchange = () => {
     const file = input.files?.[0];
     if (file) void importChat(file);

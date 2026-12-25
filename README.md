@@ -88,7 +88,7 @@ Everything that holds state or talks to a model lives in the separate **[Sanatan
 | **Chat** | Persistent conversations, answers streamed word by word (server-sent events), up to three file or image attachments per message, prompt enhancement, voice input, read-aloud, and an optional *Deep Think* mode that asks the model to reason harder. Chats get an automatic title after the first message and are grouped by recency in the sidebar. |
 | **Rich responses** | Markdown with syntax-highlighted code, KaTeX maths, interactive Mermaid diagrams, and custom blocks for shlokas, timelines, badges, meters and follow-up buttons. See [Rich responses in chat](#rich-responses-in-chat). |
 | **Sign-in** | Google sign-in (with One Tap) and one-time six-digit email codes. Both are verified and issued by the API. |
-| **Export / import** | A chat can be saved as a file (with its attachments) from Settings or the chat menu, and imported as a new chat, here or in the Android app. |
+| **Export / import** | A chat can be saved as `<chat name>.sanatan` (zipped JSON, with its attachments) from Settings or the chat menu, and imported as a new chat, here or in the Android app. |
 | **Personalisation** | Display name, preferred language (`en` / `hi`), theme (light, dark or automatic), and AI-managed memories that you can review and delete. |
 | **Public site** | A scroll-driven bilingual landing page at `/` and `/hi` with a three.js mandala, story, features, demo video, calendar showcase, FAQ, terms and privacy pages, and structured data for search. |
 | **Installable PWA** | Web app manifest with shortcuts, a service worker, cached static assets and an offline fallback page. |

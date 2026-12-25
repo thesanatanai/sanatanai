@@ -9,14 +9,10 @@ import { fakeApi, json, signIn } from "../helpers/api";
 
 vi.mock("@/components/Lordicon", () => ({ default: () => null, Icon: () => null }));
 
-const file = {
-  format: "sanatan-ai-chat",
-  version: 1,
-  exportedAt: "2026-01-01T00:00:00.000Z",
-  title: "Cats",
-  messages: [{ role: "user", parts: [{ text: "hi" }] }],
-};
-const blob = (content: string) => new Blob([content], { type: "application/json" });
+/** Stands for the zipped bytes, which the site never looks into. */
+const bytes = new Uint8Array([0x50, 0x4b, 3, 4, 0, 255]);
+const chatFile = () => new Response(bytes, { headers: { "Content-Type": "application/zip" } });
+const upload = () => new Blob([bytes]);
 const fail = (status: number, code?: string) => () => json({ error: "no", code }, { status });
 
 let notices: ReturnType<typeof recordNotifications>;
@@ -44,23 +40,25 @@ const messages = () => notices.sent.map((notice) => notice.message);
 
 describe("chatFileName", () => {
   it.each([
-    ["About Arjuna", "About Arjuna.sanatan.json"],
-    ["गीता: अध्याय 2?", "गीता अध्याय 2.sanatan.json"],
-    ["../../etc/passwd", "etc passwd.sanatan.json"],
-    ["  ...  ", "chat.sanatan.json"],
+    ["About Arjuna", "About Arjuna.sanatan"],
+    ["गीता: अध्याय 2?", "गीता अध्याय 2.sanatan"],
+    ["../../etc/passwd", "etc passwd.sanatan"],
+    ["  ...  ", "chat.sanatan"],
   ])("makes %j safe", (title, name) => {
     expect(chatFileName(title)).toBe(name);
   });
 });
 
 describe("exportChat", () => {
-  it("downloads the file the API made", async () => {
-    fakeApi({ "GET /v1/chats/a/export": file });
+  it("downloads the file the API made, named after the chat", async () => {
+    fakeApi({ "GET /v1/chats/a/export": chatFile });
+    setChat({ chats: [{ id: "a", title: "Cats", timestamp: 1, index: 0 }] });
 
     await exportChat("a");
 
-    expect(downloads.map((d) => d.name)).toEqual(["Cats.sanatan.json"]);
-    expect(JSON.parse(await downloads[0]!.blob.text())).toEqual(file);
+    expect(downloads.map((d) => d.name)).toEqual(["Cats.sanatan"]);
+    expect(downloads[0]!.blob.type).toBe("application/octet-stream");
+    expect(downloads[0]!.blob.size).toBe(bytes.length);
     expect(messages()).toEqual(["chatExported"]);
   });
 
@@ -78,30 +76,23 @@ describe("exportChat", () => {
 });
 
 describe("importChat", () => {
-  it("adds the chat, opens it and closes the settings", async () => {
+  it("sends the file as it is, opens the new chat and closes the settings", async () => {
     const chats = [{ id: "new", title: "Cats", timestamp: 2 }];
     const { calls } = fakeApi({
       "POST /v1/chats/import": () => json(chats[0], { status: 201 }),
       "GET /v1/chats": chats,
-      "GET /v1/chats/new": { ...chats[0], messages: file.messages },
+      "GET /v1/chats/new": { ...chats[0], messages: [] },
     });
     setChat({ currentSessionId: "old", settingsOpen: true });
+    const file = upload();
 
-    await importChat(blob(JSON.stringify(file)));
+    await importChat(file);
 
-    expect(calls[0]!.body).toEqual(file);
+    expect(calls[0]!.body).toBe(file);
+    expect(calls[0]!.headers["content-type"]).toBe("application/zip");
     await vi.waitFor(() => expect(useChatStore.getState().chatSync).toBe("idle"));
     expect(useChatStore.getState()).toMatchObject({ currentSessionId: "new", settingsOpen: false, chats });
     expect(messages()).toEqual(["chatImported"]);
-  });
-
-  it("sends nothing when the file is not JSON", async () => {
-    const { calls } = fakeApi({});
-
-    await importChat(blob("not json"));
-
-    expect(calls).toEqual([]);
-    expect(messages()).toEqual(["invalidChatFile"]);
   });
 
   it.each([
@@ -112,7 +103,7 @@ describe("importChat", () => {
     fakeApi({ "POST /v1/chats/import": fail(status) });
     setChat({ currentSessionId: "old" });
 
-    await importChat(blob("{}"));
+    await importChat(upload());
 
     expect(useChatStore.getState().currentSessionId).toBe("old");
     expect(messages()).toEqual([notice]);
@@ -121,7 +112,7 @@ describe("importChat", () => {
 
 describe("the buttons", () => {
   it("export the open chat from the settings and from the chat menu", async () => {
-    const { calls } = fakeApi({ "GET /v1/chats/a/export": file });
+    const { calls } = fakeApi({ "GET /v1/chats/a/export": chatFile });
     setChat({ currentSessionId: "a", settingsOpen: true });
     render(
       <>
@@ -136,13 +127,13 @@ describe("the buttons", () => {
     expect(calls.map((call) => call.path)).toEqual(["/v1/chats/a/export", "/v1/chats/a/export"]);
   });
 
-  it("asks for a JSON file to import", () => {
+  it("asks for a .sanatan file to import", () => {
     const click = vi.spyOn(HTMLInputElement.prototype, "click").mockImplementation(() => {});
 
     pickChatFile();
 
     const input = click.mock.contexts[0] as HTMLInputElement;
     expect(input.type).toBe("file");
-    expect(input.accept).toContain(".json");
+    expect(input.accept).toContain(".sanatan");
   });
 });

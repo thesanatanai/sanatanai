@@ -18,7 +18,7 @@ export interface Call {
   /** The path after the API's origin, such as `/v1/chats`. */
   path: string;
   method: string;
-  /** The parsed JSON body, or undefined when there was none. */
+  /** The parsed JSON body, a file body as it was sent, or undefined when there was none. */
   body: unknown;
   /** What the request said about cookies: the session only travels when this is "include". */
   credentials: RequestCredentials | undefined;
@@ -40,7 +40,7 @@ export function fakeApi(routes: Record<string, Handler | unknown>) {
     const call: Call = {
       path: url.slice(API.length),
       method: init.method ?? "GET",
-      body: typeof init.body === "string" ? JSON.parse(init.body) : undefined,
+      body: typeof init.body === "string" ? JSON.parse(init.body) : (init.body ?? undefined),
       credentials: init.credentials,
       headers: Object.fromEntries(headers),
       signal: init.signal,

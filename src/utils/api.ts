@@ -75,15 +75,18 @@ export async function signOut() {
 interface RequestOptions extends Omit<RequestInit, "body" | "credentials"> {
   /** A JSON body. Sets the content type. */
   json?: unknown;
+  /** A chat file as the body. Sets the content type. */
+  chatFile?: Blob;
 }
 
 /**
  * @param withCookies Send and accept cookies. Only the calls that make or end a session do.
  *   Everything else carries the in-memory access token instead.
  */
-function rawRequest(path: string, { json, headers, ...init }: RequestOptions = {}, withCookies = false) {
+function rawRequest(path: string, { json, chatFile, headers, ...init }: RequestOptions = {}, withCookies = false) {
   const merged = new Headers(headers);
   if (json !== undefined) merged.set("Content-Type", "application/json");
+  if (chatFile) merged.set("Content-Type", "application/zip");
   const token = withCookies ? null : getAccessToken();
   if (token) merged.set("Authorization", `Bearer ${token}`);
   return fetch(API_URL + path, {
@@ -91,6 +94,7 @@ function rawRequest(path: string, { json, headers, ...init }: RequestOptions = {
     headers: merged,
     credentials: withCookies ? "include" : "omit",
     ...(json !== undefined && { body: JSON.stringify(json) }),
+    ...(chatFile && { body: chatFile }),
   });
 }
 
@@ -243,20 +247,19 @@ export const patchChat = (id: string, changes: Partial<Pick<fullChat, "title" | 
     json: { ...changes, ...(changes.messages && { messages: storable(changes.messages) }) },
   });
 
-/** What "Export chat" saves: the API writes and reads it, the site only moves the file. */
-export interface ChatFile {
-  format: string;
-  version: number;
-  exportedAt: string;
-  title: string;
-  messages: Pick<ChatHistory[0], "role" | "parts">[];
+/**
+ * The bytes of a chat as a `.sanatan` file: zipped JSON, which the API writes and reads.
+ * The site only moves it.
+ */
+export async function exportChatFile(id: string) {
+  const response = await apiFetch(`/v1/chats/${encodeURIComponent(id)}/export`);
+  if (!response.ok) throw await toError(response);
+  return response.arrayBuffer();
 }
 
-export const exportChatFile = (id: string) => call<ChatFile>(`/v1/chats/${encodeURIComponent(id)}/export`);
-
-/** Makes a new chat from a parsed chat file. The API checks what is in it. */
-export const importChatFile = (file: unknown) =>
-  call<{ id: string }>("/v1/chats/import", { method: "POST", json: file });
+/** Makes a new chat from a chat file. The API checks what is in it. */
+export const importChatFile = (file: Blob) =>
+  call<{ id: string }>("/v1/chats/import", { method: "POST", chatFile: file });
 
 export const removeChat = (id: string) => call<void>(`/v1/chats/${encodeURIComponent(id)}`, { method: "DELETE" });
 

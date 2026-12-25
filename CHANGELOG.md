@@ -1,5 +1,5 @@
 # Unreleased
-- **Export and import chats.** *Export current Chat* (Settings and the chat menu) saves the chat, attachments included, as a `.sanatan.json` file; *Import a Chat* adds such a file as a new chat and opens it. The same files work in the Android app. Needs `sanatanai-api` with `GET /v1/chats/:id/export` and `POST /v1/chats/import`.
+- **Export and import chats.** *Export current Chat* (Settings and the chat menu) saves the chat, attachments included, as `<chat name>.sanatan` (zipped JSON); *Import a Chat* adds such a file as a new chat and opens it. The same files work in the Android app. Needs `sanatanai-api` with `GET /v1/chats/:id/export` and `POST /v1/chats/import`.
 - Fix: the shine on Settings cards no longer catches taps meant for the buttons under it.
 - **Every chat has its own address, `/app/[id]`.** Choosing a chat updates the address without reloading; Back and Forward move between chats, and reloading or sharing the address opens the same chat. *Open in app* passes the open chat to the Android app.
 - **Chats open from the browser's copy.** Chat names, opened chats and memories are stored in IndexedDB. A chat picked from the menu appears at once and is then updated from the API; sending and deleting wait for the update. Signing out clears the copy.
