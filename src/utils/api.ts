@@ -243,6 +243,21 @@ export const patchChat = (id: string, changes: Partial<Pick<fullChat, "title" | 
     json: { ...changes, ...(changes.messages && { messages: storable(changes.messages) }) },
   });
 
+/** What "Export chat" saves: the API writes and reads it, the site only moves the file. */
+export interface ChatFile {
+  format: string;
+  version: number;
+  exportedAt: string;
+  title: string;
+  messages: Pick<ChatHistory[0], "role" | "parts">[];
+}
+
+export const exportChatFile = (id: string) => call<ChatFile>(`/v1/chats/${encodeURIComponent(id)}/export`);
+
+/** Makes a new chat from a parsed chat file. The API checks what is in it. */
+export const importChatFile = (file: unknown) =>
+  call<{ id: string }>("/v1/chats/import", { method: "POST", json: file });
+
 export const removeChat = (id: string) => call<void>(`/v1/chats/${encodeURIComponent(id)}`, { method: "DELETE" });
 
 export const generateTitle = (id: string, message: string) =>

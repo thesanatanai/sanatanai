@@ -13,6 +13,7 @@ import {
 } from "lucide-react";
 import Lordicon from "./Lordicon";
 import { createNewChat, deleteChat } from "@/utils/chatActions";
+import { exportChat } from "@/utils/chatTransfer";
 import useRefManager from "@/utils/useRefManager";
 import { initGestures } from "@/utils/gestures";
 
@@ -89,7 +90,11 @@ export function SideMenu() {
           <Edit />
           <Language need="newChat" />
         </button>
-        <button className="chat-options-item">
+        <button
+          className="chat-options-item"
+          onClick={() => exportChat(currentSessionId)}
+          type="button"
+        >
           <Lordicon src="export" target="parent" />
           <Language need="exportChat" />
         </button>

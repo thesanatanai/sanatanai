@@ -85,6 +85,8 @@
   );
   transform: skewX(-20deg);
   transition: 0.5s;
+  /* Decoration only: it lies across the card's buttons until hover moves it away. */
+  pointer-events: none;
 }
 
 .setting-item:hover::after {

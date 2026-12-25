@@ -8,6 +8,7 @@ import { useState } from "react";
 import { Language, useT } from "@/utils/i18n";
 import { useNotification } from "./Notification";
 import Memory from "./Memory";
+import { exportChat, pickChatFile } from "@/utils/chatTransfer";
 
 export default function Settings() {
   const language = useAppStore((s) => s.language);
@@ -17,6 +18,7 @@ export default function Settings() {
   const theme = useAppStore((s) => s.mainTheme);
   const setTheTheme = useAppStore((s) => s.setMainTheme);
   const open = useChatStore((s) => s.settingsOpen);
+  const currentSessionId = useChatStore((s) => s.currentSessionId);
   const setShow = useChatStore((s) => s.setSettingsOpen);
   const custom = useChatStore((s) => s.persona);
   const setCustom = useChatStore((s) => s.setPersona);
@@ -136,13 +138,13 @@ export default function Settings() {
                 <label>
                   <Language need="import" />
                 </label>
-                <button className="btn-gradient center-flex gap-1 mb-2">
+                <button className="btn-gradient center-flex gap-1 mb-2" onClick={pickChatFile}>
                   <Lordicon src="import" target="parent" />
                   <Language need="importChat" />
                 </button>
                 <button
                   className="btn-gradient gap-1 center-flex"
-                  onClick={() => notification("Successfully exported")}
+                  onClick={() => exportChat(currentSessionId)}
                 >
                   <Lordicon src="export" target="parent" />
                   <Language need="exportChat" />
