@@ -9,6 +9,7 @@ import { useState } from "react";
 import { Language, useT } from "@/utils/i18n";
 import { useNotification } from "./Notification";
 import Memory from "./Memory";
+import confirmation from "./Confirmation";
 import { exportChat, pickChatFile } from "@/utils/chatTransfer";
 
 export default function Settings() {
@@ -29,11 +30,25 @@ export default function Settings() {
   const setTheme = modifySetter(setTheTheme, t("themeLabel"), notification);
   const setLanguage = modifySetter(setTheLanguage, t("languageLabel"), notification);
   const [memoryOpen, setMemoryOpen] = useState(false);
-  const logout = () => void signOut().then(endSession);
-  const logoutAll = () =>
-    void signOutEverywhere().catch(() =>
+  const logout = async () => {
+    const confirmed = await confirmation("logoutMessage", {
+      type: "danger",
+      title: "logoutTitle",
+      confirmLabel: "logout",
+    });
+    if (confirmed) await signOut().then(endSession);
+  };
+  const logoutAll = async () => {
+    const confirmed = await confirmation("logoutAllMessage", {
+      type: "danger",
+      title: "logoutAllTitle",
+      confirmLabel: "logoutAllConfirm",
+    });
+    if (!confirmed) return;
+    await signOutEverywhere().catch(() =>
       notification("logoutAllFailed", { type: "error", language: true }),
     );
+  };
   return (
     <>
       {open ? (
@@ -156,11 +171,11 @@ export default function Settings() {
                 <label>
                   <Language need="account" />
                 </label>
-                <button className="btn-gradient center-flex gap-1 mb-2" onClick={logout}>
+                <button className="btn-gradient btn-danger center-flex gap-1 mb-2" onClick={logout}>
                   <LogOut size={20} />
                   <Language need="logout" />
                 </button>
-                <button className="btn-gradient center-flex gap-1" onClick={logoutAll}>
+                <button className="btn-gradient btn-danger center-flex gap-1" onClick={logoutAll}>
                   <MonitorSmartphone size={20} />
                   <Language need="logoutAll" />
                 </button>

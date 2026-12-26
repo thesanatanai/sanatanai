@@ -10,3 +10,14 @@ afterEach(() => {
   sessionStorage.clear();
   resetStores();
 });
+
+// jsdom does not implement modal dialogs: opening and closing is all the tests need.
+if (typeof HTMLDialogElement !== "undefined" && !HTMLDialogElement.prototype.showModal) {
+  HTMLDialogElement.prototype.showModal = function () {
+    this.open = true;
+  };
+  HTMLDialogElement.prototype.close = function () {
+    this.open = false;
+    this.dispatchEvent(new Event("close"));
+  };
+}

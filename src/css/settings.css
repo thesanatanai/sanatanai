@@ -137,3 +137,9 @@
   background: rgba(255, 255, 255, 0.2);
   transform: rotate(90deg);
 }
+
+
+/* Logout buttons: red, so that they read as "danger". */
+.btn-gradient.btn-danger {
+  background: linear-gradient(45deg, #a93226, #e74c3c);
+}

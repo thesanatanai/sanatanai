@@ -1,3 +1,4 @@
+import confirmation from "@/components/Confirmation";
 import { useChatStore } from "@/stores/chatStore";
 import { setSession } from "./session";
 import { createChat, listChats, patchChat, removeChat } from "./api";
@@ -46,6 +47,18 @@ export async function deleteChat(id: string) {
   } catch {}
 }
 
+/** Asks first, then deletes the chat. */
+export async function confirmDeleteChat(id: string) {
+  const title = useChatStore.getState().chats.find((chat) => chat.id === id)?.title ?? "";
+  const confirmed = await confirmation("deleteChatMessage", {
+    type: "danger",
+    title: "deleteChatTitle",
+    confirmLabel: "delete",
+    vars: { title },
+  });
+  if (confirmed) await deleteChat(id);
+}
+
 export async function updateChat<K extends keyof fullChat>(id: string, changes: Record<K, fullChat[K]>) {
   try {
     await patchChat(id, changes as Parameters<typeof patchChat>[1]);
@@ -64,4 +77,23 @@ export async function deleteMessage(index: number) {
   return await updateChat(currentSessionId, {
     messages: newHistory
   });
+}
+
+/** Asks first, then removes the message. */
+export async function confirmDeleteMessage(index: number) {
+  const { currentSessionId, chatHistory } = useChatStore.getState();
+  const target = chatHistory[index];
+  if (!target) return;
+  const confirmed = await confirmation("deleteMessageMessage", {
+    type: "danger",
+    title: "deleteMessageTitle",
+    confirmLabel: "delete",
+  });
+  if (!confirmed) return;
+  // The chat can change under an open dialog (the Back button, a reply still arriving).
+  const now = useChatStore.getState();
+  const message = now.chatHistory[index];
+  if (now.currentSessionId !== currentSessionId || message?.role !== target.role) return;
+  if (!target.streaming && JSON.stringify(message.parts) !== JSON.stringify(target.parts)) return;
+  await deleteMessage(index);
 }

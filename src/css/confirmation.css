@@ -1,0 +1,105 @@
+/* The fallbacks are for pages that do not load the app's theme variables. */
+.confirmation {
+  --accent: #3498db;
+  --accent-button: #2471a3;
+  margin: auto;
+  width: min(92vw, 400px);
+  padding: 0;
+  border-radius: 20px;
+  border: 1px solid color-mix(in srgb, var(--text-color, #e3e3e3) 14%, transparent);
+  background: var(--primary-color, #070707);
+  color: var(--text-color, #e3e3e3);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
+}
+
+.confirmation.success {
+  --accent: #2ecc71;
+  --accent-button: #1e8449;
+}
+
+.confirmation.danger {
+  --accent: #e74c3c;
+  --accent-button: #c0392b;
+}
+
+.confirmation::backdrop {
+  background: rgba(0, 0, 0, 0.65);
+  backdrop-filter: blur(4px);
+}
+
+.confirmation[open] {
+  animation: confirmation-in 0.2s ease-out;
+}
+
+.confirmation-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  padding: 24px;
+  text-align: center;
+  overflow-wrap: anywhere;
+}
+
+.confirmation-icon {
+  display: grid;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 16%, transparent);
+}
+
+.confirmation h2 {
+  font-size: 1.35rem;
+  font-weight: 700;
+}
+
+.confirmation p {
+  opacity: 0.75;
+  line-height: 1.6;
+}
+
+.confirmation-actions {
+  display: flex;
+  gap: 12px;
+  width: 100%;
+  margin-top: 10px;
+}
+
+.confirmation-actions button {
+  flex: 1;
+  padding: 11px 16px;
+  border-radius: 30px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: filter 0.2s ease;
+}
+
+.confirmation-actions button:hover {
+  filter: brightness(1.15);
+}
+
+.confirmation-cancel {
+  border: 1px solid color-mix(in srgb, var(--text-color, #e3e3e3) 20%, transparent);
+  background: color-mix(in srgb, var(--text-color, #e3e3e3) 8%, transparent);
+}
+
+.confirmation-accept {
+  background: var(--accent-button);
+  color: #fff;
+}
+
+@keyframes confirmation-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px) scale(0.97);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .confirmation[open] {
+    animation: none;
+  }
+}

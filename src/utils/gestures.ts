@@ -35,6 +35,8 @@ export function initGestures(sidebar: HTMLDivElement, isSwipeIncluded = true, hi
     if (
       !sidebar.classList.contains(hideClass) &&
       !sidebar.contains(e.target as Element) &&
+      // Answering a dialog is not a click outside. The path, because its buttons are gone by now.
+      !e.composedPath().some((node) => node instanceof HTMLDialogElement) &&
       !(e.target as Element)?.closest("." + btnClass)
     ) {
       sidebar.classList.add(hideClass);

@@ -23,7 +23,7 @@
   <img src="https://img.shields.io/badge/TypeScript-strict-3178c6" alt="TypeScript strict">
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2020.9-339933" alt="Node 20.9 or newer">
   <img src="https://img.shields.io/badge/pnpm-enforced-f69220" alt="pnpm enforced">
-  <img src="https://img.shields.io/badge/version-2.4.4-blue" alt="Version 2.4.4">
+  <img src="https://img.shields.io/badge/version-3.0.0-blue" alt="Version 3.0.0">
   <a href="https://github.com/thesanatanai/sanatanai/actions/workflows/codeql.yml">
     <img src="https://github.com/thesanatanai/sanatanai/actions/workflows/codeql.yml/badge.svg" alt="CodeQL">
   </a>
@@ -405,7 +405,7 @@ One [Zustand](https://github.com/pmndrs/zustand) store per concern. Components r
 | Store | Owns |
 | --- | --- |
 | `authStore` | The in-memory access token. Nothing else. |
-| `appStore` | Theme, language, the user profile (name, email, picture, locale), notifications and loading state |
+| `appStore` | Theme, language, the user profile (name, email, picture, locale), notifications, confirmations and loading state |
 | `chatStore` | Chat list, the open chat and its messages, persona, Deep Think, settings and sidebar state |
 
 ## Tech stack
@@ -453,6 +453,7 @@ Known bugs are tracked as `it.fails` tests, so CI stays green while the bug exis
 | **CI** (`ci.yml`) | Pull requests, manual runs and reuse from other workflows | Lint and types, unit tests with coverage (summary and report uploaded), production build and smoke test, an informational dependency audit, and a single **CI passed** gate for branch protection |
 | **CodeQL** (`codeql.yml`) | Pushes and pull requests to `main` or `master`, and weekly | JavaScript and TypeScript code scanning |
 | **Desktop release** (`desktop-release.yml`) | Pushes to `main` that change `desktop/`, and manual runs (optionally as a pre-release) | Builds the Windows installers, adds the latest Android APK and publishes them as a GitHub release |
+| **Sync** (`sync-to-sanatanai.yml`) | Pushes to `main`, pull request and release changes, and manual runs | Copies `main`, open pull requests (not those from forks or Dependabot) and releases to [thesanatanai/sanatanai](https://github.com/thesanatanai/sanatanai). Needs the `SYNC_TOKEN` secret with write access to its contents, workflows and pull requests |
 | **Dependabot** | Weekly for the web app (grouped minor and patch updates); monthly for GitHub Actions, the desktop npm packages and the Rust crates | Dependency update pull requests |
 
 ## Deployment
@@ -546,7 +547,7 @@ Installable APKs are published on the [Releases page](https://github.com/thesana
 
 ## Status and roadmap
 
-Current release: **2.4.4** (see the [changelog](CHANGELOG.md)).
+Current release: **3.0.0** (see the [changelog](CHANGELOG.md)).
 
 Settings and chat controls that are visible in the interface but not finished yet:
 

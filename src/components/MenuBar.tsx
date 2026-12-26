@@ -7,7 +7,7 @@ import { Language, useT } from "@/utils/i18n";
 import useRefManager from "@/utils/useRefManager";
 import { Menu } from "lucide-react";
 import { initGestures } from "@/utils/gestures";
-import { deleteChat, openChat } from "@/utils/chatActions";
+import { confirmDeleteChat, openChat } from "@/utils/chatActions";
 import Image from "next/image";
 
 const MenuBar = () => {
@@ -174,7 +174,7 @@ const listSessions = (
           className="delete-chat"
           onClick={(e) => {
             e.stopPropagation();
-            void deleteChat(sessionId);
+            void confirmDeleteChat(sessionId);
           }}
         >
           <Lordicon src="trash" target="parent" size={24} />

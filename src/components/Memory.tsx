@@ -3,6 +3,7 @@ import { useEffect, useState } from "react";
 import MemorySkeleton from "./skeletons/Memory";
 import { Trash } from "lucide-react";
 import { useNotification } from "./Notification";
+import confirmation from "./Confirmation";
 import { deleteMemory as apiDeleteMemory, getMemories } from "@/utils/api";
 import { readMemories, removeMemory, saveMemories } from "@/utils/chatCache";
 
@@ -88,7 +89,14 @@ function useDeleteMemory(
   setMemories: (value: (memories: string[]) => string[]) => void,
 ) {
   const notification = useNotification();
-  return function deleteMemory(memory: string) {
+  return async function deleteMemory(memory: string) {
+    const confirmed = await confirmation("deleteMemoryMessage", {
+      type: "danger",
+      title: "deleteMemoryTitle",
+      confirmLabel: "delete",
+      vars: { memory },
+    });
+    if (!confirmed) return;
     setMemories((memories) => memories.filter((item) => item !== memory));
 
     apiDeleteMemory(memory)

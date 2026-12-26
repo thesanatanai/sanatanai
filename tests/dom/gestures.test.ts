@@ -97,3 +97,19 @@ describe("initGestures: swipes", () => {
     expect(sidebar.classList.contains("makeSmall")).toBe(false);
   });
 });
+
+describe("initGestures and dialogs", () => {
+  it("stays open when a dialog button that removes itself is clicked", () => {
+    document.body.innerHTML = '<div id="side"></div><dialog open><button>Cancel</button></dialog>';
+    const side = document.getElementById("side") as HTMLDivElement;
+    const button = document.querySelector("button")!;
+    // As React does: the dialog's content is gone before the document hears the click.
+    button.addEventListener("click", () => button.remove());
+    const destroy = initGestures(side);
+
+    button.click();
+
+    expect(side.classList.contains("makeSmall")).toBe(false);
+    destroy();
+  });
+});

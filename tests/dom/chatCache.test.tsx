@@ -2,6 +2,7 @@ import "fake-indexeddb/auto";
 import { act, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import Memory from "@/components/Memory";
+import { useAppStore } from "@/stores/appStore";
 import { persistChats } from "@/stores/persistChats";
 import { useChatStore } from "@/stores/chatStore";
 import { deleteMessage } from "@/utils/chatActions";
@@ -138,6 +139,7 @@ describe("<Memory /> with a stored list", () => {
 
     await screen.findByText("old memory");
     fireEvent.click(screen.getByRole("listitem").querySelector("svg")!);
+    act(() => useAppStore.getState().answer(true));
     expect(calls).toHaveLength(1);
 
     reply.release();

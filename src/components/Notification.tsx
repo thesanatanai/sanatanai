@@ -12,7 +12,7 @@ import {
   Search,
 } from "lucide-react";
 import Lordicon from "./Lordicon";
-import { createNewChat, deleteChat } from "@/utils/chatActions";
+import { confirmDeleteChat, createNewChat } from "@/utils/chatActions";
 import { exportChat } from "@/utils/chatTransfer";
 import useRefManager from "@/utils/useRefManager";
 import { initGestures } from "@/utils/gestures";
@@ -100,7 +100,7 @@ export function SideMenu() {
         </button>
         <button
           className="chat-options-item danger"
-          onClick={() => deleteChat(currentSessionId)}
+          onClick={() => confirmDeleteChat(currentSessionId)}
           type="button"
         >
           <Lordicon src="trash" target="parent" />

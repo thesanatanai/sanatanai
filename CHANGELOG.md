@@ -1,4 +1,6 @@
-# Unreleased
+# 3.0.0
+- The **sync to `thesanatanai/sanatanai`** now also mirrors open pull requests and releases. `SYNC_TOKEN` needs *Pull requests: write* there as well.
+- **Confirmation before destructive actions.** Deleting a chat, message or memory and logging out (one device, all devices, or from the error page) now ask first. `confirmation()` (`src/components/Confirmation.tsx`) can be called from anywhere on the client, has `info`, `success` and `danger` types, and resolves to `true` only when confirmed. The logout buttons are red.
 - **Custom instruction is now used.** The instruction written in Settings is sent with each message (up to 2000 characters). Needs a `sanatanai-api` that accepts `persona`.
 - **Logout** and **Logout from all devices** buttons in Settings. The unfinished *Delete All Messages* button is removed.
 - Fix: attaching several files at once keeps all of them, a removed file can be picked again, upper-case extensions are accepted and duplicate files are refused.

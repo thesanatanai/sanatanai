@@ -8,7 +8,7 @@ import Image from "next/image";
 import Markdown from "@/utils/md";
 import { Language, useT } from "@/utils/i18n";
 import { FileText } from "lucide-react";
-import { deleteMessage } from "@/utils/chatActions";
+import { confirmDeleteMessage } from "@/utils/chatActions";
 import { copyListener, sign, speak } from "@/utils/utils";
 import { Err } from "./Notification";
 import Messages from "./skeletons/Messages";
@@ -80,7 +80,7 @@ const ChatItem: React.FC<ChatItemProps> = React.memo(
             >
               <Lordicon size={25} src="copy" />
             </button>
-            <button onClick={() => deleteMessage(index)} className="icon" disabled={!upToDate}>
+            <button onClick={() => confirmDeleteMessage(index)} className="icon" disabled={!upToDate}>
               <Lordicon size={25} src="trash" />
             </button>
           </p>
@@ -134,7 +134,7 @@ const ChatItem: React.FC<ChatItemProps> = React.memo(
             >
               <Lordicon size={25} src="copy" />
             </button>
-            <button onClick={() => deleteMessage(index)} className="icon" disabled={!upToDate}>
+            <button onClick={() => confirmDeleteMessage(index)} className="icon" disabled={!upToDate}>
               <Lordicon size={25} src="trash" />
             </button>
           </div>)}

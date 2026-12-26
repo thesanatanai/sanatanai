@@ -1,6 +1,7 @@
-import { fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { act, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import Memory from "@/components/Memory";
+import { useAppStore } from "@/stores/appStore";
 import { recordNotifications } from "../helpers/stores";
 import { fakeApi, json, signIn } from "../helpers/api";
 
@@ -75,12 +76,26 @@ describe("<Memory />", () => {
 });
 
 describe("<Memory /> deleting a memory", () => {
+  it("keeps the memory when the person says no", async () => {
+    const { calls } = stubApi(["a"]);
+    render(<Memory setIsOpen={vi.fn()} />);
+    await screen.findByText("a");
+
+    fireEvent.click(trashIcons()[0]);
+    expect(useAppStore.getState().confirmation).toMatchObject({ type: "danger", vars: { memory: "a" } });
+    act(() => useAppStore.getState().answer(false));
+
+    expect(screen.getByText("a")).toBeDefined();
+    expect(calls.some((call) => call.method === "DELETE")).toBe(false);
+  });
+
   it("asks the server to delete exactly that memory", async () => {
     const { calls } = stubApi(["a", "b", "c"]);
     render(<Memory setIsOpen={vi.fn()} />);
     await screen.findByText("b");
 
     fireEvent.click(trashIcons()[1]);
+    act(() => useAppStore.getState().answer(true));
 
     await waitFor(() =>
       expect(calls).toContainEqual(
@@ -96,6 +111,7 @@ describe("<Memory /> deleting a memory", () => {
     await screen.findByText("a");
 
     fireEvent.click(trashIcons()[0]);
+    act(() => useAppStore.getState().answer(true));
 
     await waitFor(() => expect(sent).toEqual([{ message: "deletedMemory", type: "success", vars: {} }]));
   });
@@ -107,6 +123,7 @@ describe("<Memory /> deleting a memory", () => {
     await screen.findByText("a");
 
     fireEvent.click(trashIcons()[0]);
+    act(() => useAppStore.getState().answer(true));
 
     await waitFor(() => expect(sent).toEqual([{ message: "errorMemory", type: "error", vars: {} }]));
   });
@@ -117,6 +134,7 @@ describe("<Memory /> deleting a memory", () => {
     await screen.findByText("b");
 
     fireEvent.click(trashIcons()[1]);
+    act(() => useAppStore.getState().answer(true));
 
     await waitFor(
       () => {

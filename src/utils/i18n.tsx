@@ -203,6 +203,21 @@ export const locales = {
     logout: "Logout",
     logoutAll: "Logout from all devices",
     logoutAllFailed: "Could not log out from all devices",
+    areYouSure: "Are you sure?",
+    cancel: "Cancel",
+    confirmLabel: "Confirm",
+    delete: "Delete",
+    deleteChatTitle: "Delete chat?",
+    deleteChatMessage: "“{title}” and all its messages will be permanently deleted.",
+    deleteMessageTitle: "Delete message?",
+    deleteMessageMessage: "This message will be permanently removed from the chat.",
+    deleteMemoryTitle: "Delete memory?",
+    deleteMemoryMessage: "The AI will forget this: “{memory}”",
+    logoutTitle: "Log out?",
+    logoutMessage: "You will need to sign in again on this device.",
+    logoutAllTitle: "Log out everywhere?",
+    logoutAllMessage: "You will be signed out on every device, including this one.",
+    logoutAllConfirm: "Log out all",
     chatActions: "Chat Actions",
     import: "Import / Export",
     importChat: "Import a Chat",
@@ -418,6 +433,21 @@ export const locales = {
     logout: "लॉग आउट",
     logoutAll: "सभी डिवाइस से लॉग आउट",
     logoutAllFailed: "सभी डिवाइस से लॉग आउट नहीं हो सका",
+    areYouSure: "क्या आप निश्चित हैं?",
+    cancel: "रद्द करें",
+    confirmLabel: "पुष्टि करें",
+    delete: "हटाएँ",
+    deleteChatTitle: "चैट हटाएँ?",
+    deleteChatMessage: "“{title}” और इसके सभी संदेश हमेशा के लिए हट जाएँगे।",
+    deleteMessageTitle: "संदेश हटाएँ?",
+    deleteMessageMessage: "यह संदेश चैट से हमेशा के लिए हट जाएगा।",
+    deleteMemoryTitle: "मेमोरी हटाएँ?",
+    deleteMemoryMessage: "एआई यह भूल जाएगा: “{memory}”",
+    logoutTitle: "लॉग आउट करें?",
+    logoutMessage: "इस डिवाइस पर आपको दोबारा साइन इन करना होगा।",
+    logoutAllTitle: "सभी जगह से लॉग आउट करें?",
+    logoutAllMessage: "इस डिवाइस सहित हर डिवाइस से आप साइन आउट हो जाएँगे।",
+    logoutAllConfirm: "सभी से लॉग आउट",
     chatActions: "चैट संबंधी क्रियाएं",
     import: "आयात / निर्यात",
     importChat: "चैट आयात करें",
@@ -442,7 +472,7 @@ let currentTranslations = locales[defaultLocale];
 function formatTemplate(text: string, vars?: Record<string, string>) {
   if (typeof text !== "string" || !vars) return text;
   return Object.keys(vars).reduce((result, key) => {
-    return result.replace(new RegExp(`{${key}}`, "g"), vars[key]);
+    return result.replace(new RegExp(`{${key}}`, "g"), () => vars[key]);
   }, text);
 }
 

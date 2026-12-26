@@ -3,6 +3,7 @@ import { isAppPath } from "@/utils/chatRoute";
 import { logger } from "@/utils/utils";
 import { ApiError, endSession, getProfile, updateProfile, type ApiUser } from "@/utils/api";
 import { resolve, type Updater } from "./updater";
+import type { locales } from "@/utils/i18n";
 
 export type Locale = "en" | "hi";
 export type ThemeChoice = theme | "auto";
@@ -25,6 +26,25 @@ export interface NotificationProps<K> {
   type?: NotificationType;
 }
 
+export type TranslationKey = keyof typeof locales.en;
+export type ConfirmationType = "info" | "success" | "danger";
+
+/** Every text can be a translation key or plain text. */
+export interface ConfirmationOptions {
+  type?: ConfirmationType;
+  title?: string;
+  confirmLabel?: string;
+  cancelLabel?: string;
+  /** Fills `{name}` placeholders in the title and the message. */
+  vars?: Record<string, string>;
+}
+
+export interface ConfirmationState extends ConfirmationOptions {
+  message: string;
+  type: ConfirmationType;
+  resolve: (confirmed: boolean) => void;
+}
+
 interface AppState {
   /** The theme that is actually shown (`auto` resolved to light or dark). */
   theme: theme;
@@ -37,6 +57,8 @@ interface AppState {
   /** True once the profile has been loaded from the server. */
   fetched: boolean;
   notification: NotificationState;
+  /** The question waiting for an answer, or null. */
+  confirmation: ConfirmationState | null;
 
   /** Shows a theme and updates the browser's theme colour, without saving a choice. */
   applyTheme: (value: theme) => void;
@@ -55,6 +77,9 @@ interface AppState {
   loadProfile: () => Promise<ApiUser | undefined>;
   setNotification: (patch: Partial<NotificationState>) => void;
   notify: (message: string, props?: NotificationProps<boolean>) => void;
+  /** Opens the confirmation dialog. A question still open is answered "no". */
+  ask: (message: string, options?: ConfirmationOptions) => Promise<boolean>;
+  answer: (confirmed: boolean) => void;
 }
 
 //#region Theme
@@ -139,6 +164,19 @@ export const useAppStore = create<AppState>()((set, get) => {
     picture: "",
     fetched: false,
     notification: { message: "", type: "info", isOpen: false, isLang: false, vars: {} },
+    confirmation: null,
+
+    ask: (message, options) =>
+      new Promise<boolean>((done) => {
+        get().answer(false);
+        set({ confirmation: { ...options, type: options?.type ?? "info", message, resolve: done } });
+      }),
+    answer: (confirmed) => {
+      const open = get().confirmation;
+      if (!open) return;
+      set({ confirmation: null });
+      open.resolve(confirmed);
+    },
 
     applyTheme: (value) => {
       paintTheme(value);

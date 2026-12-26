@@ -4,6 +4,7 @@ import localFont from "next/font/local";
 import { buildMetadata } from "./(main)/lib/metadata";
 import Analytics from "@/components/Analytics";
 import OpenInApp from "@/components/OpenInApp";
+import { ConfirmationDialog } from "@/components/Confirmation";
 
 export const metadata = buildMetadata("en");
 
@@ -74,6 +75,7 @@ export default function RootLayout({
         <Analytics />
         {children}
         <OpenInApp />
+        <ConfirmationDialog />
       </body>
     </html>
   );
