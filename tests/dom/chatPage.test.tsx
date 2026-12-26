@@ -375,3 +375,25 @@ describe("chat page: composer", () => {
     expect(mocks.stream).toHaveBeenCalled();
   });
 });
+
+describe("search in chat", () => {
+  it("counts matches across messages, steps through them and closes", async () => {
+    await mountPage();
+    fireEvent.click(screen.getByRole("button", { name: "Search in Chat" }));
+    const input = screen.getByRole("searchbox", { name: "Search in Chat" });
+
+    fireEvent.change(input, { target: { value: "A" } });
+    // "What is karma?" has three, "Action and its fruit." two: it starts at the newest.
+    await screen.findByText("5/5");
+    fireEvent.keyDown(input, { key: "Enter" });
+    expect(screen.getByText("1/5")).toBeTruthy();
+    fireEvent.click(screen.getByRole("button", { name: "Previous match" }));
+    expect(screen.getByText("5/5")).toBeTruthy();
+
+    fireEvent.change(input, { target: { value: "nothing like this" } });
+    expect(screen.getByText("No matches")).toBeTruthy();
+
+    fireEvent.keyDown(input, { key: "Escape" });
+    expect(screen.queryByRole("searchbox")).toBeNull();
+  });
+});

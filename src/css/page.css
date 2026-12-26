@@ -589,3 +589,57 @@
     user-select: none !important;
   }
 }
+
+.chat-search {
+  position: fixed;
+  top: 58px;
+  right: 10px;
+  z-index: 3;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: min(380px, calc(100vw - 20px));
+  padding: 6px 8px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-color);
+}
+
+.chat-search input {
+  flex: 1;
+  min-width: 0;
+  border: none;
+  outline: none;
+  background: transparent;
+  color: inherit;
+}
+
+.chat-search-count {
+  font-size: 0.8rem;
+  opacity: 0.7;
+  white-space: nowrap;
+}
+
+.chat-search button {
+  display: flex;
+  padding: 4px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.chat-search button:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+::highlight(chat-search) {
+  background-color: rgba(255, 196, 0, 0.35);
+}
+
+::highlight(chat-search-current) {
+  background-color: #ff9800;
+  color: #000;
+}

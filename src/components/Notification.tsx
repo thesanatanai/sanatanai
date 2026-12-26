@@ -16,6 +16,7 @@ import { confirmDeleteChat, createNewChat } from "@/utils/chatActions";
 import { exportChat } from "@/utils/chatTransfer";
 import useRefManager from "@/utils/useRefManager";
 import { initGestures } from "@/utils/gestures";
+import ChatSearch, { useChatSearch } from "./ChatSearch";
 
 export const Notification = () => {
   const { isOpen, type, message, isLang, vars } = useAppStore((s) => s.notification);
@@ -78,7 +79,14 @@ export function SideMenu() {
         id="chat-options-menu"
         ref={sideRef.set}
       >
-        <button className="chat-options-item" type="button">
+        <button
+          className="chat-options-item"
+          onClick={(e) => {
+            e.currentTarget.parentElement?.classList.add("hide");
+            useChatSearch.setState({ open: true });
+          }}
+          type="button"
+        >
           <Search />
           <Language need="search" />
         </button>
@@ -107,6 +115,7 @@ export function SideMenu() {
           <Language need="deleteLabel" />
         </button>
       </div>
+      <ChatSearch />
     </>
   );
 }

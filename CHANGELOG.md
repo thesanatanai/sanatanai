@@ -1,4 +1,5 @@
 # 3.0.0
+- **Search in Chat** in the chat menu now works: every match is highlighted, with a match count, next and previous (also Enter and Shift+Enter) and scrolling to the current match.
 - The **sync to `thesanatanai/sanatanai`** now also mirrors open pull requests and releases. `SYNC_TOKEN` needs *Pull requests: write* there as well.
 - **Confirmation before destructive actions.** Deleting a chat, message or memory and logging out (one device, all devices, or from the error page) now ask first. `confirmation()` (`src/components/Confirmation.tsx`) can be called from anywhere on the client, has `info`, `success` and `danger` types, and resolves to `true` only when confirmed. The logout buttons are red.
 - **Custom instruction is now used.** The instruction written in Settings is sent with each message (up to 2000 characters). Needs a `sanatanai-api` that accepts `persona`.
