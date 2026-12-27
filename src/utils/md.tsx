@@ -10,6 +10,10 @@ import { useAppStore } from "@/stores/appStore";
 import { useChatStore } from "@/stores/chatStore";
 import "katex/dist/katex.min.css";
 import customPlugin from "./remark";
+import { Share2 } from "lucide-react";
+import notification from "@/components/Notification";
+import { useT } from "./i18n";
+import { shareShloka } from "./shlokaImage";
 
 // A shloka that stands in its own paragraph is turned into raw HTML by
 // remarkCustomBlocks after Streamdown has backslash-escaped its text, while one
@@ -36,7 +40,28 @@ function GeetaBlock(props: Readonly<{ children: unknown }>) {
       <h1>{splitLines(heading)}</h1>
       <h2>{splitLines(shloka)}</h2>
       {meaning && <h3>{splitLines(meaning)}</h3>}
+      <ShareShloka heading={heading} shloka={shloka} meaning={meaning} />
     </div>
+  );
+}
+
+function ShareShloka({ heading, shloka, meaning }: Readonly<{ heading: string; shloka: string; meaning?: string }>) {
+  const t = useT();
+  const lines = (text = "") => text.replace(/\\n/g, "\n");
+  const share = () =>
+    shareShloka({ heading: lines(heading), shloka: lines(shloka), meaning: lines(meaning) }).catch(() =>
+      notification("shareShlokaFailed", { type: "error", language: true }),
+    );
+  return (
+    <button
+      type="button"
+      className="icon share-shloka"
+      aria-label={t("shareShloka") as string}
+      title={t("shareShloka") as string}
+      onClick={share}
+    >
+      <Share2 size={18} />
+    </button>
   );
 }
 

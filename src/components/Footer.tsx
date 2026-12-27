@@ -10,6 +10,8 @@ import { initGestures } from "@/utils/gestures";
 import useFileManager, { useStartRecording } from "@/utils/useFileManager";
 import useSendMessage from "@/utils/useSendMessage";
 import MagicMenu from "@/utils/MagicMenu";
+import { stopMessage } from "@/utils/message";
+import { Square } from "lucide-react";
 import ChatSyncStatus from "./ChatSyncStatus";
 
 export default function Footer() {
@@ -108,15 +110,28 @@ export default function Footer() {
             onKeyDown={(e) => {
               // Enter while composing (IME) confirms the text, it does not send.
               if (e.nativeEvent.isComposing) return;
-              if (e.key == "Enter" && (e.ctrlKey || (isPC && !e.shiftKey)))
+              if (e.key == "Enter" && (e.ctrlKey || (isPC && !e.shiftKey))) {
+                // One reply at a time: the draft stays until this one ends or is stopped.
+                if (responding) return e.preventDefault();
                 return sendMessage(userMessage, {
                   ...e,
                   currentTarget: document.querySelector(".send-btn-capsule"),
                 });
+              }
             }}
           ></textarea>
         </div>
-        {supported && !userMessage && (
+        {responding && (
+          <button
+            aria-label={t("stopReply")}
+            title={t("stopReply") as string}
+            onClick={stopMessage}
+            className="bg-(--glass-bg) rounded-full p-2 center-flex w-11 h-11 text-xl backdrop-blur-md"
+          >
+            <Square size={18} fill="currentColor" />
+          </button>
+        )}
+        {supported && !userMessage && !responding && (
           <button
             aria-label={t("voice")}
             onClick={() => toggle()}
@@ -129,11 +144,11 @@ export default function Footer() {
             />
           </button>
         )}
-        {userMessage && (
+        {userMessage && !responding && (
           <button
             className="bg-(--glass-bg) rounded-full p-2 center-flex w-11 h-11 text-xl backdrop-blur-md"
             onClick={(e) => sendMessage(userMessage, e)}
-            disabled={responding || !upToDate}
+            disabled={!upToDate}
           >
             <Lordicon target="parent" size={24} src="plane" />
           </button>

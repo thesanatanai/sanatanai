@@ -1,13 +1,13 @@
 "use client";
 import { useAppStore } from "@/stores/appStore";
 import { useChatStore } from "@/stores/chatStore";
-import { Fragment, useEffect, useMemo } from "react";
+import { Fragment, useEffect, useMemo, useRef, useState } from "react";
 import Lordicon from "./Lordicon";
 import { Language, useT } from "@/utils/i18n";
 import useRefManager from "@/utils/useRefManager";
-import { Menu } from "lucide-react";
+import { Menu, Pencil } from "lucide-react";
 import { initGestures } from "@/utils/gestures";
-import { confirmDeleteChat, openChat } from "@/utils/chatActions";
+import { confirmDeleteChat, openChat, renameChat } from "@/utils/chatActions";
 import Image from "next/image";
 
 const MenuBar = () => {
@@ -160,27 +160,81 @@ const listSessions = (
   setSessionId: (id: string) => void,
 ) => {
   const sorted = sessions.toSorted((a, b) => b.timestamp - a.timestamp);
-  return sorted.map(({ id, title }) => {
-    const sessionId = id; // For preventing function values
-    return (
-      <div
-        className={`chat-item center-flex${sessionId == activeSessionId ? " active" : ""}`}
-        key={sessionId}
-        onClick={() => setSessionId(sessionId)}
-        onKeyDown={() => setSessionId(sessionId)}
-      >
-        <span className="chat-title">{title}</span>
-        <button
-          className="delete-chat"
-          onClick={(e) => {
+  return sorted.map(({ id, title }) => (
+    <ChatRow key={id} id={id} title={title} active={id == activeSessionId} open={setSessionId} />
+  ));
+};
+
+function ChatRow({
+  id,
+  title,
+  active,
+  open,
+}: Readonly<{ id: string; title: string; active: boolean; open: (id: string) => void }>) {
+  const t = useT();
+  const [editing, setEditing] = useState(false);
+  // Enter and Escape close the box, which may also blur it: only the first of these counts.
+  const done = useRef(true);
+  const finish = (value?: string) => {
+    if (done.current) return;
+    done.current = true;
+    setEditing(false);
+    if (value !== undefined) void renameChat(id, value);
+  };
+
+  return (
+    <div
+      className={`chat-item center-flex${active ? " active" : ""}`}
+      onClick={() => !editing && open(id)}
+      onKeyDown={() => !editing && open(id)}
+    >
+      {editing ? (
+        <input
+          autoFocus
+          className="rename-chat"
+          aria-label={t("renameChat") as string}
+          defaultValue={title}
+          maxLength={200}
+          onClick={(e) => e.stopPropagation()}
+          onBlur={(e) => finish(e.currentTarget.value)}
+          onKeyDown={(e) => {
             e.stopPropagation();
-            void confirmDeleteChat(sessionId);
+            if (e.nativeEvent.isComposing) return;
+            if (e.key === "Enter") finish(e.currentTarget.value);
+            if (e.key === "Escape") finish();
           }}
-        >
-          <Lordicon src="trash" target="parent" size={24} />
-        </button>
-      </div>
-    );
-  });
+        />
+      ) : (
+        <>
+          <span className="chat-title">{title}</span>
+          <span className="flex">
+            <button
+              className="rename-btn delete-chat"
+              aria-label={t("renameChat") as string}
+              title={t("renameChat") as string}
+              onClick={(e) => {
+                e.stopPropagation();
+                done.current = false;
+                setEditing(true);
+              }}
+              onKeyDown={(e) => e.stopPropagation()}
+            >
+              <Pencil size={16} />
+            </button>
+            <button
+              className="delete-chat"
+              aria-label={t("delete") as string}
+              onClick={(e) => {
+                e.stopPropagation();
+                void confirmDeleteChat(id);
+              }}
+            >
+              <Lordicon src="trash" target="parent" size={24} />
+            </button>
+          </span>
+        </>
+      )}
+    </div>
+  );
 }
 export default MenuBar;

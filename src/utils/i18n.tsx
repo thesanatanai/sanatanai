@@ -92,6 +92,7 @@ export const locales = {
       "View or remove your saved AI memories from settings.",
       "Export or import chats, and change or clear your custom instruction, from settings.",
       "Log out of this device, or of all devices, from settings.",
+      "Delete your account and its data from settings.",
       <>
         Request access to or deletion of your data by contacting{" "}
         <a href="mailto:great.sanatan.ai@gmail.com" className="underline">
@@ -222,6 +223,38 @@ export const locales = {
     logoutAllTitle: "Log out everywhere?",
     logoutAllMessage: "You will be signed out on every device, including this one.",
     logoutAllConfirm: "Log out all",
+    stopReply: "Stop reply",
+    renameChat: "Rename chat",
+    renameChatFailed: "Could not rename the chat",
+    shareShloka: "Share shloka as image",
+    shareShlokaFailed: "Could not share the image",
+    deleteAccount: "Delete account",
+    deleteAccountTitle: "Delete your account?",
+    deleteAccountMessage: "Your account, chats and memories are permanently deleted. This cannot be undone.",
+    deleteAccountFailed: "Could not delete your account",
+    deletePageTitle: "Delete your account",
+    deletePageIntro: "How to remove your Sanatan AI account and its data.",
+    deletePageSteps: "How to delete",
+    deletePageStepList: [
+      "Sign in to Sanatan AI on the website or in the Android app.",
+      "Open Settings and choose Delete account, then confirm.",
+      <>
+        If you cannot sign in, email{" "}
+        <a href="mailto:great.sanatan.ai@gmail.com" className="underline">
+          great.sanatan.ai@gmail.com
+        </a>{" "}
+        from your account&apos;s email address and ask for deletion.
+      </>,
+    ],
+    deletePageData: "What is deleted",
+    deletePageDataList: [
+      "Your name, email address, profile picture and language preference.",
+      "All your chats, with their messages and attachments, and your AI memories.",
+      "Your signed-in sessions on every device.",
+      "Server logs and Google Analytics usage data are not part of your account and are not removed by this.",
+      "Deletion is permanent. Export any chat you want to keep first.",
+    ],
+    deletePageAction: "Sign in to delete",
     chatActions: "Chat Actions",
     import: "Import / Export",
     importChat: "Import a Chat",
@@ -327,6 +360,7 @@ export const locales = {
       "सेटिंग्स से अपनी सहेजी गई एआई मेमोरी देखें या हटाएं।",
       "सेटिंग्स से चैट निर्यात या आयात करें, और अपना खास निर्देश बदलें या हटाएं।",
       "सेटिंग्स से इस डिवाइस या सभी डिवाइस से लॉग आउट करें।",
+      "सेटिंग्स से अपना खाता और उसका डेटा हटाएँ।",
       <>
         अपने डेटा तक पहुंच या उसे हटाने का अनुरोध करने के लिए{" "}
         <a href="mailto:great.sanatan.ai@gmail.com" className="underline">
@@ -456,6 +490,38 @@ export const locales = {
     logoutAllTitle: "सभी जगह से लॉग आउट करें?",
     logoutAllMessage: "इस डिवाइस सहित हर डिवाइस से आप साइन आउट हो जाएँगे।",
     logoutAllConfirm: "सभी से लॉग आउट",
+    stopReply: "जवाब रोकें",
+    renameChat: "चैट का नाम बदलें",
+    renameChatFailed: "चैट का नाम नहीं बदला जा सका",
+    shareShloka: "श्लोक को चित्र के रूप में साझा करें",
+    shareShlokaFailed: "चित्र साझा नहीं हो सका",
+    deleteAccount: "खाता हटाएँ",
+    deleteAccountTitle: "अपना खाता हटाएँ?",
+    deleteAccountMessage: "आपका खाता, चैट और मेमोरी हमेशा के लिए हटा दिए जाएँगे। इसे वापस नहीं लाया जा सकता।",
+    deleteAccountFailed: "आपका खाता नहीं हटाया जा सका",
+    deletePageTitle: "अपना खाता हटाएँ",
+    deletePageIntro: "अपना Sanatan AI खाता और उसका डेटा कैसे हटाएँ।",
+    deletePageSteps: "कैसे हटाएँ",
+    deletePageStepList: [
+      "वेबसाइट या Android ऐप में Sanatan AI में साइन इन करें।",
+      "सेटिंग्स खोलें, खाता हटाएँ चुनें और पुष्टि करें।",
+      <>
+        साइन इन न कर पाने पर अपने खाते वाले ईमेल पते से{" "}
+        <a href="mailto:great.sanatan.ai@gmail.com" className="underline">
+          great.sanatan.ai@gmail.com
+        </a>{" "}
+        को खाता हटाने का अनुरोध भेजें।
+      </>,
+    ],
+    deletePageData: "क्या हटाया जाता है",
+    deletePageDataList: [
+      "आपका नाम, ईमेल पता, प्रोफ़ाइल फ़ोटो और भाषा प्राथमिकता।",
+      "आपकी सभी चैट, उनके संदेश और अटैचमेंट, और एआई मेमोरी।",
+      "हर डिवाइस पर आपके साइन-इन सत्र।",
+      "सर्वर लॉग और Google Analytics का उपयोग डेटा आपके खाते का हिस्सा नहीं हैं और इससे नहीं हटते।",
+      "हटाना स्थायी है। जो चैट रखनी हो, उसे पहले निर्यात करें।",
+    ],
+    deletePageAction: "हटाने के लिए साइन इन करें",
     chatActions: "चैट संबंधी क्रियाएं",
     import: "आयात / निर्यात",
     importChat: "चैट आयात करें",

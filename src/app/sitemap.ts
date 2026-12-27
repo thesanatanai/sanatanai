@@ -15,6 +15,10 @@ export default function SiteMap(): MetadataRoute.Sitemap {
       lastModified: new Date("09/11/2026"),
     },
     {
+      url: "https://sanatan.shivam.click/delete-account",
+      lastModified: new Date("12/27/2026"),
+    },
+    {
       url: "https://sanatan.shivam.click/hi",
       lastModified: new Date("10/06/2026"),
     }

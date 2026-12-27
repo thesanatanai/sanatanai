@@ -4,10 +4,19 @@ import { useChatStore } from "@/stores/chatStore";
 
 let activeAbortController: AbortController | null = null;
 let activeAnimationFrame: number | null = null;
+/** Replies the person stopped. A stop is a normal end, unlike a reply cut off by a newer one. */
+const stoppedByUser = new WeakSet<AbortController>();
+
+/** Stops the reply being written. What has arrived stays, and the server saves it too. */
+export function stopMessage() {
+  if (!activeAbortController) return;
+  stoppedByUser.add(activeAbortController);
+  activeAbortController.abort();
+}
 
 /**
  * Sends a message and passes on the reply as it is written.
- * @returns true when the reply failed or was stopped, nothing when it finished
+ * @returns true when the reply failed or was replaced, nothing when it finished or the person stopped it
  */
 export async function sendMessage(
   message: ChatHistory[0],
@@ -51,6 +60,10 @@ export async function sendMessage(
     if (onFinish) onFinish(buffer);
     // eslint-disable-next-line @typescript-eslint/no-explicit-any
   } catch (error: any) {
+    if (stoppedByUser.has(abortController)) {
+      onFinish?.(buffer);
+      return;
+    }
     if (error.name === "AbortError") {
       logger("Fetch stream aborted.");
     } else {

@@ -1,3 +1,9 @@
+# Unreleased
+- **Stop** button while a reply is being written. What has arrived is kept.
+- **Rename chats** from the pencil on each chat row.
+- **Share a shloka** as an image from its card.
+- **Delete account** in Settings, and a public page at `/delete-account`. Needs a `sanatanai-api` with `DELETE /v1/me`; deploy that first.
+
 # 3.0.0
 - **Search in Chat** in the chat menu now works: every match is highlighted, with a match count, next and previous (also Enter and Shift+Enter) and scrolling to the current match.
 - The **sync to `thesanatanai/sanatanai`** now also mirrors open pull requests and releases. `SYNC_TOKEN` needs *Pull requests: write* there as well.

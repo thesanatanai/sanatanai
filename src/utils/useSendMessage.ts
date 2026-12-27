@@ -166,18 +166,20 @@ function updateHistory(
       scroll?.();
     });
   const updateFinish = (text?: string, error: boolean = false) =>
-    run((last) => {
+    run((last, all) => {
       if (text) last.parts[0].text = text;
       last.streaming = false;
       last.error = error;
+      // Stopped before the first word: there is no reply to keep.
+      if (!error && !last.parts[0].text) all.pop();
     });
-  const run = (query: (last: ChatHistory[0]) => void) =>
+  const run = (query: (last: ChatHistory[0], all: ChatHistory) => void) =>
     setHistory((prev) => {
       if (prev.length === 0) return prev;
       const next = structuredClone(prev);
       const last = next.at(-1) as ChatHistory[0];
       // Only the reply being written: the user may have opened another chat meanwhile.
-      if (last.role === "model" && last.streaming) query(last);
+      if (last.role === "model" && last.streaming) query(last, next);
       return next;
     });
   return { updateFinish, updateText };

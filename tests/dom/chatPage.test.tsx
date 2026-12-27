@@ -13,7 +13,7 @@ import { fakeApi, json } from "../helpers/api";
 
 // The whole chat page, rendered the way app/page.tsx composes it, on top of the real stores.
 const mocks = vi.hoisted(() => ({ stream: vi.fn() }));
-vi.mock("@/utils/message", () => ({ default: mocks.stream }));
+vi.mock("@/utils/message", () => ({ default: mocks.stream, stopMessage: vi.fn() }));
 vi.mock("@/components/Lordicon", () => ({ default: () => null, Icon: () => null }));
 vi.mock("@/components/Particles", () => ({ ParticleBackground: () => null }));
 vi.mock("@/components/Memory", () => ({ default: () => <p>memory panel</p> }));
@@ -126,7 +126,7 @@ describe("chat page: switching and deleting chats", () => {
     });
 
     const row = screen.getByText("Dharma talk").closest(".chat-item") as HTMLElement;
-    fireEvent.click(within(row).getByRole("button"));
+    fireEvent.click(within(row).getByRole("button", { name: "Delete" }));
     await confirmIt();
 
     await waitFor(() => expect(screen.queryByText("Dharma talk")).toBeNull());
@@ -190,7 +190,7 @@ describe("chat page: confirmations", () => {
     const { calls } = await mountPage();
     const row = screen.getByText("Dharma talk").closest(".chat-item") as HTMLElement;
 
-    fireEvent.click(within(row).getByRole("button"));
+    fireEvent.click(within(row).getByRole("button", { name: "Delete" }));
     expect(screen.getByRole("dialog").textContent).toContain("Dharma talk");
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
 

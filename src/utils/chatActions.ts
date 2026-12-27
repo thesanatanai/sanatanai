@@ -1,4 +1,5 @@
 import confirmation from "@/components/Confirmation";
+import notification from "@/components/Notification";
 import { useChatStore } from "@/stores/chatStore";
 import { setSession } from "./session";
 import { createChat, listChats, patchChat, removeChat } from "./api";
@@ -64,6 +65,20 @@ export async function updateChat<K extends keyof fullChat>(id: string, changes: 
     await patchChat(id, changes as Parameters<typeof patchChat>[1]);
   }
   catch {}
+}
+
+/** Gives a chat a new name. The list changes once the server has it. */
+export async function renameChat(id: string, title: string) {
+  const clean = title.trim().slice(0, 200);
+  const current = useChatStore.getState().chats.find((chat) => chat.id === id);
+  if (!clean || !current || clean === current.title) return;
+  try {
+    await patchChat(id, { title: clean });
+    const { chats, setChats } = useChatStore.getState();
+    setChats(chats.map((chat) => (chat.id === id ? { ...chat, title: clean } : chat)));
+  } catch {
+    notification("renameChatFailed", { type: "error", language: true });
+  }
 }
 
 /** Removes one message from the open chat and saves the shortened chat. */

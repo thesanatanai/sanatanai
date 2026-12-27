@@ -21,6 +21,8 @@ type LegalPageProps = {
   sections: LegalSection[];
   t: "en" | "hi";
   url?: string;
+  /** What the button at the end says. */
+  action?: LanguageKey;
 };
 
 export default function LegalPage({
@@ -30,6 +32,7 @@ export default function LegalPage({
   sections,
   t: lang,
   url,
+  action = "agreeProceed",
 }: Readonly<LegalPageProps>) {
   const language = lang;
   const shell = url || "/terms";
@@ -131,7 +134,7 @@ export default function LegalPage({
               window.location.href = "/welcome";
             }}
           >
-            {t("agreeProceed", {}, language)}
+            {t(action, {}, language)}
             <Icon
               src="arrow"
               target="parent"

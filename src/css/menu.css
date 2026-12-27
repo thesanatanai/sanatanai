@@ -158,6 +158,21 @@
   background: rgba(255, 0, 0, 0.2);
 }
 
+.delete-chat.rename-btn:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+.rename-chat {
+  width: 100%;
+  min-width: 0;
+  background: transparent;
+  color: inherit;
+  font-size: 0.9rem;
+  border: none;
+  border-bottom: 1px solid currentColor;
+  outline: none;
+}
+
 .delete-chat code {
   font-size: 18px;
 }

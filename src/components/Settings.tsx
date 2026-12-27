@@ -1,7 +1,7 @@
 "use client";
 import "@/css/settings.css";
-import { LogOut, MonitorSmartphone, SettingsIcon } from "lucide-react";
-import { endSession, signOut, signOutEverywhere } from "@/utils/api";
+import { LogOut, MonitorSmartphone, SettingsIcon, UserX } from "lucide-react";
+import { deleteAccount, endSession, signOut, signOutEverywhere } from "@/utils/api";
 import Lordicon from "./Lordicon";
 import { useAppStore } from "@/stores/appStore";
 import { useChatStore } from "@/stores/chatStore";
@@ -47,6 +47,17 @@ export default function Settings() {
     if (!confirmed) return;
     await signOutEverywhere().catch(() =>
       notification("logoutAllFailed", { type: "error", language: true }),
+    );
+  };
+  const removeAccount = async () => {
+    const confirmed = await confirmation("deleteAccountMessage", {
+      type: "danger",
+      title: "deleteAccountTitle",
+      confirmLabel: "deleteAccount",
+    });
+    if (!confirmed) return;
+    await deleteAccount().catch(() =>
+      notification("deleteAccountFailed", { type: "error", language: true }),
     );
   };
   return (
@@ -175,9 +186,13 @@ export default function Settings() {
                   <LogOut size={20} />
                   <Language need="logout" />
                 </button>
-                <button className="btn-gradient btn-danger center-flex gap-1" onClick={logoutAll}>
+                <button className="btn-gradient btn-danger center-flex gap-1 mb-2" onClick={logoutAll}>
                   <MonitorSmartphone size={20} />
                   <Language need="logoutAll" />
+                </button>
+                <button className="btn-gradient btn-danger center-flex gap-1" onClick={removeAccount}>
+                  <UserX size={20} />
+                  <Language need="deleteAccount" />
                 </button>
               </SettingItem>
             </div>

@@ -77,6 +77,15 @@ export async function signOutEverywhere() {
   endSession();
 }
 
+/** Removes the account and everything saved with it. Throws when the server could not do it. */
+export async function deleteAccount() {
+  const response = await apiFetch("/v1/me", { method: "DELETE" });
+  if (!response.ok) throw await toError(response);
+  localStorage.removeItem("persona");
+  await clearCache();
+  endSession();
+}
+
 // ---------------------------------------------------------------- requests
 
 interface RequestOptions extends Omit<RequestInit, "body" | "credentials"> {

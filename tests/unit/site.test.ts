@@ -28,6 +28,7 @@ describe("sitemap.xml", () => {
       "https://sanatan.shivam.click/",
       "https://sanatan.shivam.click/terms",
       "https://sanatan.shivam.click/privacy",
+      "https://sanatan.shivam.click/delete-account",
       "https://sanatan.shivam.click/hi",
     ]);
   });
