@@ -21,7 +21,7 @@ export function GET() {
           relation: ["delegate_permission/common.handle_all_urls"],
           target: {
             namespace: "android_app",
-            package_name: "com.sanatanai.android",
+            package_name: "com.sanatanai.main",
             sha256_cert_fingerprints: fingerprints,
           },
         },

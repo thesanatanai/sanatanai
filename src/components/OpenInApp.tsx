@@ -6,7 +6,7 @@ import { useAppStore } from "@/stores/appStore";
 import { isAppPath } from "@/utils/chatRoute";
 
 /** The Android app's package id. Must match `applicationId` in thesanatanai/sanatan-android. */
-const ANDROID_PACKAGE = "com.sanatanai.android";
+const ANDROID_PACKAGE = "com.sanatanai.main";
 const DISMISS_KEY = "openInAppDismissed";
 const DISMISS_EVENT = "open-in-app-dismissed";
 /** Ways an installed web app (PWA) can be shown. In any of them the person already has the app. */

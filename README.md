@@ -529,7 +529,7 @@ It is written in Kotlin with Jetpack Compose (Material 3) and is **not** a web v
 
 | | |
 | --- | --- |
-| Package | `com.sanatanai.android` |
+| Package | `com.sanatanai.main` |
 | Min / target SDK | 26 (Android 8.0) / 36 |
 | Languages | English and Hindi |
 | Licence | MIT |
