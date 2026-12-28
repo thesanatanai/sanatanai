@@ -3,6 +3,7 @@ import notification from "@/components/Notification";
 import { useChatStore } from "@/stores/chatStore";
 import { ApiError, exportChatFile, importChatFile } from "./api";
 import { getChats, openChat } from "./chatActions";
+import { realId } from "@/stores/pendingChats";
 import { logger } from "./utils";
 
 /** A file name from the chat's title, without the characters file systems refuse. */
@@ -29,8 +30,8 @@ function download(name: string, content: ArrayBuffer) {
 /** Downloads the chat {@link id} as the server has it saved. */
 export async function exportChat(id: string) {
   try {
-    const file = await exportChatFile(id);
     const title = useChatStore.getState().chats.find((chat) => chat.id === id)?.title ?? "";
+    const file = await exportChatFile(await realId(id));
     download(chatFileName(title), file);
     notification("chatExported", { type: "success" });
   } catch (error) {

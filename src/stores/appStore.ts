@@ -3,6 +3,7 @@ import { isAppPath } from "@/utils/chatRoute";
 import { logger } from "@/utils/utils";
 import { ApiError, endSession, getProfile, updateProfile, type ApiUser } from "@/utils/api";
 import { resolve, type Updater } from "./updater";
+import { optimistic } from "@/utils/optimistic";
 import type { locales } from "@/utils/i18n";
 
 export type Locale = "en" | "hi";
@@ -132,14 +133,20 @@ function syncTheme(choice: ThemeChoice) {
 const dbField = (field: "name" | "email" | "picture" | "language"): ProfileField =>
   field === "language" ? "preferredLocale" : field;
 
-async function saveProfileField(query: ProfileField, value: string) {
+/** Saves a change that is already on screen, and takes it back if the server could not keep it. */
+async function saveProfileField(field: "name" | "email" | "picture" | "language", previous: string, value: string) {
   if (!useAppStore.getState().fetched) return;
+  const query = dbField(field);
   // The API only lets the user change their name and language. The email and
   // picture come from the sign-in and are not editable.
   if (query !== "name" && query !== "preferredLocale") return;
-  try {
-    await updateProfile({ [query]: value });
-  } catch {}
+  const saved = await optimistic(`profile:${query}`, {
+    from: previous,
+    to: value,
+    save: (next) => updateProfile({ [query]: next }),
+    revert: (last) => useAppStore.setState({ [field]: last } as Partial<AppState>),
+  });
+  if (!saved) useAppStore.getState().notify("saveSettingFailed", { type: "error" });
 }
 //#endregion
 
@@ -152,7 +159,7 @@ export const useAppStore = create<AppState>()((set, get) => {
       if (value === current) return;
       const final = resolve(value, current);
       set({ [field]: final } as Partial<AppState>);
-      if (isAppPath(globalThis.location?.pathname ?? "") && onDb) void saveProfileField(dbField(field), final);
+      if (isAppPath(globalThis.location?.pathname ?? "") && onDb) void saveProfileField(field, current, final);
     };
 
   return {

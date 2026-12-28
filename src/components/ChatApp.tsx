@@ -12,6 +12,7 @@ import { confirmDeleteMessage } from "@/utils/chatActions";
 import { copyListener, sign, speak } from "@/utils/utils";
 import { Err } from "./Notification";
 import Messages from "./skeletons/Messages";
+import { isDraft } from "@/utils/chatRoute";
 
 sign();
 
@@ -39,7 +40,10 @@ interface ChatItemProps {
 }
 const ChatItem: React.FC<ChatItemProps> = React.memo(
   ({ chat, isPC, index }) => {
-    const upToDate = useChatStore((s) => s.chatSync === "idle");
+    // Not while the chat is being updated, made or answered.
+    const canDelete = useChatStore(
+      (s) => s.chatSync === "idle" && !isDraft(s.currentSessionId) && !s.chatHistory.at(-1)?.streaming,
+    );
     if (chat.role == "user") {
       const text = chat.parts.map((part) => part.text).join("");
       if (!text) return "";
@@ -80,7 +84,7 @@ const ChatItem: React.FC<ChatItemProps> = React.memo(
             >
               <Lordicon size={25} src="copy" />
             </button>
-            <button onClick={() => confirmDeleteMessage(index)} className="icon" disabled={!upToDate}>
+            <button onClick={() => confirmDeleteMessage(index)} className="icon" disabled={!canDelete}>
               <Lordicon size={25} src="trash" />
             </button>
           </p>
@@ -134,7 +138,7 @@ const ChatItem: React.FC<ChatItemProps> = React.memo(
             >
               <Lordicon size={25} src="copy" />
             </button>
-            <button onClick={() => confirmDeleteMessage(index)} className="icon" disabled={!upToDate}>
+            <button onClick={() => confirmDeleteMessage(index)} className="icon" disabled={!canDelete}>
               <Lordicon size={25} src="trash" />
             </button>
           </div>)}

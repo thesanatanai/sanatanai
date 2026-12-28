@@ -7,6 +7,9 @@ import confirmation from "./Confirmation";
 import { deleteMemory as apiDeleteMemory, getMemories } from "@/utils/api";
 import { readMemories, removeMemory, saveMemories } from "@/utils/chatCache";
 
+/** Memories being deleted, so that reopening the list does not show them again. */
+const deleting = new Set<string>();
+
 export default function Memory({
   setIsOpen,
 }: Readonly<{
@@ -17,20 +20,20 @@ export default function Memory({
   const [fresh, setFresh] = useState(false);
   const [error, setError] = useState(false);
   const [memories, setMemories] = useState<string[]>([]);
-  const deleteMemory = useDeleteMemory(setMemories);
+  const deleteMemory = useDeleteMemory(memories, setMemories);
 
   useEffect(() => {
     let answered = false;
     void readMemories().then((stored) => {
       if (!stored || answered) return;
-      setMemories(stored);
+      setMemories(stored.filter((item) => !deleting.has(item)));
       setShown(true);
     });
     async function get() {
       try {
         const latest = await getMemories();
         answered = true;
-        setMemories(latest);
+        setMemories(latest.filter((item) => !deleting.has(item)));
         setShown(true);
         setFresh(true);
         void saveMemories(latest);
@@ -86,6 +89,7 @@ export default function Memory({
 }
 
 function useDeleteMemory(
+  memories: string[],
   setMemories: (value: (memories: string[]) => string[]) => void,
 ) {
   const notification = useNotification();
@@ -96,22 +100,20 @@ function useDeleteMemory(
       confirmLabel: "delete",
       vars: { memory },
     });
-    if (!confirmed) return;
-    setMemories((memories) => memories.filter((item) => item !== memory));
+    if (!confirmed || deleting.has(memory)) return;
+    const at = memories.indexOf(memory);
+    deleting.add(memory);
+    setMemories((list) => list.filter((item) => item !== memory));
 
-    apiDeleteMemory(memory)
-      .then(() => {
-        void removeMemory(memory);
-        notification("deletedMemory", {
-          language: true,
-          type: "success",
-        });
-      })
-      .catch(() =>
-        notification("errorMemory", {
-          language: true,
-          type: "error",
-        }),
-      );
+    try {
+      await apiDeleteMemory(memory);
+      void removeMemory(memory);
+      notification("deletedMemory", { language: true, type: "success" });
+    } catch {
+      setMemories((list) => (list.includes(memory) ? list : list.toSpliced(at, 0, memory)));
+      notification("errorMemory", { language: true, type: "error" });
+    } finally {
+      deleting.delete(memory);
+    }
   };
 }

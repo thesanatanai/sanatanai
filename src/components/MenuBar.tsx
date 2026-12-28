@@ -9,6 +9,7 @@ import { Menu, Pencil } from "lucide-react";
 import { initGestures } from "@/utils/gestures";
 import { confirmDeleteChat, openChat, renameChat } from "@/utils/chatActions";
 import Image from "next/image";
+import { isDraft } from "@/utils/chatRoute";
 
 const MenuBar = () => {
   const src = useAppStore((s) => s.picture);
@@ -207,7 +208,8 @@ function ChatRow({
       ) : (
         <>
           <span className="chat-title">{title}</span>
-          <span className="flex">
+          {/* A chat still being made cannot be renamed or deleted from here yet. */}
+          <span className={isDraft(id) ? "hidden" : "flex"}>
             <button
               className="rename-btn delete-chat"
               aria-label={t("renameChat") as string}

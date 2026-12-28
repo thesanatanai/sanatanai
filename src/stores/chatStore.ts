@@ -4,6 +4,9 @@ import { logger } from "@/utils/utils";
 import { ApiError, getChat, listChats } from "@/utils/api";
 import { readMessages, removeMessages } from "@/utils/chatCache";
 import { setSession } from "@/utils/session";
+import { isDraft } from "@/utils/chatRoute";
+import { pendingValue, settled } from "@/utils/optimistic";
+import { asShown } from "./pendingChats";
 
 interface ChatState {
   isDeep: boolean;
@@ -34,6 +37,8 @@ interface ChatState {
   setCurrentSessionId: (id: string) => void;
   /** Shows the stored copy of a chat at once, if there is one, and then what the API has. */
   loadChat: (id: string) => Promise<void>;
+  /** Shows a chat whose messages are already known, without asking the API. */
+  showChat: (id: string, history: ChatHistory) => void;
 }
 
 const defaults = {
@@ -84,7 +89,13 @@ export const useChatStore = create<ChatState>()((set, get) => ({
     void get().loadChat(id);
   },
 
+  showChat: (id, history) => {
+    latestLoad++;
+    set({ currentSessionId: id, chatHistory: history, chatSync: "idle", historyLoading: false, btnMessage: false });
+  },
+
   loadChat: async (id) => {
+    if (isDraft(id)) return get().showChat(id, []);
     const load = ++latestLoad;
     const reopened = get().currentSessionId === id;
     // One update, so the previous chat's messages are never taken for this one's.
@@ -97,7 +108,9 @@ export const useChatStore = create<ChatState>()((set, get) => ({
     }));
 
     let answered = false;
-    const request = getChat(id);
+    // Messages still being deleted would come back if the chat were read before that is saved.
+    const saving = settled(`messages:${id}`);
+    const request = saving ? saving.then(() => getChat(id)) : getChat(id);
     const showingStored = reopened
       ? Promise.resolve()
       : readMessages(id).then((stored) => {
@@ -117,7 +130,7 @@ export const useChatStore = create<ChatState>()((set, get) => ({
         if (idx >= 0) {
           chats = structuredClone(s.chats);
           chats[idx].timestamp = chat.timestamp;
-          chats[idx].title = chat.title;
+          chats[idx].title = pendingValue<string>(`title:${id}`) ?? chat.title;
         }
         return { chatHistory: withIndexes(chat.messages), historyLoading: false, chatSync: "idle", chats };
       });
@@ -133,7 +146,7 @@ export const useChatStore = create<ChatState>()((set, get) => ({
         try {
           const chats = await listChats();
           if (load !== latestLoad || chats.some((c) => c.id === id)) return;
-          set({ chats });
+          set((s) => ({ chats: asShown(chats, s.chats) }));
           if (chats.length) setSession(chats, get().setCurrentSessionId);
         } catch {}
       }

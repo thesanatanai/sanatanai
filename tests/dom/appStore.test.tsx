@@ -222,12 +222,15 @@ describe("app store: language and profile", () => {
     expect(app().name).toBe("Ram Das");
   });
 
-  it("ignores network failures while saving", async () => {
+  it("goes back to the saved value when saving fails", async () => {
     loaded();
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
+    const before = app().name;
     act(() => app().setName("Ram"));
+    expect(app().name).toBe("Ram"); // shown before the server answers
     await waitFor(() => expect(fetch).toHaveBeenCalled());
-    expect(app().name).toBe("Ram");
+    await waitFor(() => expect(app().name).toBe(before));
+    expect(app().notification.message).toBe("saveSettingFailed");
   });
 });
 

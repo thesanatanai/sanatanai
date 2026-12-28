@@ -6,6 +6,10 @@ import { useCallback } from "react";
 import { parentCount } from "./utils";
 import streamSendMessage from "./message";
 import { generateTitle } from "./api";
+import { isDraft } from "./chatRoute";
+import { pendingValue, settled } from "./optimistic";
+import { realId } from "@/stores/pendingChats";
+import notification from "@/components/Notification";
 
 /** Custom hook to handle sending messages, including file attachments and streaming responses from the model.
  @param setMessage The function to set message to ""
@@ -39,18 +43,27 @@ function useSendMessage(
       }
 
       setResponding(true);
-      const copied = structuredClone(chats);
-      const chat = copied.find((chat) => chat.id == id);
-      if (chat && !history.some((val) => val.role == "model")) {
-        generateTitle(id, message)
-          .then(({ title }) => {
+      // A new chat may still be on its way, or deleted messages still being saved.
+      const saving = settled(`messages:${id}`);
+      const target = isDraft(id) ? realId(id) : saving ? saving.then(() => id) : id;
+      if (chats.some((chat) => chat.id == id) && !history.some((val) => val.role == "model")) {
+        const title = (chatId: string) =>
+          generateTitle(chatId, message).then(({ title }) => {
             // A failed title request must not put an error message in the sidebar.
-            if (!title) return;
-            chat.title = title;
-            chat.timestamp = Date.now();
-            setChats(copied);
-          })
-          .catch(() => {});
+            if (!title || pendingValue(`title:${chatId}`) !== undefined) return;
+            setChats((list) =>
+              list.map((chat) => (chat.id === chatId ? { ...chat, title, timestamp: Date.now() } : chat)),
+            );
+          });
+        (typeof target === "string" ? title(target) : target.then(title)).catch(() => {});
+      }
+      // The chat could not be made: what was typed goes back into the box.
+      if (isDraft(id) && typeof target !== "string") {
+        target.catch(() => {
+          setMessage(message);
+          setFiles(files);
+          notification("newChatFailed", { type: "error", language: true });
+        });
       }
 
       const newMessage: ChatHistory[0] = {
@@ -112,7 +125,7 @@ function useSendMessage(
 
       void streamSendMessage(
         newMessage,
-        id,
+        target,
         isDeep,
         (text) => updateText(text, scroll),
         updateFinish,

@@ -20,7 +20,8 @@ export function stopMessage() {
  */
 export async function sendMessage(
   message: ChatHistory[0],
-  id: string,
+  /** The chat, or a promise of it when the message has to wait for the chat to be ready. */
+  id: string | Promise<string>,
   deepThink: boolean,
   onUpdate: (text: string) => void,
   onFinish?: (text: string) => void,
@@ -39,8 +40,13 @@ export async function sendMessage(
 
   let buffer = "";
   try {
+    let chatId = id;
+    if (typeof chatId !== "string") {
+      chatId = await chatId;
+      abortController.signal.throwIfAborted();
+    }
     const reply = streamReply(
-      id,
+      chatId,
       message,
       deepThink ? "high" : "medium",
       abortController.signal,

@@ -89,6 +89,8 @@ export default function Settings() {
                   </span>
                 </label>
                 <input
+                  // Starts over when the name changes under it, as when saving it failed.
+                  key={name}
                   type="text"
                   autoComplete="true"
                   className="modern-input"
