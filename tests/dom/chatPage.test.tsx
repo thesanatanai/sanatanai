@@ -233,14 +233,22 @@ describe("chat page: logging out", () => {
   it("ends every session once the person confirms", async () => {
     const replace = vi.fn();
     vi.stubGlobal("location", { ...window.location, pathname: "/app", replace });
-    const { calls } = await mountPage({ "POST /v1/auth/logout-all": noContent });
+    const { calls } = await mountPage({
+      "POST /v1/auth/otp/request": { message: "Done", newIn: 120 },
+      "POST /v1/auth/logout-all": noContent,
+    });
     fireEvent.click(document.querySelector(".profile-section")!);
 
     fireEvent.click(screen.getByRole("button", { name: "Logout from all devices" }));
     await confirmIt();
+    // Confirming only emails a code: nothing ends until it is entered.
+    const code = await screen.findByRole("textbox", { name: "Verification code" });
+    expect(calls.some((call) => call.path === "/v1/auth/logout-all")).toBe(false);
+    fireEvent.change(code, { target: { value: "123456" } });
+    fireEvent.submit(code.closest("form")!);
 
     await waitFor(() => expect(replace).toHaveBeenCalledWith("/welcome?logout=true"));
-    expect(calls).toContainEqual(expect.objectContaining({ method: "POST", path: "/v1/auth/logout-all" }));
+    expect(calls).toContainEqual(expect.objectContaining({ method: "POST", path: "/v1/auth/logout-all", body: { otp: "123456" } }));
   });
 });
 

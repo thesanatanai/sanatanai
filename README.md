@@ -23,7 +23,7 @@
   <img src="https://img.shields.io/badge/TypeScript-strict-3178c6" alt="TypeScript strict">
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2020.9-339933" alt="Node 20.9 or newer">
   <img src="https://img.shields.io/badge/pnpm-enforced-f69220" alt="pnpm enforced">
-  <img src="https://img.shields.io/badge/version-3.0.0-blue" alt="Version 3.0.0">
+  <img src="https://img.shields.io/badge/version-3.1.0-blue" alt="Version 3.1.0">
   <a href="https://github.com/thesanatanai/sanatanai/actions/workflows/codeql.yml">
     <img src="https://github.com/thesanatanai/sanatanai/actions/workflows/codeql.yml/badge.svg" alt="CodeQL">
   </a>
@@ -90,7 +90,7 @@ Everything that holds state or talks to a model lives in the separate **[Sanatan
 | **Rich responses** | Markdown with syntax-highlighted code, KaTeX maths, interactive Mermaid diagrams, and custom blocks for shlokas, timelines, badges, meters and follow-up buttons. See [Rich responses in chat](#rich-responses-in-chat). |
 | **Sign-in** | Google sign-in (with One Tap) and one-time six-digit email codes. Both are verified and issued by the API. |
 | **Export / import** | A chat can be saved as `<chat name>.sanatan` (zipped JSON, with its attachments) from Settings or the chat menu, and imported as a new chat, here or in the Android app. |
-| **Personalisation** | Display name, preferred language (`en` / `hi`), theme (light, dark or automatic), a custom instruction for the AI, and AI-managed memories that you can review and delete. Log out of this device or of all devices from Settings. |
+| **Personalisation** | Display name, preferred language (`en` / `hi`), theme (light, dark or automatic), a custom instruction for the AI, and AI-managed memories that you can review and delete. Log out of this device or of all devices from Settings. Logging out of all devices and deleting the account first ask for a code emailed to you. |
 | **Public site** | A scroll-driven bilingual landing page at `/` and `/hi` with a three.js mandala, story, features, demo video, calendar showcase, FAQ, terms and privacy pages, and structured data for search. |
 | **Installable PWA** | Web app manifest with shortcuts, a service worker, cached static assets and an offline fallback page. |
 | **Open in app** | On Android browsers a floating *Open in app* button opens the native app. If it is not installed, the browser goes to `/get-app`, which redirects to the latest stable APK from GitHub Releases. The button is hidden when the site is installed as a PWA, and can be dismissed. |
@@ -547,7 +547,7 @@ Installable APKs are published on the [Releases page](https://github.com/thesana
 
 ## Status and roadmap
 
-Current release: **3.0.0** (see the [changelog](CHANGELOG.md)).
+Current release: **3.1.0** (see the [changelog](CHANGELOG.md)).
 
 Settings and chat controls that are visible in the interface but not finished yet:
 

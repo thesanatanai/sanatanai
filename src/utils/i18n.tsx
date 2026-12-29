@@ -236,12 +236,20 @@ export const locales = {
     deleteAccountTitle: "Delete your account?",
     deleteAccountMessage: "Your account, chats and memories are permanently deleted. This cannot be undone.",
     deleteAccountFailed: "Could not delete your account",
+    verifyTitle: "Verify it's you",
+    verifyMessage: "Enter the 6-digit code sent to {email}.",
+    verifyCodeLabel: "Verification code",
+    verifyResend: "Send the code again",
+    verifySendFailed: "Could not send the code. Try again.",
+    verifyInvalid: "That code is not correct.",
+    verifyExpired: "That code has expired. Send a new one.",
+    verifyLocked: "Too many attempts. Please try again later.",
     deletePageTitle: "Delete your account",
     deletePageIntro: "How to remove your Sanatan AI account and its data.",
     deletePageSteps: "How to delete",
     deletePageStepList: [
       "Sign in to Sanatan AI on the website or in the Android app.",
-      "Open Settings and choose Delete account, then confirm.",
+      "Open Settings and choose Delete account, confirm, then enter the code emailed to you.",
       <>
         If you cannot sign in, email{" "}
         <a href="mailto:great.sanatan.ai@gmail.com" className="underline">
@@ -507,12 +515,20 @@ export const locales = {
     deleteAccountTitle: "अपना खाता हटाएँ?",
     deleteAccountMessage: "आपका खाता, चैट और मेमोरी हमेशा के लिए हटा दिए जाएँगे। इसे वापस नहीं लाया जा सकता।",
     deleteAccountFailed: "आपका खाता नहीं हटाया जा सका",
+    verifyTitle: "पुष्टि करें कि यह आप हैं",
+    verifyMessage: "{email} पर भेजा गया 6 अंकों का कोड डालें।",
+    verifyCodeLabel: "पुष्टि कोड",
+    verifyResend: "कोड फिर भेजें",
+    verifySendFailed: "कोड नहीं भेजा जा सका। फिर कोशिश करें।",
+    verifyInvalid: "यह कोड सही नहीं है।",
+    verifyExpired: "यह कोड समाप्त हो चुका है। नया कोड भेजें।",
+    verifyLocked: "बहुत अधिक प्रयास हुए। कृपया बाद में कोशिश करें।",
     deletePageTitle: "अपना खाता हटाएँ",
     deletePageIntro: "अपना Sanatan AI खाता और उसका डेटा कैसे हटाएँ।",
     deletePageSteps: "कैसे हटाएँ",
     deletePageStepList: [
       "वेबसाइट या Android ऐप में Sanatan AI में साइन इन करें।",
-      "सेटिंग्स खोलें, खाता हटाएँ चुनें और पुष्टि करें।",
+      "सेटिंग्स खोलें, खाता हटाएँ चुनें, पुष्टि करें और ईमेल पर आया कोड डालें।",
       <>
         साइन इन न कर पाने पर अपने खाते वाले ईमेल पते से{" "}
         <a href="mailto:great.sanatan.ai@gmail.com" className="underline">

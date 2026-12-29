@@ -71,15 +71,15 @@ export async function signOut() {
 }
 
 /** Ends every session of the user, on every device. Throws when the server could not do it. */
-export async function signOutEverywhere() {
-  const response = await apiFetch("/v1/auth/logout-all", { method: "POST" });
+export async function signOutEverywhere(otp: string) {
+  const response = await apiFetch("/v1/auth/logout-all", { method: "POST", json: { otp } });
   if (!response.ok) throw await toError(response);
   endSession();
 }
 
 /** Removes the account and everything saved with it. Throws when the server could not do it. */
-export async function deleteAccount() {
-  const response = await apiFetch("/v1/me", { method: "DELETE" });
+export async function deleteAccount(otp: string) {
+  const response = await apiFetch("/v1/me", { method: "DELETE", json: { otp } });
   if (!response.ok) throw await toError(response);
   localStorage.removeItem("persona");
   await clearCache();

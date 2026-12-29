@@ -10,6 +10,7 @@ import { Language, useT } from "@/utils/i18n";
 import { useNotification } from "./Notification";
 import Memory from "./Memory";
 import confirmation from "./Confirmation";
+import VerifyCode from "./VerifyCode";
 import { exportChat, pickChatFile } from "@/utils/chatTransfer";
 
 export default function Settings() {
@@ -30,6 +31,7 @@ export default function Settings() {
   const setTheme = modifySetter(setTheTheme, t("themeLabel"), notification);
   const setLanguage = modifySetter(setTheLanguage, t("languageLabel"), notification);
   const [memoryOpen, setMemoryOpen] = useState(false);
+  const [verifying, setVerifying] = useState<"logoutAll" | "deleteAccount" | null>(null);
   const logout = async () => {
     const confirmed = await confirmation("logoutMessage", {
       type: "danger",
@@ -44,10 +46,7 @@ export default function Settings() {
       title: "logoutAllTitle",
       confirmLabel: "logoutAllConfirm",
     });
-    if (!confirmed) return;
-    await signOutEverywhere().catch(() =>
-      notification("logoutAllFailed", { type: "error", language: true }),
-    );
+    if (confirmed) setVerifying("logoutAll");
   };
   const removeAccount = async () => {
     const confirmed = await confirmation("deleteAccountMessage", {
@@ -55,16 +54,21 @@ export default function Settings() {
       title: "deleteAccountTitle",
       confirmLabel: "deleteAccount",
     });
-    if (!confirmed) return;
-    await deleteAccount().catch(() =>
-      notification("deleteAccountFailed", { type: "error", language: true }),
-    );
+    if (confirmed) setVerifying("deleteAccount");
   };
   return (
     <>
       {open ? (
         <>
         {memoryOpen && <Memory setIsOpen={setMemoryOpen} /> }
+        {verifying && (
+          <VerifyCode
+            action={verifying === "logoutAll" ? "logoutAllConfirm" : "deleteAccount"}
+            onVerify={verifying === "logoutAll" ? signOutEverywhere : deleteAccount}
+            failed={verifying === "logoutAll" ? "logoutAllFailed" : "deleteAccountFailed"}
+            onClose={() => setVerifying(null)}
+          />
+        )}
         <div className={`fullscreen block`}>
           <div className="settings glass-dark" id="settings-popup">
             <div className="settings-header">

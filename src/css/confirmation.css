@@ -103,3 +103,19 @@
     animation: none;
   }
 }
+
+.verify-input {
+  width: 100%;
+  text-align: center;
+  font-size: 1.5rem;
+  letter-spacing: 0.4em;
+}
+
+.verify-error {
+  color: var(--accent);
+}
+
+.confirmation-actions button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
