@@ -2,11 +2,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import {
   ApiError,
   apiFetch,
+  deleteAccount,
   getProfile,
   listChats,
   patchChat,
+  requestConfirmCode,
+  requestConfirmNonce,
   requestOtp,
   signOut,
+  signOutEverywhere,
   streamReply,
   verifyOtp,
 } from "@/utils/api";
@@ -241,6 +245,53 @@ describe("signing out", () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new TypeError("Failed to fetch")));
     await expect(signOut()).resolves.toBeUndefined();
     expect(token()).toBeNull();
+  });
+});
+
+describe("confirming a destructive action", () => {
+  const done = () => new Response(null, { status: 204 });
+  const refused = () => json({ error: "No", code: "otp_invalid" }, { status: 400 });
+
+  it("asks for a code and a Google nonce made for that action", async () => {
+    signedIn();
+    const { calls } = fakeApi({
+      "POST /v1/auth/confirm/code": { message: "Done", newIn: 120 },
+      "POST /v1/auth/confirm/google": { nonce: "n1" },
+    });
+    await requestConfirmCode("logout_all");
+    expect(await requestConfirmNonce("delete_account")).toBe("n1");
+    expect(calls.map((c) => c.body)).toEqual([{ action: "logout_all" }, { action: "delete_account" }]);
+  });
+
+  it("sends the proof, then ends the session", async () => {
+    signedIn();
+    const { calls } = fakeApi({ "POST /v1/auth/logout-all": done, "DELETE /v1/me": done });
+    await signOutEverywhere({ otp: "123456" });
+    signedIn();
+    await deleteAccount({ credential: "google-token" });
+    expect(calls).toMatchObject([
+      { method: "POST", path: "/v1/auth/logout-all", body: { otp: "123456" } },
+      { method: "DELETE", path: "/v1/me", body: { credential: "google-token" } },
+    ]);
+    expect(replace).toHaveBeenCalledWith("/welcome?logout=true");
+  });
+
+  it("keeps the session when the proof is refused", async () => {
+    signedIn();
+    fakeApi({
+      "POST /v1/auth/confirm/code": refused,
+      "POST /v1/auth/logout-all": refused,
+      "DELETE /v1/me": refused,
+    });
+    for (const attempt of [
+      () => requestConfirmCode("logout_all"),
+      () => signOutEverywhere({ otp: "000000" }),
+      () => deleteAccount({ otp: "000000" }),
+    ]) {
+      await expect(attempt()).rejects.toMatchObject({ code: "otp_invalid" });
+    }
+    expect(token()).toBe("access-1");
+    expect(replace).not.toHaveBeenCalled();
   });
 });
 

@@ -234,14 +234,15 @@ describe("chat page: logging out", () => {
     const replace = vi.fn();
     vi.stubGlobal("location", { ...window.location, pathname: "/app", replace });
     const { calls } = await mountPage({
-      "POST /v1/auth/otp/request": { message: "Done", newIn: 120 },
+      "POST /v1/auth/confirm/code": { message: "Done", newIn: 120 },
       "POST /v1/auth/logout-all": noContent,
     });
     fireEvent.click(document.querySelector(".profile-section")!);
 
     fireEvent.click(screen.getByRole("button", { name: "Logout from all devices" }));
     await confirmIt();
-    // Confirming only emails a code: nothing ends until it is entered.
+    // Confirming only asks who this is: nothing ends until that is proved.
+    fireEvent.click(await screen.findByRole("button", { name: "Email me a code" }));
     const code = await screen.findByRole("textbox", { name: "Verification code" });
     expect(calls.some((call) => call.path === "/v1/auth/logout-all")).toBe(false);
     fireEvent.change(code, { target: { value: "123456" } });

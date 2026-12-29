@@ -119,3 +119,11 @@
   opacity: 0.5;
   cursor: not-allowed;
 }
+
+/* Holds its place while Google's button loads. */
+.verify-google {
+  display: flex;
+  justify-content: center;
+  min-height: 44px;
+  color-scheme: light;
+}

@@ -1,5 +1,5 @@
 # 3.1.0
-- **Verification** by emailed code before logging out of all devices or deleting the account. Needs the matching `sanatanai-api`; deploy that first.
+- **Verification** with Google or an emailed code before logging out of all devices or deleting the account. A code works only for what it was asked for. Needs the matching `sanatanai-api`; deploy that first.
 - Next.js 16.5, KaTeX 0.19.4 and Mermaid 12 (now also the copy that draws diagrams in chat).
 - **Stop** button while a reply is being written. What has arrived is kept.
 - **Rename chats** from the pencil on each chat row.

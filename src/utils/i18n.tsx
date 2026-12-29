@@ -244,12 +244,16 @@ export const locales = {
     verifyInvalid: "That code is not correct.",
     verifyExpired: "That code has expired. Send a new one.",
     verifyLocked: "Too many attempts. Please try again later.",
+    verifyChoose: "Confirm with Google, or with a code sent to {email}.",
+    verifyEmailCode: "Email me a code",
+    verifyGoogleFailed: "Google could not verify you. Try again.",
+    verifyGoogleMismatch: "Choose the Google account for {email}.",
     deletePageTitle: "Delete your account",
     deletePageIntro: "How to remove your Sanatan AI account and its data.",
     deletePageSteps: "How to delete",
     deletePageStepList: [
       "Sign in to Sanatan AI on the website or in the Android app.",
-      "Open Settings and choose Delete account, confirm, then enter the code emailed to you.",
+      "Open Settings and choose Delete account, confirm, then verify with Google or a code emailed to you.",
       <>
         If you cannot sign in, email{" "}
         <a href="mailto:great.sanatan.ai@gmail.com" className="underline">
@@ -523,12 +527,16 @@ export const locales = {
     verifyInvalid: "यह कोड सही नहीं है।",
     verifyExpired: "यह कोड समाप्त हो चुका है। नया कोड भेजें।",
     verifyLocked: "बहुत अधिक प्रयास हुए। कृपया बाद में कोशिश करें।",
+    verifyChoose: "Google से, या {email} पर भेजे गए कोड से पुष्टि करें।",
+    verifyEmailCode: "मुझे कोड ईमेल करें",
+    verifyGoogleFailed: "Google से पुष्टि नहीं हो सकी। फिर कोशिश करें।",
+    verifyGoogleMismatch: "{email} वाला Google खाता चुनें।",
     deletePageTitle: "अपना खाता हटाएँ",
     deletePageIntro: "अपना Sanatan AI खाता और उसका डेटा कैसे हटाएँ।",
     deletePageSteps: "कैसे हटाएँ",
     deletePageStepList: [
       "वेबसाइट या Android ऐप में Sanatan AI में साइन इन करें।",
-      "सेटिंग्स खोलें, खाता हटाएँ चुनें, पुष्टि करें और ईमेल पर आया कोड डालें।",
+      "सेटिंग्स खोलें, खाता हटाएँ चुनें, पुष्टि करें, फिर Google या ईमेल पर आए कोड से सत्यापन करें।",
       <>
         साइन इन न कर पाने पर अपने खाते वाले ईमेल पते से{" "}
         <a href="mailto:great.sanatan.ai@gmail.com" className="underline">

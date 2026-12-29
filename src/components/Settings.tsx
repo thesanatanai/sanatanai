@@ -1,7 +1,7 @@
 "use client";
 import "@/css/settings.css";
 import { LogOut, MonitorSmartphone, SettingsIcon, UserX } from "lucide-react";
-import { deleteAccount, endSession, signOut, signOutEverywhere } from "@/utils/api";
+import { deleteAccount, endSession, signOut, signOutEverywhere, type ConfirmAction } from "@/utils/api";
 import Lordicon from "./Lordicon";
 import { useAppStore } from "@/stores/appStore";
 import { useChatStore } from "@/stores/chatStore";
@@ -31,7 +31,7 @@ export default function Settings() {
   const setTheme = modifySetter(setTheTheme, t("themeLabel"), notification);
   const setLanguage = modifySetter(setTheLanguage, t("languageLabel"), notification);
   const [memoryOpen, setMemoryOpen] = useState(false);
-  const [verifying, setVerifying] = useState<"logoutAll" | "deleteAccount" | null>(null);
+  const [verifying, setVerifying] = useState<ConfirmAction | null>(null);
   const logout = async () => {
     const confirmed = await confirmation("logoutMessage", {
       type: "danger",
@@ -46,7 +46,7 @@ export default function Settings() {
       title: "logoutAllTitle",
       confirmLabel: "logoutAllConfirm",
     });
-    if (confirmed) setVerifying("logoutAll");
+    if (confirmed) setVerifying("logout_all");
   };
   const removeAccount = async () => {
     const confirmed = await confirmation("deleteAccountMessage", {
@@ -54,7 +54,7 @@ export default function Settings() {
       title: "deleteAccountTitle",
       confirmLabel: "deleteAccount",
     });
-    if (confirmed) setVerifying("deleteAccount");
+    if (confirmed) setVerifying("delete_account");
   };
   return (
     <>
@@ -63,9 +63,8 @@ export default function Settings() {
         {memoryOpen && <Memory setIsOpen={setMemoryOpen} /> }
         {verifying && (
           <VerifyCode
-            action={verifying === "logoutAll" ? "logoutAllConfirm" : "deleteAccount"}
-            onVerify={verifying === "logoutAll" ? signOutEverywhere : deleteAccount}
-            failed={verifying === "logoutAll" ? "logoutAllFailed" : "deleteAccountFailed"}
+            action={verifying}
+            onVerify={verifying === "logout_all" ? signOutEverywhere : deleteAccount}
             onClose={() => setVerifying(null)}
           />
         )}

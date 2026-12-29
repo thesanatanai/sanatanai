@@ -71,15 +71,37 @@ export async function signOut() {
 }
 
 /** Ends every session of the user, on every device. Throws when the server could not do it. */
-export async function signOutEverywhere(otp: string) {
-  const response = await apiFetch("/v1/auth/logout-all", { method: "POST", json: { otp } });
+/** What a signed-in person is asked to prove themselves again for. */
+export type ConfirmAction = "logout_all" | "delete_account";
+/** The code emailed for that action, or a Google ID token made with its nonce. */
+export type ConfirmProof = { otp: string } | { credential: string };
+
+async function confirmRequest<T>(path: string, action: ConfirmAction): Promise<T> {
+  const response = await apiFetch(path, { method: "POST", json: { action } });
+  if (!response.ok) throw await toError(response);
+  return (await response.json()) as T;
+}
+
+/** Emails the signed-in person a code that works only for `action`. */
+export async function requestConfirmCode(action: ConfirmAction) {
+  await confirmRequest("/v1/auth/confirm/code", action);
+}
+
+/** A one-time value for the Google sign-in that confirms `action`. */
+export async function requestConfirmNonce(action: ConfirmAction) {
+  const { nonce } = await confirmRequest<{ nonce: string }>("/v1/auth/confirm/google", action);
+  return nonce;
+}
+
+export async function signOutEverywhere(proof: ConfirmProof) {
+  const response = await apiFetch("/v1/auth/logout-all", { method: "POST", json: proof });
   if (!response.ok) throw await toError(response);
   endSession();
 }
 
 /** Removes the account and everything saved with it. Throws when the server could not do it. */
-export async function deleteAccount(otp: string) {
-  const response = await apiFetch("/v1/me", { method: "DELETE", json: { otp } });
+export async function deleteAccount(proof: ConfirmProof) {
+  const response = await apiFetch("/v1/me", { method: "DELETE", json: proof });
   if (!response.ok) throw await toError(response);
   localStorage.removeItem("persona");
   await clearCache();
