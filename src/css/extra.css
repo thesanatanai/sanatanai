@@ -210,12 +210,14 @@ lord-icon {
 }
 
 .gita h2,
-.gita h3 {
+.gita meaning {
     color: var(--text-color);
     margin: 12px 0;
     line-height: 1.8;
     position: relative;
     z-index: 1;
+    display: block;
+    white-space: pre-line;
 }
 
 .gita h2 {
@@ -223,13 +225,17 @@ lord-icon {
     font-weight: 500;
 }
 
-.gita h3 {
+.gita meaning {
     font-size: 1rem;
     font-weight: 500;
     opacity: 0.9;
     margin-left: 10px;
     border-left: 2px solid rgba(255, 153, 51, 0.3);
     padding-left: 15px;
+}
+
+.gita:not(:has(h1, h2)) .share-shloka {
+    display: none;
 }
 
 .canvas {
@@ -277,6 +283,10 @@ lord-icon {
 /* A single event has nothing to be joined to. */
 .timeline-block:only-of-type::before {
     display: none;
+}
+
+.timeline-block time {
+  display: block;
 }
 
 .timeline-block h2 {

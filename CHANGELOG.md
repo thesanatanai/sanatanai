@@ -1,4 +1,5 @@
 # 3.1.0
+- `<gita>` and `<timeline>` are now plain HTML elements (`<h1>`, `<h2>`, `<meaning>`, `<event>`, `<time>`, `<p>`) instead of bracket groups and JSON. Replies saved in the old format show as plain text inside the card. Needs the matching `sanatanai-api`; deploy this first.
 - Fix: tapping a follow-up button while a reply is being written no longer breaks both replies and hides Stop; the buttons are disabled until it ends. A follow-up no longer sends the attached files or clears the typed draft.
 - Fix: timelines containing quotes, backslashes or `<` are no longer cut off or altered, they appear while the reply streams, and a single event has no loose line.
 - Fix: a failed or cancelled Google sign-in no longer leaves the loading overlay on screen.

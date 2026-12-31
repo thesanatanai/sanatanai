@@ -11,7 +11,7 @@ interface Options {
 const remarkCustomBlocks: Plugin<[Options?], Root> = (
   options = {},
 ) => {
-  const tags = options.tags ?? ["gita", "canvas", "timeline"];
+  const tags = options.tags ?? ["canvas"];
 
   return (tree, file) => {
     const source = String(file.value);
@@ -48,6 +48,6 @@ const remarkCustomBlocks: Plugin<[Options?], Root> = (
   };
 };
 
-const customPlugin = [remarkCustomBlocks, { tags: ["gita", "canvas", "timeline"] }] as Pluggable;
+const customPlugin = [remarkCustomBlocks, { tags: ["canvas"] }] as Pluggable;
 export { remarkCustomBlocks };
 export default customPlugin;

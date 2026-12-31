@@ -2,7 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import MarkDown from "@/utils/md";
 import { useChatStore } from "@/stores/chatStore";
-import { protectTimelines } from "@/utils/timeline";
+import { isolateBlocks } from "@/utils/blocks";
 import { setApp } from "../helpers/stores";
 
 /** Renders markdown and waits until its last line (the sentinel) is on screen. */
@@ -75,34 +75,26 @@ describe("MarkDown: canvas (<canvas>)", () => {
 });
 
 describe("MarkDown: shlokas (<gita>)", () => {
-  const shloka = "[Geeta 1.1][धर्मक्षेत्रे कुरुक्षेत्रे\\nमामकाः पाण्डवाश्चैव][What did they do?]";
+  const shloka =
+    "<gita>\n<h1>Geeta 1.1</h1>\n<h2>धर्मक्षेत्रे कुरुक्षेत्रे\nमामकाः पाण्डवाश्चैव</h2>\n<meaning>What did they do?</meaning>\n</gita>";
 
-  // Written inside a paragraph (no blank lines around it) the block renders.
-  it("renders the reference, the verse and its meaning", async () => {
-    const { container } = await renderMarkdown(`Listen:\n<gita>${shloka}</gita>`);
+  it.each([
+    ["in its own paragraph", `Listen:\n\n${shloka}`],
+    ["right under a sentence", `Listen:\n${shloka}`],
+    ["on one line inside a sentence", `Listen: ${shloka.split("\n").join("")} Then:`],
+    ["indented, with blank lines", `Listen:\n\n${shloka.split("\n<").join("\n\n    <")}`],
+  ])("renders the reference, the verse and its meaning %s", async (_, markdown) => {
+    const { container } = await renderMarkdown(markdown);
     const block = container.querySelector(".gita")!;
     expect(block.querySelector("h1")!.textContent).toBe("Geeta 1.1");
-    expect(block.querySelector("h3")!.textContent).toBe("What did they do?");
+    expect(block.querySelector("h2")!.textContent).toContain("मामकाः");
+    expect(block.querySelector("meaning")!.textContent).toBe("What did they do?");
+    expect(container.querySelector("pre")).toBeNull();
   });
 
-  it("turns the literal \\n markers in a verse into line breaks", async () => {
-    const { container } = await renderMarkdown(`Listen:\n<gita>${shloka}</gita>`);
-    const verse = container.querySelector(".gita h2")!;
-    expect(verse.querySelectorAll("br")).toHaveLength(1);
-    expect(verse.textContent).toContain("कुरुक्षेत्रे");
-    expect(verse.textContent).toContain("मामकाः");
-  });
-
-  it("leaves out the meaning when it is empty", async () => {
-    const { container } = await renderMarkdown("Listen:\n<gita>[Geeta 2.47][कर्मण्येवाधिकारस्ते][]</gita>");
-    expect(container.querySelector(".gita h2")).not.toBeNull();
-    expect(container.querySelector(".gita h3")).toBeNull();
-  });
-
-  // Regression test for a bug that has been fixed (see CHANGELOG).
-  it("renders a shloka that stands in its own paragraph", async () => {
-    const { container } = await renderMarkdown(`Listen:\n\n<gita>${shloka}</gita>`);
-    expect(container.querySelector(".gita h1")!.textContent).toBe("Geeta 1.1");
+  it("keeps the line break in a verse", async () => {
+    const { container } = await renderMarkdown(shloka);
+    expect(container.querySelector(".gita h2")!.textContent).toBe("धर्मक्षेत्रे कुरुक्षेत्रे\nमामकाः पाण्डवाश्चैव");
   });
 });
 
@@ -120,73 +112,33 @@ describe("MarkDown: badges (<badge>)", () => {
 });
 
 describe("MarkDown: timelines (<timeline>)", () => {
-  const events = JSON.stringify([
-    { index: 2, time: "1947", heading: "Independence", text: "India became free." },
-    { index: 1, time: "1857", heading: "First war", text: "A major uprising." },
-  ]);
+  const events =
+    "<event>\n<time>1857</time>\n<h2>First war</h2>\n<p>A major uprising.</p>\n</event>\n<event>\n<time>1947</time>\n<h2>Independence</h2>\n</event>";
 
-  it("renders the events in index order", async () => {
-    const { container } = await renderMarkdown(`History:\n\n<timeline>${events}</timeline>`);
+  it("renders the events in the order written", async () => {
+    const { container } = await renderMarkdown(`History:\n<timeline>\n${events}\n</timeline>`);
     const items = [...container.querySelectorAll("ol.timeline li")];
     expect(items.map((item) => item.querySelector("h2")?.textContent)).toEqual(["First war", "Independence"]);
     expect(items[0].querySelector("time")!.textContent).toBe("1857");
-    expect(items[1].querySelector("p")!.textContent).toBe("India became free.");
+    expect(items[0].querySelector("p")!.textContent).toBe("A major uprising.");
   });
 
-  it("shows a notice instead of crashing when the JSON is invalid", async () => {
-    const { container } = await renderMarkdown("History:\n\n<timeline>not json</timeline>");
-    expect(container.textContent).toContain("Invalid Timeline");
+  it("shows what has arrived of a timeline still being written", async () => {
+    setApp({ theme: "light" });
+    const { container } = render(<MarkDown streaming markdown={"<timeline>\n<event>\n<time>1857</time>\n<h2>Fir"} />);
+    await waitFor(() => expect(container.querySelector("ol.timeline li h2")?.textContent).toBe("Fir"));
   });
 });
 
-describe("MarkDown: timelines keep their JSON intact", () => {
-  const event = {
-    index: 1,
-    heading: 'The "Gita"',
-    text: 'He said "act" \\ a<b & c > d, *not* snake_case [x] | ~y~ $5\nॐ </b>',
-  };
-  const json = JSON.stringify([event]);
-  const shown = (container: HTMLElement) => ({
-    heading: container.querySelector(".timeline-heading")?.textContent,
-    text: container.querySelector(".timeline-text")?.textContent,
+describe("isolateBlocks", () => {
+  it("leaves a mention of a tag alone", () => {
+    const mention = "Use the <timeline> tag, or `<gita></gita>`.";
+    expect(isolateBlocks(mention)).toBe(mention);
   });
 
-  it.each([
-    ["in its own paragraph", `<timeline>${json}</timeline>`],
-    ["on separate lines", `<timeline>\n${json}\n</timeline>`],
-    ["inside a sentence", `Here: <timeline>${json}</timeline> as asked.`],
-    ["over several paragraphs", `Here: <timeline>[\n${JSON.stringify(event)},\n\n${JSON.stringify({ index: 2 })}\n]</timeline>`],
-    ["in a code fence", `<timeline>\n\`\`\`json\n${json}\n\`\`\`\n</timeline>`],
-  ])("shows quotes and symbols as written, %s", async (_, markdown) => {
-    const { container } = await renderMarkdown(markdown);
-    expect(shown(container)).toEqual({ heading: event.heading, text: event.text });
-    expect(container.querySelector("p ol")).toBeNull();
-  });
-
-  it.each([
-    ["still open", `<timeline>[{"index":1,"heading":"The \\"Gita","text":"Act`],
-    ["with half a closing tag", `<timeline>[{"index":1,"heading":"The \\"Gita","text":"Act"}]</timel`],
-  ])("shows what has arrived while streaming, %s", async (_, markdown) => {
-    const { container } = render(<MarkDown markdown={`Intro\n\n${markdown}`} streaming />);
-    await waitFor(() => expect(shown(container)).toEqual({ heading: 'The "Gita', text: "Act" }));
-  });
-
-  it("keeps quotes the model did not escape", async () => {
-    const { container } = await renderMarkdown(
-      '<timeline>[{"index":1,"heading":"The "Gita"","text":"Say "yes", then "act"."}]</timeline>',
-    );
-    expect(shown(container)).toEqual({ heading: 'The "Gita"', text: 'Say "yes", then "act".' });
-  });
-
-  it("does not swallow a reply that only mentions the tag", () => {
-    const mention = "Use the <timeline> tag for this.";
-    expect(protectTimelines(mention)).toBe(mention);
-    expect(protectTimelines(`${mention}\n\n<timeline>[]</timeline>`).startsWith(mention)).toBe(true);
-  });
-
-  it("leaves a timeline written as code alone", () => {
-    const code = "`<timeline>[]</timeline>`\n\n```html\n<timeline>[]</timeline>\n```";
-    expect(protectTimelines(code)).toBe(code);
+  it("leaves a block written as code alone", () => {
+    const code = "```html\n<timeline></timeline>\n```";
+    expect(isolateBlocks(code)).toBe(code);
   });
 });
 

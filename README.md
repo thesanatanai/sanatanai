@@ -266,14 +266,14 @@ Replies are rendered with [Streamdown](https://github.com/vercel/streamdown), wh
 | Code | Syntax highlighting through `@streamdown/code`, with a light and a dark theme that follow the app theme. |
 | Maths | KaTeX, including single-dollar inline maths. |
 | Diagrams | Mermaid, themed to match the app. |
-| `<gita>` | A shloka card written as `[Heading][Shloka][Meaning]`. The meaning may be empty, and `\n` inside a field breaks the line. |
+| `<gita>` | A shloka card with `<h1>` (reference), `<h2>` (verse) and `<meaning>`. Line breaks are kept, and the meaning may be left out. |
 | `<canvas>` | A canvas-style block for longer writing. |
-| `<timeline>` | A vertical timeline from a JSON array of `{ index, time, heading, text }`. Partial JSON is accepted, so the timeline grows block by block while it streams. `src/utils/timeline.ts` keeps Markdown from altering the JSON. |
+| `<timeline>` | A vertical timeline of `<event>` elements, each with `<time>`, `<h2>` and `<p>`, shown in the order written. It grows as the reply streams. |
 | `<badge type="…">` | A small status badge. |
 | `<meter …>` | A gauge with `min`, `max`, `low`, `high`, `optimum` and `value`. |
 | `<chat-btn>` | A follow-up button. Clicking it sends its text as the next message, leaving any typed draft and attachments in place. Disabled while a reply is being written. |
 
-A small remark plugin (`src/utils/remark.ts`) lifts a paragraph made only of these custom tags out of its `<p>`, so they render as block elements. Only the listed tags and attributes are allowed through. The model is guided by the API to use them.
+The text inside `<gita>` and `<timeline>` is plain text, not Markdown; `src/utils/blocks.ts` puts each of these blocks on its own lines so the HTML parser reads it whole. A small remark plugin (`src/utils/remark.ts`) lifts a paragraph made only of `<canvas>` blocks out of its `<p>`. Only the listed tags and attributes are allowed through. The model is guided by the API to use them.
 
 ## Run it locally
 

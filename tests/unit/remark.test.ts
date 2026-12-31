@@ -31,8 +31,8 @@ function run(source: string, options?: Options) {
 }
 
 describe("remarkCustomBlocks", () => {
-  it("promotes a paragraph that is only a <gita> block to raw HTML", () => {
-    const block = "<gita>[Title][Shloka][Meaning]</gita>";
+  it("promotes a paragraph that is only a <canvas> block to raw HTML", () => {
+    const block = "<canvas>x</canvas>";
     const [intro, promoted, outro] = run(`Intro\n\n${block}\n\nOutro`);
     expect(intro.type).toBe("paragraph");
     expect(promoted).toMatchObject({ type: "html", value: block });
@@ -46,15 +46,15 @@ describe("remarkCustomBlocks", () => {
   });
 
   it("keeps the source position of the paragraph it replaces", () => {
-    const [intro, promoted] = run("Intro\n\n<gita>[a][b][c]</gita>");
+    const [intro, promoted] = run("Intro\n\n<canvas>x</canvas>");
     // "Intro" is 5 characters, then a blank line (2), so the block starts at 7.
     expect(intro.position!.end.offset).toBe(5);
     expect(promoted.position!.start.offset).toBe(7);
-    expect(promoted.position!.end.offset).toBe(7 + "<gita>[a][b][c]</gita>".length);
+    expect(promoted.position!.end.offset).toBe(7 + "<canvas>x</canvas>".length);
   });
 
   it("leaves a paragraph alone when text surrounds the tag", () => {
-    const tree = run("See <gita>[a][b][c]</gita> for more");
+    const tree = run("See <canvas>x</canvas> for more");
     expect(tree[0].type).toBe("paragraph");
   });
 
@@ -64,16 +64,16 @@ describe("remarkCustomBlocks", () => {
   });
 
   it("promotes several blocks written together in one paragraph", () => {
-    const [promoted] = run("<gita>[a][b][c]</gita> <canvas>x</canvas>");
+    const [promoted] = run("<canvas>x</canvas> <canvas>y</canvas>");
     expect(promoted.type).toBe("html");
   });
 
   it("ignores the tag name's case and any attributes", () => {
-    expect(run("<GITA>[a][b][c]</GITA>")[0].type).toBe("html");
+    expect(run("<CANVAS>x</CANVAS>")[0].type).toBe("html");
     expect(run('<canvas class="wide">x</canvas>')[0].type).toBe("html");
   });
 
-  it("does not promote tags that are not in the list (by default only gita and canvas)", () => {
+  it("does not promote tags that are not in the list (by default only canvas)", () => {
     expect(run("<badge>Ok</badge>")[0].type).toBe("paragraph");
     expect(run("<chat-btn>Yes</chat-btn>")[0].type).toBe("paragraph");
   });
@@ -84,20 +84,16 @@ describe("remarkCustomBlocks", () => {
   });
 
   it("promotes a block that is still streaming in, so it renders as a block before its closing tag arrives", () => {
-    expect(run("<gita>[a][b][c]")[0].type).toBe("html");
-  });
-
-  it("promotes a <timeline> block by default", () => {
-    expect(run('<timeline>[{"index":1}]</timeline>')[0].type).toBe("html");
+    expect(run("<canvas>x")[0].type).toBe("html");
   });
 
   it("supports a custom list of tags", () => {
-    const tree = run("<badge>Ok</badge>\n\n<gita>[a][b][c]</gita>", { tags: ["badge"] });
+    const tree = run("<badge>Ok</badge>\n\n<canvas>x</canvas>", { tags: ["badge"] });
     expect(tree.map((node) => node.type)).toEqual(["html", "paragraph"]);
   });
 
   it("skips paragraphs that have no source position", () => {
-    const source = "<gita>[a][b][c]</gita>";
+    const source = "<canvas>x</canvas>";
     const tree = { type: "root", children: [{ type: "paragraph", children: [] }] } as Root;
     const transform = (remarkCustomBlocks as unknown as (options?: Options) => Transformer)();
     expect(() => transform(tree, { value: source })).not.toThrow();
