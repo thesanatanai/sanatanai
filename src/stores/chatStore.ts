@@ -17,6 +17,8 @@ interface ChatState {
   /** Whether the open chat is what the API has. Nothing may be sent or deleted unless it is "idle". */
   chatSync: "idle" | "syncing" | "failed";
   chatHistory: ChatHistory;
+  /** True while a reply is being written, in any chat. Only one is written at a time. */
+  responding: boolean;
   /** A message a chat button asked to send, or false when there is none. */
   btnMessage: string | false;
   persona: string;
@@ -30,6 +32,7 @@ interface ChatState {
   setHistoryLoading: (value: Updater<boolean>) => void;
   setChatHistory: (value: Updater<ChatHistory>) => void;
   setBtnMessage: (value: string | false) => void;
+  setResponding: (value: boolean) => void;
   /** Also saves the persona in the browser. */
   setPersona: (value: Updater<string>) => void;
   setChats: (value: Updater<Chats>) => void;
@@ -48,6 +51,7 @@ const defaults = {
   historyLoading: false,
   chatSync: "idle" as "idle" | "syncing" | "failed",
   chatHistory: [] as ChatHistory,
+  responding: false,
   btnMessage: false as string | false,
   persona: "",
   chats: [] as Chats,
@@ -77,6 +81,7 @@ export const useChatStore = create<ChatState>()((set, get) => ({
   setHistoryLoading: (value) => set((s) => ({ historyLoading: resolve(value, s.historyLoading) })),
   setChatHistory: (value) => set((s) => ({ chatHistory: resolve(value, s.chatHistory) })),
   setBtnMessage: (value) => set({ btnMessage: value }),
+  setResponding: (responding) => set({ responding }),
   setPersona: (value) => {
     const persona = resolve(value, get().persona);
     localStorage.setItem("persona", persona);

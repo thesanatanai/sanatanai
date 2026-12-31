@@ -54,17 +54,23 @@ export class ApiError extends Error {
   }
 }
 
+/** Removes what this browser kept for the signed-in person, so the next one starts clean. */
+function forgetUser() {
+  globalThis.window?.localStorage.removeItem("persona");
+  return clearCache();
+}
+
 /** Forgets the session in this page and shows the sign-in page. The API has already cleared its cookies. */
 export function endSession() {
   useAuthStore.getState().setAccessToken(null);
-  void clearCache();
+  void forgetUser();
   if (globalThis.window) globalThis.location.replace("/welcome?logout=true");
 }
 
 /** Ends the session on the server, which clears the cookies. Works offline too: the session then expires by itself. */
 export async function signOut() {
   useAuthStore.getState().setAccessToken(null);
-  await clearCache();
+  await forgetUser();
   try {
     await rawRequest("/v1/auth/logout", { method: "POST" }, true);
   } catch {}
@@ -103,8 +109,7 @@ export async function signOutEverywhere(proof: ConfirmProof) {
 export async function deleteAccount(proof: ConfirmProof) {
   const response = await apiFetch("/v1/me", { method: "DELETE", json: proof });
   if (!response.ok) throw await toError(response);
-  localStorage.removeItem("persona");
-  await clearCache();
+  await forgetUser();
   endSession();
 }
 

@@ -274,6 +274,10 @@ lord-icon {
 .timeline-block:first-of-type::before {
     top: 50%;
 }
+/* A single event has nothing to be joined to. */
+.timeline-block:only-of-type::before {
+    display: none;
+}
 
 .timeline-block h2 {
   margin: 0 0 0.6rem;
@@ -353,7 +357,7 @@ time {
   font-size: 0.68rem;
   letter-spacing: 0.26em;
   text-transform: uppercase;
-  color: color-mix(var(--text-color) 50%, #777 50%);
+  color: color-mix(in srgb, var(--text-color) 50%, #777 50%);
 }
 
 .tl-node {
@@ -386,6 +390,11 @@ time {
     border-radius: 20px;
     padding: 5px 20px;
     margin: 10px;
+}
+
+.message-text button.chat-btn:disabled {
+    opacity: 0.5;
+    cursor: default;
 }
 
 .hide {

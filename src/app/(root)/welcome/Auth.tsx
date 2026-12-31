@@ -10,6 +10,13 @@ import Email from "./Email";
 function Google(props: Record<string, Function>) {
   const notification = useNotification();
   const currentLanguage = useAppStore((s) => s.language);
+  const failed = () => {
+    notification("loginError", {
+      type: "error",
+      language: true,
+    });
+    props.setIsLoading(false);
+  };
   return (
     <div className="login-container center-flex">
       <div id="google-login-btn">
@@ -17,18 +24,15 @@ function Google(props: Record<string, Function>) {
           clientId={process.env.NEXT_PUBLIC_OAUTH_CLIENT_ID || ""}
         >
           <GoogleLogin
-            onSuccess={(response) => handleLogin(response, currentLanguage)}
-            click_listener={() => props.setIsLoading((loading : boolean) => !loading)}
+            // Not on click: closing Google's window calls nothing back, so the page would stay covered.
+            onSuccess={async (response) => {
+              props.setIsLoading(true);
+              if (!(await handleLogin(response, currentLanguage))) failed();
+            }}
             shape="pill"
             auto_select
             useOneTap
-            onError={() => {
-              notification("loginError", {
-                type: "error",
-                language: true,
-              });
-              props.setIsLoading(false);
-            }}
+            onError={failed}
           />
         </GoogleOAuthProvider>
       </div>

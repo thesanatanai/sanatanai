@@ -35,7 +35,8 @@ export default function Footer() {
   const placeHolders = useMemo(() => t("samplePrompts") as string[], [t]);
   const [placeHolder, setPlaceHolder] = useState("");
   const [userMessage, setUserMessage] = useState("");
-  const [responding, setResponding] = useState(false);
+  const responding = useChatStore((s) => s.responding);
+  const setResponding = useChatStore((s) => s.setResponding);
   const sendMessage = useSendMessage(
     setUserMessage,
     [files, setFiles],
@@ -45,7 +46,8 @@ export default function Footer() {
 
   useEffect(() => {
     if (!btnMessage || !upToDate) return;
-    sendMessage(btnMessage);
+    // One reply at a time: a tap while one is being written is dropped, not saved for later.
+    if (!useChatStore.getState().responding) sendMessage(btnMessage, undefined, true);
     setBtnMessage(false);
   }, [btnMessage, upToDate]);
 

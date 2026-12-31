@@ -71,6 +71,7 @@ const confirmIt = async () =>
   fireEvent.click(within(await screen.findByRole("dialog")).getByRole("button", { name: /^(delete|confirm|logout|log out all)$/i }));
 
 beforeEach(() => {
+  useChatStore.setState({ responding: false });
   localStorage.clear();
   window.history.pushState(null, "", "/app");
   useAppStore.setState({ name: "Shivam", fetched: true });
@@ -404,5 +405,21 @@ describe("search in chat", () => {
 
     fireEvent.keyDown(input, { key: "Escape" });
     expect(screen.queryByRole("searchbox")).toBeNull();
+  });
+});
+
+describe("chat page: a follow-up button tapped while a reply is being written", () => {
+  it("is ignored, so the reply keeps streaming and can still be stopped", async () => {
+    mocks.stream.mockReturnValue(new Promise(() => {}));
+    await mountPage();
+    fireEvent.change(document.getElementById("message")!, { target: { value: "first" } });
+    fireEvent.click(document.querySelector(".chat-footer > div > button:last-child")!);
+
+    act(() => store().setBtnMessage("Tell me more"));
+
+    expect(mocks.stream).toHaveBeenCalledTimes(1);
+    expect(store().btnMessage).toBe(false);
+    expect(store().chatHistory.at(-1)).toMatchObject({ role: "model", streaming: true });
+    expect(screen.getByRole("button", { name: /stop/i })).toBeDefined();
   });
 });

@@ -95,6 +95,21 @@ describe("useSendMessage: sending", () => {
   });
 });
 
+describe("useSendMessage: a follow-up button", () => {
+  it("sends only its text and leaves the draft and attached files alone", () => {
+    const { send, setMessage, setFiles } = setup(
+      { chatHistory: [msg("user", "a", 0), msg("model", "b", 1)] },
+      [file("pic.png", "image/png", "aW1n")],
+    );
+
+    send("Tell me more", undefined, true);
+
+    expect(mocks.stream.mock.calls[0][0].parts).toEqual([{ text: "Tell me more" }]);
+    expect(setMessage).not.toHaveBeenCalled();
+    expect(setFiles).not.toHaveBeenCalled();
+  });
+});
+
 describe("useSendMessage: the streamed answer", () => {
   it("fills in the reply as text arrives, then marks it finished", () => {
     const { send } = setup({ chatHistory: [msg("user", "a", 0), msg("model", "b", 1)] });

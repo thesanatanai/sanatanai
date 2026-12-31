@@ -10,6 +10,7 @@ import { useAppStore } from "@/stores/appStore";
 import { useChatStore } from "@/stores/chatStore";
 import "katex/dist/katex.min.css";
 import customPlugin from "./remark";
+import { protectTimelines, readTimeline } from "./timeline";
 import { Share2 } from "lucide-react";
 import notification from "@/components/Notification";
 import { useT } from "./i18n";
@@ -78,10 +79,11 @@ function splitLines(text: string) {
 
 function ChatBtn({ children }: Readonly<{ children: unknown }>) {
   const setMessage = useChatStore((s) => s.setBtnMessage);
+  const responding = useChatStore((s) => s.responding);
   const text = children?.toString();
   if (!text) return;
   return (
-    <button className="chat-btn" onClick={() => setMessage(text)}>
+    <button className="chat-btn" onClick={() => setMessage(text)} disabled={responding}>
       {text}
     </button>
   );
@@ -115,6 +117,10 @@ function parsePartialJson(src: string): Json | undefined {
     while (i < src.length && /\s/.test(src.charAt(i))) i++;
   }
 
+  // A quote ends a string only where JSON could go on after it. Any other one is part of the text:
+  // the model does not always escape the quotes it writes.
+  const stringEnd = /\s*(?:[}\]:]|,\s*(?:["{[}\]]|$)|$)/y;
+
   // Always returns what has been read so far, even if the closing quote has
   // not arrived yet.
   function readString(): string {
@@ -122,7 +128,10 @@ function parsePartialJson(src: string): Json | undefined {
     let out = "";
     while (i < src.length) {
       const c = src.charAt(i++);
-      if (c === '"') return out;
+      if (c === '"') {
+        stringEnd.lastIndex = i;
+        if (stringEnd.test(src)) return out;
+      }
       if (c !== "\\") {
         out += c;
         continue;
@@ -239,13 +248,13 @@ const rank = (block: TimelineBlock) =>
   typeof block.index === "number" ? block.index : Infinity;
 
 export function Timeline({ children }: Readonly<{ children: unknown }>) {
-  const string = children?.toString();
-  if (!string?.trim()) return;
+  const string = readTimeline(children);
+  if (!string.trim()) return;
 
-  const escaped = string.replace(/\\(.)/g, "$1");
   // While the bot is typing, the JSON is incomplete. Parse what has arrived so
   // the timeline grows block by block instead of showing an error.
-  const parsed = parsePartialJson(escaped);
+  // Models sometimes wrap the JSON in a code fence.
+  const parsed = parsePartialJson(string.replace(/^\s*```\w*|```\s*$/g, ""));
   if (!Array.isArray(parsed)) return <div className="canvas">Invalid Timeline</div>;
 
   const blocks = parsed
@@ -334,7 +343,7 @@ export default function MarkDown({
         },
       }}
     >
-      {md}
+      {protectTimelines(md)}
     </Streamdown>
   );
 }

@@ -2,6 +2,7 @@ import { fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { describe, expect, it } from "vitest";
 import MarkDown from "@/utils/md";
 import { useChatStore } from "@/stores/chatStore";
+import { protectTimelines } from "@/utils/timeline";
 import { setApp } from "../helpers/stores";
 
 /** Renders markdown and waits until its last line (the sentinel) is on screen. */
@@ -38,6 +39,13 @@ describe("MarkDown: standard markdown", () => {
 });
 
 describe("MarkDown: quick-reply buttons (<chat-btn>)", () => {
+  it("cannot be tapped while a reply is being written", async () => {
+    useChatStore.setState({ responding: true });
+    await renderMarkdown("Continue? <chat-btn>Yes</chat-btn>");
+    expect((screen.getByRole("button", { name: "Yes" }) as HTMLButtonElement).disabled).toBe(true);
+    useChatStore.setState({ responding: false });
+  });
+
   it("renders each as a button", async () => {
     await renderMarkdown("Shall I continue? <chat-btn>Yes</chat-btn> <chat-btn>No</chat-btn>");
     expect(screen.getByRole("button", { name: "Yes" }).className).toBe("chat-btn");
@@ -128,6 +136,57 @@ describe("MarkDown: timelines (<timeline>)", () => {
   it("shows a notice instead of crashing when the JSON is invalid", async () => {
     const { container } = await renderMarkdown("History:\n\n<timeline>not json</timeline>");
     expect(container.textContent).toContain("Invalid Timeline");
+  });
+});
+
+describe("MarkDown: timelines keep their JSON intact", () => {
+  const event = {
+    index: 1,
+    heading: 'The "Gita"',
+    text: 'He said "act" \\ a<b & c > d, *not* snake_case [x] | ~y~ $5\nॐ </b>',
+  };
+  const json = JSON.stringify([event]);
+  const shown = (container: HTMLElement) => ({
+    heading: container.querySelector(".timeline-heading")?.textContent,
+    text: container.querySelector(".timeline-text")?.textContent,
+  });
+
+  it.each([
+    ["in its own paragraph", `<timeline>${json}</timeline>`],
+    ["on separate lines", `<timeline>\n${json}\n</timeline>`],
+    ["inside a sentence", `Here: <timeline>${json}</timeline> as asked.`],
+    ["over several paragraphs", `Here: <timeline>[\n${JSON.stringify(event)},\n\n${JSON.stringify({ index: 2 })}\n]</timeline>`],
+    ["in a code fence", `<timeline>\n\`\`\`json\n${json}\n\`\`\`\n</timeline>`],
+  ])("shows quotes and symbols as written, %s", async (_, markdown) => {
+    const { container } = await renderMarkdown(markdown);
+    expect(shown(container)).toEqual({ heading: event.heading, text: event.text });
+    expect(container.querySelector("p ol")).toBeNull();
+  });
+
+  it.each([
+    ["still open", `<timeline>[{"index":1,"heading":"The \\"Gita","text":"Act`],
+    ["with half a closing tag", `<timeline>[{"index":1,"heading":"The \\"Gita","text":"Act"}]</timel`],
+  ])("shows what has arrived while streaming, %s", async (_, markdown) => {
+    const { container } = render(<MarkDown markdown={`Intro\n\n${markdown}`} streaming />);
+    await waitFor(() => expect(shown(container)).toEqual({ heading: 'The "Gita', text: "Act" }));
+  });
+
+  it("keeps quotes the model did not escape", async () => {
+    const { container } = await renderMarkdown(
+      '<timeline>[{"index":1,"heading":"The "Gita"","text":"Say "yes", then "act"."}]</timeline>',
+    );
+    expect(shown(container)).toEqual({ heading: 'The "Gita"', text: 'Say "yes", then "act".' });
+  });
+
+  it("does not swallow a reply that only mentions the tag", () => {
+    const mention = "Use the <timeline> tag for this.";
+    expect(protectTimelines(mention)).toBe(mention);
+    expect(protectTimelines(`${mention}\n\n<timeline>[]</timeline>`).startsWith(mention)).toBe(true);
+  });
+
+  it("leaves a timeline written as code alone", () => {
+    const code = "`<timeline>[]</timeline>`\n\n```html\n<timeline>[]</timeline>\n```";
+    expect(protectTimelines(code)).toBe(code);
   });
 });
 

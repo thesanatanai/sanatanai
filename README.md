@@ -268,10 +268,10 @@ Replies are rendered with [Streamdown](https://github.com/vercel/streamdown), wh
 | Diagrams | Mermaid, themed to match the app. |
 | `<gita>` | A shloka card written as `[Heading][Shloka][Meaning]`. The meaning may be empty, and `\n` inside a field breaks the line. |
 | `<canvas>` | A canvas-style block for longer writing. |
-| `<timeline>` | A vertical timeline from a JSON array of `{ index, time, heading, text }`. Partial JSON is accepted, so the timeline grows block by block while it streams. |
+| `<timeline>` | A vertical timeline from a JSON array of `{ index, time, heading, text }`. Partial JSON is accepted, so the timeline grows block by block while it streams. `src/utils/timeline.ts` keeps Markdown from altering the JSON. |
 | `<badge type="…">` | A small status badge. |
 | `<meter …>` | A gauge with `min`, `max`, `low`, `high`, `optimum` and `value`. |
-| `<chat-btn>` | A follow-up button. Clicking it sends its text as the next message. |
+| `<chat-btn>` | A follow-up button. Clicking it sends its text as the next message, leaving any typed draft and attachments in place. Disabled while a reply is being written. |
 
 A small remark plugin (`src/utils/remark.ts`) lifts a paragraph made only of these custom tags out of its `<p>`, so they render as block elements. Only the listed tags and attributes are allowed through. The model is guided by the API to use them.
 
@@ -331,7 +331,7 @@ Browser-facing values are compiled into the build. Changing them needs a rebuild
 | Key | Holds |
 | --- | --- |
 | `theme` | Light, dark or automatic |
-| `persona` | The custom instruction the user wrote in Settings |
+| `persona` | The custom instruction the user wrote in Settings. Removed on sign-out |
 | `termsAgreed` | The terms have been accepted |
 | `openInAppDismissed` | The *Open in app* button was dismissed |
 
@@ -387,7 +387,7 @@ src/
 │   ├── chatActions.ts          Create, load, delete and update chats and messages
 │   ├── session.ts              Picks the most recently used chat
 │   ├── i18n.tsx                English and Hindi strings
-│   └── md.tsx · remark.ts      Markdown, maths and the custom chat blocks
+│   └── md.tsx · remark.ts      Markdown, maths and the custom chat blocks (timeline.ts guards timeline JSON)
 ├── proxy.ts                    Routes visitors by cookie presence (runs before pages)
 └── css/                        Feature styles
 public/                         Logo, icons (see below), screenshots, demo video, service worker, offline page
@@ -554,8 +554,6 @@ Settings and chat controls that are visible in the interface but not finished ye
 - **Search in chat** is a placeholder.
 
 Cleanup candidates: `zod`, `js-cookie` and `@next/third-parties` are still declared in `package.json` but nothing in `src/` imports them since the move to the separate API.
-
-The wider plan lives in [`Sanatan AI — Build Plan.md`](Sanatan%20AI%20%E2%80%94%20Build%20Plan.md): setting actions, alerts, search in chat, and a daily shloka widget.
 
 ## Privacy and limitations
 

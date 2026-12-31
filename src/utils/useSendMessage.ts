@@ -22,7 +22,12 @@ function useSendMessage(
 ) {
   // Use a callback to prevent performance issue.
   return useCallback(
-    function sendMessage(message: string, ev?: any) {
+    function sendMessage(
+      message: string,
+      ev?: any,
+      /** A follow-up button's text goes alone: the typed draft and attached files stay for later. */
+      followUp = false,
+    ) {
       if (!message) return;
 
       // Read at the moment of sending, so a message never goes out with stale chat state.
@@ -60,8 +65,10 @@ function useSendMessage(
       // The chat could not be made: what was typed goes back into the box.
       if (isDraft(id) && typeof target !== "string") {
         target.catch(() => {
-          setMessage(message);
-          setFiles(files);
+          if (!followUp) {
+            setMessage(message);
+            setFiles(files);
+          }
           notification("newChatFailed", { type: "error", language: true });
         });
       }
@@ -78,7 +85,7 @@ function useSendMessage(
       };
 
       // File handling
-      files.forEach((file) => {
+      (followUp ? [] : files).forEach((file) => {
         newMessage.parts.push({
           inlineData: {
             mimeType: file.maindata.type.replace(
@@ -116,8 +123,10 @@ function useSendMessage(
         chatHistory = [...history, newMessage, botPlaceholder];
       }
       setHistory(chatHistory);
-      setFiles([]);
-      setMessage("");
+      if (!followUp) {
+        setFiles([]);
+        setMessage("");
+      }
 
       ev?.nativeEvent?.preventDefault(); // To prevent a newline in message box
       const scroll = chatScroll(ev);

@@ -53,7 +53,7 @@ describe("handleLogin (Google sign-in button)", () => {
   it("survives a network failure", async () => {
     vi.stubGlobal("fetch", vi.fn().mockRejectedValue(new Error("offline")));
     const location = stubLocation();
-    await expect(handleLogin({ credential: "x" } as never, "en")).resolves.toBeUndefined();
+    await expect(handleLogin({ credential: "x" } as never, "en")).resolves.toBe(false);
     expect(location.href).toBe("/welcome");
   });
 });

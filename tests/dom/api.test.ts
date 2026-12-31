@@ -248,6 +248,27 @@ describe("signing out", () => {
   });
 });
 
+describe("the custom instruction", () => {
+  it.each([
+    ["signing out", () => signOut()],
+    ["a session the API refuses", () => apiFetch("/v1/me").catch(() => {})],
+    ["logging out of all devices", () => signOutEverywhere({ otp: "123456" })],
+  ])("is removed from the browser by %s", async (_, act) => {
+    localStorage.setItem("persona", "Speak gently");
+    localStorage.setItem("theme", "dark");
+    signedIn();
+    fakeApi({
+      "POST /v1/auth/logout": () => new Response(null, { status: 204 }),
+      "POST /v1/auth/logout-all": () => new Response(null, { status: 204 }),
+      "GET /v1/me": () => unauthorized(),
+      "POST /v1/auth/refresh": () => unauthorized(),
+    });
+    await act();
+    expect(localStorage.getItem("persona")).toBeNull();
+    expect(localStorage.getItem("theme")).toBe("dark");
+  });
+});
+
 describe("confirming a destructive action", () => {
   const done = () => new Response(null, { status: 204 });
   const refused = () => json({ error: "No", code: "otp_invalid" }, { status: 400 });

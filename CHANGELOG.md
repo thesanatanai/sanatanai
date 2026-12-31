@@ -1,4 +1,8 @@
 # 3.1.0
+- Fix: tapping a follow-up button while a reply is being written no longer breaks both replies and hides Stop; the buttons are disabled until it ends. A follow-up no longer sends the attached files or clears the typed draft.
+- Fix: timelines containing quotes, backslashes or `<` are no longer cut off or altered, they appear while the reply streams, and a single event has no loose line.
+- Fix: a failed or cancelled Google sign-in no longer leaves the loading overlay on screen.
+- Fix: signing out now removes the custom instruction from the browser.
 - **Verification** with Google or an emailed code before logging out of all devices or deleting the account. A code works only for what it was asked for. Needs the matching `sanatanai-api`; deploy that first.
 - Next.js 16.5, KaTeX 0.19.4 and Mermaid 12 (now also the copy that draws diagrams in chat).
 - **Stop** button while a reply is being written. What has arrived is kept.
