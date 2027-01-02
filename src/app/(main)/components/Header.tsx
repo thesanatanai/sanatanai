@@ -53,10 +53,10 @@ export default function Header({ lang, t, prefix }: Readonly<{ lang: Lang; t: Co
       <div ref={bar} className="progress" aria-hidden="true" />
       <header
         className={`fixed inset-x-0 top-0 z-50 transition-colors duration-500 ${
-          solid ? "bg-night/75 backdrop-blur-md" : "bg-transparent"
+          solid ? "border-b border-ivory/10 bg-night/80 backdrop-blur-md" : "border-b border-transparent bg-transparent"
         }`}
       >
-        <div className="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 md:gap-6 md:px-8">
+        <div className="mx-auto flex max-w-6xl items-center justify-between gap-3 px-4 py-3 md:gap-6 md:px-8">
           <a href="#top" className="flex items-center gap-3" aria-label={t.home}>
             <Image src="/192x192.png" alt="Sanatan Logo" width={36} height={36} className="size-9" />
             <span className="hidden font-display text-xl sm:inline">{brand[lang]}</span>
@@ -81,7 +81,7 @@ export default function Header({ lang, t, prefix }: Readonly<{ lang: Lang; t: Co
             {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full load keeps the landing page's styles out of the app */}
             <a
               href="/app"
-              className="rounded-full bg-ember px-4 py-2 text-sm font-medium text-night transition-transform hover:scale-105 md:px-5"
+              className="rounded-full bg-linear-to-br from-lotus to-water px-4 py-2 text-sm font-semibold text-white transition-[filter] hover:brightness-115 md:px-5"
             >
               {t.openApp}
             </a>

@@ -22,7 +22,7 @@ export const Notification = () => {
   const { isOpen, type, message, isLang, vars } = useAppStore((s) => s.notification);
   return (
     <div
-      className={`notification backdrop-blur-[10px] glass-effect ${type}${isOpen ? " active" : ""}`}
+      className={`notification ${type}${isOpen ? " active" : ""}`}
     >
       <div className="notification-content">
         <span className="sanatan-symbol">

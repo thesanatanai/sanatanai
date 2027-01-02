@@ -104,17 +104,17 @@ export default function Settings() {
                   onBlur={(e) => setName(e.target.value)}
                 />
               </SettingItem>
-              <SettingItem className="col gap-[inherit]">
-                <div className="flex md:gap-[inherit]">
+              <SettingItem className="col gap-3">
+                <div className="flex flex-wrap items-baseline gap-x-2">
                   <label>
                     <Lordicon src="theme" target="parent*2" />
                     <span>
                       <Language need="themeLabel" />:
                     </span>
                   </label>
-                  <div className="center-flex gap-1 cursor-pointer">
+                  <div className="seg">
                     <span
-                      className={`rounded-xl transition-all pb-1 pt-1 pl-2 pr-2 ${theme == "light" ? "bg-blue-500" : ""}`}
+                      className={theme == "light" ? "selected" : ""}
                       onClick={() => {
                         setTheme("light");
                       }}
@@ -122,35 +122,35 @@ export default function Settings() {
                       <Language need="themeLight" />
                     </span>
                     <span
-                      className={`rounded-xl transition-all pb-1 pt-1 pl-2 pr-2 ${theme == "dark" ? "bg-blue-500" : ""}`}
+                      className={theme == "dark" ? "selected" : ""}
                       onClick={() => setTheme("dark")}
                     >
                       <Language need="themeDark" />
                     </span>
                     <span
-                      className={`rounded-xl transition-all pb-1 pt-1 pl-2 pr-2 ${theme == "auto" ? "bg-blue-500" : ""}`}
+                      className={theme == "auto" ? "selected" : ""}
                       onClick={() => setTheme("auto")}
                     >
                       <Language need="themeAuto" />
                     </span>
                   </div>
                 </div>
-                <div className="flex gap-[inherit]">
+                <div className="flex flex-wrap items-baseline gap-x-2">
                   <label>
                     <Lordicon src="language" target="parent*2" />
                     <span>
                       <Language need="languageLabel" />:
                     </span>
                   </label>
-                  <div className="center-flex gap-1">
+                  <div className="seg">
                     <span
-                      className={`rounded-xl transition-all pb-1 pt-1 pl-2 pr-2 ${language == "en" ? "bg-green-500" : ""}`}
+                      className={language == "en" ? "selected" : ""}
                       onClick={() => setLanguage("en")}
                     >
                       English
                     </span>
                     <span
-                      className={`rounded-xl transition-all pb-1 pt-1 pl-2 pr-2 ${language == "hi" ? "bg-green-500" : ""}`}
+                      className={language == "hi" ? "selected" : ""}
                       onClick={() => setLanguage("hi")}
                     >
                       हिन्दी
@@ -204,7 +204,7 @@ export default function Settings() {
             <SettingItem className="min-w-full mt-5">
               <label>
                 <Lordicon src="persona" target="parent*2" />
-                <span className="flex font-poppins">
+                <span className="flex">
                   <Language need="persona" />:
                 </span>
               </label>

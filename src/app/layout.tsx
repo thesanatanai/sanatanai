@@ -1,5 +1,4 @@
 import type { Viewport } from "next";
-import "@/components/Fonts";
 import localFont from "next/font/local";
 import { buildMetadata } from "./(main)/lib/metadata";
 import Analytics from "@/components/Analytics";
@@ -56,8 +55,42 @@ const theSeasonsTemp = localFont({
   ],
 });
 
+const manrope = localFont({
+  variable: "--font-manrope",
+  display: "swap",
+  preload: false,
+  src: [
+    { path: "./fonts/manrope_regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/manrope_medium.ttf", weight: "500", style: "normal" },
+    { path: "./fonts/manrope_semibold.ttf", weight: "600", style: "normal" },
+    { path: "./fonts/manrope_bold.ttf", weight: "700", style: "normal" },
+  ],
+});
+
+const devanagari = localFont({
+  variable: "--font-deva",
+  display: "swap",
+  preload: false,
+  src: [
+    { path: "./fonts/noto_sans_devanagari_regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/noto_sans_devanagari_medium.ttf", weight: "500", style: "normal" },
+    { path: "./fonts/noto_sans_devanagari_semibold.ttf", weight: "600", style: "normal" },
+    { path: "./fonts/noto_sans_devanagari_bold.ttf", weight: "700", style: "normal" },
+  ],
+});
+
+const devanagariSerif = localFont({
+  variable: "--font-deva-serif",
+  display: "swap",
+  preload: false,
+  src: [
+    { path: "./fonts/noto_serif_devanagari_regular.ttf", weight: "400", style: "normal" },
+    { path: "./fonts/noto_serif_devanagari_bold.ttf", weight: "700", style: "normal" },
+  ],
+});
+
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#0f0b08",
   width: "device-width",
   initialScale: 1,
 };
@@ -70,7 +103,7 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`h-full antialiased ${theSeasons.variable} ${theSeasonsTemp.variable}`}>
+    <html lang="en" className={`h-full antialiased ${theSeasons.variable} ${theSeasonsTemp.variable} ${manrope.variable} ${devanagari.variable} ${devanagariSerif.variable}`}>
       <body>
         <Analytics />
         {children}

@@ -107,12 +107,12 @@ export default function VideoStage({ src, poster }: Readonly<VideoStageProps>) {
   return (
     <section
       ref={root}
-      className="relative px-5 py-28 md:px-8 md:py-40"
+      className="relative px-5 py-16 md:px-8 md:py-24"
     >
-      <div className="mx-auto max-w-6xl">
+      <div className="mx-auto max-w-5xl">
         <div
           ref={stage}
-          className="stage mt-16 md:mt-20"
+          className="stage"
           style={{ perspective: "1800px" }}
         >
           <div ref={rig} style={{ transformStyle: "preserve-3d" }}>
@@ -124,36 +124,14 @@ export default function VideoStage({ src, poster }: Readonly<VideoStageProps>) {
               {/* light behind the window */}
               <div
                 aria-hidden="true"
-                className="absolute inset-x-[-7%] inset-y-[-14%] rounded-[3rem] bg-[radial-gradient(closest-side,rgba(143,95,208,0.55),rgba(245,154,60,0.16)_62%,transparent)] blur-2xl"
+                className="absolute inset-x-[-7%] inset-y-[-14%] rounded-[3rem] bg-[radial-gradient(closest-side,rgba(194,97,10,0.4),rgba(138,59,36,0.16)_62%,transparent)] blur-2xl"
                 style={{ transform: "translateZ(-150px)" }}
               />
-              {/* edge thickness */}
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 rounded-3xl border border-ivory/10 bg-dusk"
-                style={{ transform: "translateZ(-9px)" }}
-              />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 rounded-3xl border border-ivory/5 bg-night"
-                style={{ transform: "translateZ(-18px)" }}
-              />
-
               <div
                 role="group"
                 aria-label="Sanatan AI's Advertisement"
-                className="relative overflow-hidden rounded-3xl border border-ivory/25 bg-night shadow-[0_40px_120px_-30px_rgba(143,95,208,0.6)]"
+                className="relative overflow-hidden rounded-2xl border border-ivory/15 bg-night shadow-[0_40px_100px_-40px_rgba(0,0,0,0.9)]"
               >
-                <div className="flex h-9 items-center gap-2 border-b border-ivory/10 bg-dusk px-4">
-                  <span className="size-2.5 rounded-full bg-rose/80" />
-                  <span className="size-2.5 rounded-full bg-ember/80" />
-                  <span className="size-2.5 rounded-full bg-water/80" />
-                  <span className="mx-auto rounded-full bg-night/70 px-4 py-0.5 text-xs text-ivory/60">
-                    Sanatan AI
-                  </span>
-                  <span className="w-15" aria-hidden="true" />
-                </div>
-
                 <div className="relative aspect-video bg-night">
                   <video
                     ref={video}
@@ -198,7 +176,7 @@ export default function VideoStage({ src, poster }: Readonly<VideoStageProps>) {
               {chips.map((label, i) => (
                 <span
                   key={label}
-                  className={`chip absolute z-10 ${CHIP_POSITIONS[i]} rounded-full border border-ivory/25 bg-dusk/85 px-4 py-2 text-sm shadow-[0_12px_40px_-12px_rgba(143,95,208,0.7)]`}
+                  className={`chip absolute z-10 ${CHIP_POSITIONS[i]} rounded-full border border-ivory/15 bg-dusk/90 px-4 py-2 text-sm`}
                 >
                   {label}
                 </span>

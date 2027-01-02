@@ -53,14 +53,14 @@ export default function Memory({
         display: "flex",
       }}
     >
-      <div className="w-full h-full max-w-100 max-h-120 bg-(--primary-color) shadow-2xl shadow-black rounded-lg">
-        <header className="flex justify-between items-center p-4 border-b border-gray-700 relative">
+      <div className="w-full h-full max-w-100 max-h-120 glass-dark col overflow-hidden mx-3">
+        <header className="flex justify-between items-center p-4 border-b border-(--line) relative">
           <h1 className="font-display text-2xl">Memories</h1>
           <button className="close close-btn" onClick={() => setIsOpen(false)}>
             ✕
           </button>
         </header>
-        <div className="p-4 overflow-y-auto h-full col gap-0.5">
+        <div className="p-4 overflow-y-auto flex-1 col gap-0.5">
           {error && <p className="text-red-500">Failed to load memories.</p>}
           {!error && !shown && <MemorySkeleton />}
           {!error && shown && !fresh && <p role="status" className="text-sm opacity-70">Updating memories…</p>}
@@ -70,7 +70,7 @@ export default function Memory({
               {memories.map((memory, index) => (
                 <li
                   key={memory || index}
-                  className="text-gray-300 flex justify-between my-2 p-2 rounded-lg bg-(--text-color)/5"
+                  className="flex justify-between gap-2 my-2 p-3 rounded-xl bg-(--surface-2)"
                 >
                   {memory}
                   <Trash

@@ -23,7 +23,7 @@
   <img src="https://img.shields.io/badge/TypeScript-strict-3178c6" alt="TypeScript strict">
   <img src="https://img.shields.io/badge/node-%E2%89%A5%2020.9-339933" alt="Node 20.9 or newer">
   <img src="https://img.shields.io/badge/pnpm-enforced-f69220" alt="pnpm enforced">
-  <img src="https://img.shields.io/badge/version-3.1.0-blue" alt="Version 3.1.0">
+  <img src="https://img.shields.io/badge/version-4.0.0-blue" alt="Version 4.0.0">
   <a href="https://github.com/thesanatanai/sanatanai/actions/workflows/codeql.yml">
     <img src="https://github.com/thesanatanai/sanatanai/actions/workflows/codeql.yml/badge.svg" alt="CodeQL">
   </a>
@@ -374,7 +374,7 @@ src/
 │   ├── manifest.ts · robots.ts · sitemap.ts
 │   ├── privacy/ · terms/       Legal pages (en and hi)
 │   └── error.tsx · loading.tsx · not-found.jsx
-├── components/                 Chat UI, menu bar, settings, memories, notifications, Lordicon, particles
+├── components/                 Chat UI, menu bar, settings, memories, notifications, Lordicon
 ├── stores/                     Zustand: appStore, authStore, chatStore (and updater)
 ├── utils/
 │   ├── api.ts                  API client: bearer calls, shared renewal, sign-in, chats, streaming
@@ -418,7 +418,7 @@ One [Zustand](https://github.com/pmndrs/zustand) store per concern. Components r
 | **Public site motion** | GSAP (ScrollTrigger, SplitText), Lenis smooth scrolling and three.js, with `prefers-reduced-motion` respected |
 | **Auth in the browser** | `@react-oauth/google` for Google sign-in; email codes through the API |
 | **Voice** | `react-speech-recognition` for input (`en-IN` or `hi-IN`) and the browser's speech synthesis for read-aloud |
-| **Icons and type** | Lordicon animated icons, lucide-react, Poppins (Fontsource) and The Seasons (local) |
+| **Icons and type** | Lordicon animated icons, lucide-react, Manrope, Noto Devanagari and The Seasons (all local) |
 | **Tests** | Vitest, Testing Library, jsdom |
 | **Desktop** | Tauri 2 (Rust) |
 | **Hosting** | Vercel-compatible |
@@ -547,7 +547,7 @@ Installable APKs are published on the [Releases page](https://github.com/thesana
 
 ## Status and roadmap
 
-Current release: **3.1.0** (see the [changelog](CHANGELOG.md)).
+Current release: **4.0.0** (see the [changelog](CHANGELOG.md)).
 
 Settings and chat controls that are visible in the interface but not finished yet:
 

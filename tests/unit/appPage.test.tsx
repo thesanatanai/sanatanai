@@ -2,7 +2,7 @@ import { isValidElement, type ReactElement } from "react";
 import { describe, expect, it, vi } from "vitest";
 
 // The page's own components are not what is tested here.
-for (const path of ["Particles", "MenuBar", "Footer", "Settings", "ChatApp", "Notification"]) {
+for (const path of ["MenuBar", "Footer", "Settings", "ChatApp", "Notification"]) {
   vi.mock(`@/components/${path}`, () => ({ default: () => null, ParticleBackground: () => null, SideMenu: () => null }));
 }
 vi.mock("@/css/extra.css", () => ({}));

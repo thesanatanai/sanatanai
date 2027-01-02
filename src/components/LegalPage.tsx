@@ -2,7 +2,7 @@
 
 import { Icon } from "@/components/Lordicon";
 import { locales, t } from "@/utils/i18n";
-import { Check, LucideIcon } from "lucide-react";
+import type { LucideIcon } from "lucide-react";
 import type { CSSProperties, JSX } from "react";
 import "@/css/legalPage.css";
 
@@ -114,9 +114,7 @@ export default function LegalPage({
                       key={typeof item == "string" ? item : itemIndex}
                       style={{ "--item-index": itemIndex } as CSSProperties}
                     >
-                      <span className="marker" aria-hidden="true">
-                        <Check size={14} strokeWidth={3} />
-                      </span>
+                      <span className="marker" aria-hidden="true" />
                       <span>{item}</span>
                     </li>
                   ))}

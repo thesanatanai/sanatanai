@@ -3,6 +3,7 @@ import { Language } from "@/utils/i18n";
 import { useAppStore } from "@/stores/appStore";
 import Lordicon from "@/components/Lordicon";
 import Auth from "./Auth";
+import Image from "next/image";
 
 export default function Step(
   props: Readonly<{
@@ -28,32 +29,33 @@ function Terms(props: any) {
   const setLanguage = useAppStore((s) => s.setLanguage);
   return (
     <>
+      <Image src="/logo.png" alt="Sanatan Logo" width={72} height={72} className="welcome-logo" preload />
       <h1 className="logoTxt welcome-title animated-gradient-text">
         <Language need="siteTitle" />
       </h1>
-      <div className="center-flex gap-5">
+      <div className="center-flex flex-wrap gap-3">
         <label className="center-flex gap-1">
           <Lordicon src="language" target="parent*2" />
-          <code className="font-display">
+          <span>
             <Language need="languageLabel" />:
-          </code>
+          </span>
         </label>
-        <div className="center-flex gap-1 cursor-pointer">
+        <div className="seg">
           <span
-            className={`rounded-xl transition-all pb-1 pt-1 pl-2 pr-2 ${language == "en" ? "bg-green-500" : ""}`}
+            className={language == "en" ? "selected" : ""}
             onClick={() => setLanguage("en")}
           >
             English
           </span>
           <span
-            className={`rounded-xl transition-all pb-1 pt-1 pl-2 pr-2 ${language == "hi" ? "bg-green-500" : ""}`}
+            className={language == "hi" ? "selected" : ""}
             onClick={() => setLanguage("hi")}
           >
             हिन्दी
           </span>
         </div>
       </div>
-      <h2 className="welcome-subtext text-center text-xl">
+      <h2 className="welcome-subtext">
         <Language need="termsAgree" />
       </h2>
       <button

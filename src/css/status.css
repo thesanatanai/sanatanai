@@ -1,0 +1,96 @@
+/* The error and not-found pages: a centred note on the dawn glow. The app's theme colours apply where they
+   are loaded; elsewhere the dark fallbacks do. */
+body {
+  margin: 0;
+  min-height: 100svh;
+  background:
+    radial-gradient(44rem 30rem at 50% 0%, rgba(255, 184, 107, 0.16), transparent 65%),
+    radial-gradient(36rem 26rem at 90% 100%, rgba(255, 138, 112, 0.1), transparent 60%),
+    var(--bg, #0f0b08);
+  background-attachment: fixed;
+  color: var(--ink, #ede0d4);
+  font-family: var(--font-manrope), var(--font-deva), system-ui, sans-serif;
+}
+
+.status {
+  box-sizing: border-box;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 100svh;
+  padding: 32px 24px;
+  text-align: center;
+}
+
+.status-logo {
+  width: 72px;
+  height: 72px;
+  margin-bottom: 24px;
+  border-radius: 50%;
+}
+
+.status-kicker {
+  color: var(--accent, #ffb86b);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.status h1 {
+  margin: 6px 0 14px;
+  padding-bottom: 0.08em;
+  font-family: var(--font-the-seasons), var(--font-season), Georgia, serif;
+  font-size: clamp(3rem, 14vw, 6rem);
+  line-height: 1;
+  background: linear-gradient(135deg, var(--accent, #ffb86b), var(--accent-2, #ffb5a0));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+}
+
+.status-copy {
+  max-width: 420px;
+  margin: 0 auto 28px;
+  color: var(--muted-ink, #b7a597);
+  line-height: 1.75;
+}
+
+.status a {
+  color: var(--accent, #ffb86b);
+}
+
+.status-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+.status-actions > * {
+  min-width: 120px;
+  padding: 11px 20px;
+  border: 1px solid var(--line, #382e26);
+  border-radius: 999px;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.status .status-actions > * {
+  color: var(--ink, #ede0d4);
+  text-decoration: none;
+}
+
+.status .status-actions > .status-primary {
+  border-color: transparent;
+  background: linear-gradient(135deg, #c2610a, #8a3b24);
+  color: #fff;
+}
+
+.status .status-actions > .status-danger {
+  background: linear-gradient(135deg, #c0392b, #8e2a20);
+}

@@ -1,43 +1,164 @@
+/* The drawer with the chat list. */
 .menuBar {
-  left: 0;
-  top: 0;
-  display: block;
   position: fixed;
+  top: 0;
+  left: 0;
   z-index: 4;
+  display: flex;
+  flex-direction: column;
   width: 300px;
-  border-right: 1px solid #777;
   height: 100svh;
-  transition: all 0.3s ease;
-  background: var(--secondary-color);
+  border-right: 1px solid var(--line);
+  background: var(--surface);
+  transition: left 0.3s ease;
 }
 
-/* Profile UI */
-.profile-section {
-  width: 90%;
-  margin: 0 auto;
-  padding: 10px;
-  border-radius: 12px;
-  background: var(--box-shadow-color);
-  cursor: pointer;
-  transition: all 0.3s ease;
-  gap: 15px;
+.menuBar.makeSmall {
+  left: -300px;
+}
+
+.menuopen {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 5;
+  width: 40px;
+  height: 40px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: var(--surface);
+  color: var(--ink);
+}
+
+.menu-brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 18px 16px 10px 64px;
+  font-size: 1.25rem;
+  white-space: nowrap;
+}
+
+.chat-i {
+  flex: 1;
+  min-height: 0;
   justify-content: flex-start;
+  margin: 0;
+}
+
+.chat-list {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 2px;
+  width: 100%;
+  padding: 4px 10px 12px;
+  overflow-y: auto;
+}
+
+.chat-group-header {
+  padding: 16px 12px 6px;
+  color: var(--muted-ink);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.chat-item {
+  flex-shrink: 0;
+  justify-content: space-between;
+  gap: 8px;
+  min-height: 42px;
+  padding: 4px 8px 4px 12px;
+  border-radius: var(--radius-s);
+  color: var(--ink);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
+  animation: chat-in 0.25s ease both;
+}
+
+.chat-item:hover {
+  background: var(--surface-2);
+}
+
+.chat-item.active {
+  background: color-mix(in srgb, var(--accent) 13%, transparent);
+  color: var(--accent);
+}
+
+.chat-title {
+  max-width: 180px;
+  overflow: hidden;
+  font-size: 0.88rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.delete-chat {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 4px;
+  border: none;
+  border-radius: 999px;
+  background: transparent;
+  color: var(--muted-ink);
+  opacity: 0.6;
+}
+
+.delete-chat:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--error-color) 18%, transparent);
+}
+
+.delete-chat.rename-btn:hover {
+  background: var(--surface-3);
+}
+
+.rename-chat {
+  width: 100%;
+  min-width: 0;
+  border: none;
+  border-bottom: 1px solid var(--accent);
+  background: transparent;
+  color: inherit;
+  font-size: 0.88rem;
+  outline: none;
+}
+
+.footer {
+  gap: 10px;
+  padding: 12px;
+  border-top: 1px solid var(--line);
+}
+
+.footer .row {
+  width: 100%;
+}
+
+.profile-section {
   display: flex !important;
   align-items: center;
-  border: 1px solid var(--secondary-hover-color);
+  justify-content: flex-start;
+  gap: 12px;
+  width: 100%;
+  padding: 8px;
   overflow: hidden;
+  border-radius: var(--radius-m);
+  cursor: pointer;
+  transition: background-color 0.2s ease;
 }
 
 .profile-section:hover {
-  background: var(--secondary-hover-color);
-  border-color: var(--box-shadow-color);
+  background: var(--surface-2);
 }
 
 .profile-img {
-  width: 45px;
-  min-width: 45px;
-  height: 45px;
-  border-radius: 50%;
+  width: 40px;
+  min-width: 40px;
+  height: 40px;
+  border-radius: 999px;
   object-fit: cover;
 }
 
@@ -48,137 +169,30 @@
 }
 
 .user-name {
-  font-size: 0.95rem;
-  font-weight: 500;
-  color: var(--text-color);
-  white-space: nowrap;
+  max-width: 180px;
   overflow: hidden;
+  font-size: 1rem;
   text-overflow: ellipsis;
-  max-width: 150px;
+  white-space: nowrap;
 }
 
-
-/* Hidden menubar */
-.menuBar.makeSmall {
-  left: -300px;
-}
-
-/* Action button */
 .action {
-  background: var(--secondary-color);
-  border-radius: 12px;
-  padding: 12px 18px;
-  width: fit-content;
-  color: var(--text-color);
-  transition: all 0.3s ease;
-  border: 1px solid var(--box-shadow-color);
+  flex: 1;
+  padding: 10px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  transition: background-color 0.2s ease;
 }
 
 .action:hover {
-  transform: translateY(-3px);
-  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.15);
-  background: var(--secondary-hover-color);
+  background: var(--surface-2);
 }
 
-/* Menubar footer */
-.footer {
-  gap: 20px;
-}
-
-/* Menu opening button */
-.menuopen {
-  position: fixed;
-  display: flex;
-  top: 10px;
-  left: 10px;
-  color: var(--text-color);
-  background: var(--secondary-hover-color);
-  padding: 10px;
-	border: solid 1px #777;
-  border-radius: 50%;
-  width: 50px;
-  height: 50px;
-  z-index: 5;
-}
-
-/* Chat list */
-.chat-list {
-  width: 80%;
-  overflow-y: auto;
-  gap: 10px;
-  padding: 10px 0;
-  align-items: center;
-}
-
-.chat-item {
-  width: 95%;
-  padding: 10px 15px;
-  border-radius: 10px;
-  align-self: center;
-  background: var(--box-shadow-color);
-  cursor: pointer;
-  transition: all 0.2s ease;
-  justify-content: space-between;
-  color: var(--text-color);
-  border: 1px solid transparent;
-}
-
-.chat-item:hover {
-  background: rgba(255, 255, 255, 0.1);
-  border-color: rgba(255, 255, 255, 0.1);
-}
-
-.chat-item.active {
-  background: var(--secondary-hover-color);
-  border: 1px solid rgba(255, 255, 255, 0.2);
-}
-
-.chat-title {
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  max-width: 140px;
-  font-size: 0.9rem;
-}
-
-.delete-chat {
-  background: transparent;
-  border: none;
-  color: inherit;
-  opacity: 0.6;
-  padding: 4px;
-  border-radius: 50%;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.delete-chat:hover {
-  opacity: 1;
-  background: rgba(255, 0, 0, 0.2);
-}
-
-.delete-chat.rename-btn:hover {
-  background: rgba(255, 255, 255, 0.15);
-}
-
-.rename-chat {
-  width: 100%;
-  min-width: 0;
-  background: transparent;
-  color: inherit;
-  font-size: 0.9rem;
-  border: none;
-  border-bottom: 1px solid currentColor;
-  outline: none;
-}
-
-.delete-chat code {
-  font-size: 18px;
-}
-
-.chat-i {
-  justify-content: start;
-  margin: 20px;
-  height: 67%;
+@keyframes chat-in {
+  from {
+    opacity: 0;
+    transform: translateX(-6px);
+  }
 }

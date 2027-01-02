@@ -1,4 +1,3 @@
-import { ParticleBackground } from "@/components/Particles";
 import "@/css/extra.css";
 import "@/css/page.css";
 import MenuBar from "@/components/MenuBar";
@@ -24,13 +23,12 @@ export const instant = false;
 export default function Layout({ children }: Readonly<{ children: ReactNode }>) {
   return (
     <ChatStoreProvider accessToken={null} initial={null}>
-      <div className="sanatanai-app">
+      <div className="sanatanai-app dawn">
         <MenuBar />
         <SideMenu />
         <ChatApp />
         <Settings />
         <Footer />
-        <ParticleBackground particleCount={70} />
       </div>
       <Suspense fallback={null}>
         <ChatRoute />

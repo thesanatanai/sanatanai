@@ -1,14 +1,44 @@
+/* Terms, privacy and account deletion: one quiet column. These pages follow the system's light or dark. */
 @import "tailwindcss";
 
-:root {
-  --bg: #000;
-  --text-color: #fffd;
+.page {
+  --bg: #0f0b08;
+  --surface: #1c1510;
+  --line: #382e26;
+  --text-color: #ede0d4;
+  --muted-ink: #b7a597;
+  --accent: #ffb86b;
+  --glow: rgba(255, 184, 107, 0.13);
+
+  min-height: 100svh;
+  background:
+    radial-gradient(52rem 30rem at 50% -8%, var(--glow), transparent 65%),
+    var(--bg);
+  color: var(--text-color);
+  font-family: var(--font-manrope), var(--font-deva), system-ui, sans-serif;
 }
 
 @media (prefers-color-scheme: light) {
-  * {
-    --bg: #eee;
-    --text-color: #000;
+  .page {
+    --bg: #fffbf5;
+    --surface: #f7f0e4;
+    --line: #e6dacb;
+    --text-color: #211a12;
+    --muted-ink: #6b5c50;
+    --accent: #b85c00;
+    --glow: rgba(255, 153, 51, 0.18);
+  }
+}
+
+html,
+body {
+  background: #0f0b08;
+}
+
+@media (prefers-color-scheme: light) {
+  html,
+  body {
+    background: #fffbf5;
   }
 }
 
@@ -17,246 +47,186 @@ lord-icon {
   --lord-icon-secondary: var(--text-color);
 }
 
-.page {
-  min-height: 100svh;
-  position: relative;
-  overflow: hidden;
-  background: var(--bg);
-  color: var(--text-color);
-  isolation: isolate;
-}
-
 .shell {
-  width: min(1080px, calc(100% - 32px));
+  width: min(720px, calc(100% - 40px));
   margin: 0 auto;
-  padding: 56px 0 72px;
+  padding: 64px 0 80px;
 }
 
 .hero {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
   gap: 28px;
-  align-items: end;
-  padding-bottom: 34px;
-  animation: legalRise 0.55s ease both;
+  padding-bottom: 40px;
+  animation: legalRise 0.5s ease both;
 }
 
 .eyebrow {
-  width: fit-content;
-  margin-bottom: 14px;
-  padding: 7px 12px;
-  border: 1px solid color-mix(in srgb, var(--text-color) 14%, transparent);
-  border-radius: 999px;
-  color: var(--subheading-color);
-  background: var(--bg);
-  backdrop-filter: blur(14px);
-  font-size: 0.78rem;
-  font-weight: 600;
-  letter-spacing: 0;
+  margin-bottom: 10px;
+  color: var(--accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
 }
 
 .title {
-  max-width: 740px;
-  font-size: clamp(2.35rem, 8vw, 5.7rem);
-  line-height: 0.94;
+  font-family: var(--font-the-seasons), var(--font-season), var(--font-deva-serif), Georgia, serif;
+  font-size: clamp(2.4rem, 8vw, 4rem);
+  line-height: 1.08;
   font-weight: 700;
-  letter-spacing: 0;
+  background: linear-gradient(135deg, var(--text-color) 40%, var(--accent));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  padding-bottom: 0.08em;
 }
 
 .intro {
-  max-width: 760px;
-  margin-top: 18px;
-  color: color-mix(in srgb, var(--text-color) 74%, transparent);
-  font-size: clamp(1rem, 2vw, 1.25rem);
-  line-height: 1.7;
+  margin-top: 14px;
+  color: var(--muted-ink);
+  font-size: 1.05rem;
+  line-height: 1.75;
 }
 
 .languageSwitch {
   display: flex;
   align-items: center;
-  gap: 14px;
-  width: fit-content;
-  padding: 10px;
-  border: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
-  border-radius: 999px;
-  background: var(--bg);
-  box-shadow: 0 18px 48px rgba(0, 0, 0, 0.22);
-  backdrop-filter: blur(18px);
+  gap: 12px;
+  font-size: 0.9rem;
+  color: var(--muted-ink);
 }
 
 .languageLabel {
   display: flex;
   align-items: center;
-  gap: 6px;
-  padding-left: 4px;
-  white-space: nowrap;
+  gap: 8px;
 }
 
 .languageOptions {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(76px, 1fr));
-  gap: 4px;
-  padding: 4px;
+  display: flex;
+  gap: 2px;
+  padding: 3px;
+  border: 1px solid var(--line);
   border-radius: 999px;
-  background: color-mix(in srgb, var(--text-color) 7%, transparent);
 }
 
 .languageButton {
-  min-height: 36px;
+  min-height: 32px;
+  padding: 0 16px;
   border: 0;
   border-radius: 999px;
   background: transparent;
-  color: var(--text-color);
+  color: var(--muted-ink);
   cursor: pointer;
   font: inherit;
-  font-size: 0.9rem;
-  transition:
-    transform 0.2s ease,
-    background 0.2s ease,
-    color 0.2s ease,
-    box-shadow 0.2s ease;
+  transition: background 0.2s ease, color 0.2s ease;
 }
 
-.languageButton:hover:not(.languageButtonActive) {
-  transform: translateY(-1px);
-  background: color-mix(in srgb, var(--text-color) 8%, transparent);
+.languageButton:hover {
+  color: var(--text-color);
 }
 
-.languageButtonActive {
-  color: #07120d;
-  background: linear-gradient(135deg, #5eff66, #5effc1);
-  box-shadow: 0 10px 22px color-mix(in srgb, #5eff66 30%, transparent);
+.languageButtonActive,
+.languageButtonActive:hover {
+  background: linear-gradient(135deg, #c2610a, #8a3b24);
+  color: #fff;
 }
 
 .content {
-  display: grid;
-  gap: 16px;
+  display: flex;
+  flex-direction: column;
 }
 
 .panel {
-  position: relative;
-  overflow: hidden;
-  border: 1px solid color-mix(in srgb, var(--text-color) 12%, transparent);
-  border-radius: 8px;
-  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.26);
-  backdrop-filter: blur(18px);
+  padding: 30px 0;
+  border-top: 1px solid var(--line);
   animation: legalRise 0.5s ease both;
-  animation-delay: calc(var(--legal-index, 0) * 70ms + 120ms);
+  animation-delay: calc(var(--legal-index, 0) * 50ms + 80ms);
 }
 
 .sectionHeader {
   display: flex;
   align-items: center;
-  gap: 12px;
-  padding: 22px 24px 0;
+  gap: 10px;
+  margin-bottom: 16px;
 }
 
 .sectionIcon {
-  width: 38px;
-  height: 38px;
-  flex: 0 0 auto;
-  border-radius: 8px;
-  display: grid;
-  place-items: center;
-  color: #fff;
-  background: linear-gradient(135deg, #ffc559, var(--bg) 30%);
-  box-shadow: 0 12px 30px color-mix(in srgb, #ffc559 24%, transparent);
+  display: flex;
+  color: var(--accent);
 }
 
 .sectionTitle {
-  font-size: 1.08rem;
+  font-size: 1.1rem;
   font-weight: 700;
-  letter-spacing: 0;
 }
 
 .list {
-  display: grid;
-  gap: 10px;
-  padding: 22px 24px 24px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
 }
 
 .item {
-  display: grid;
-  grid-template-columns: auto minmax(0, 1fr);
-  gap: 12px;
-  align-items: start;
-  color: color-mix(in srgb, var(--text-color) 84%, transparent);
-  line-height: 1.7;
-  animation: legalItem 0.45s ease both;
-  animation-delay: calc(var(--item-index, 0) * 42ms + 210ms);
+  display: flex;
+  gap: 14px;
+  line-height: 1.75;
+  color: color-mix(in srgb, var(--text-color) 86%, transparent);
 }
 
 .marker {
-  width: 24px;
-  height: 24px;
-  margin-top: 2px;
-  border-radius: 999px;
-  display: grid;
-  place-items: center;
-  color: var(--text-color);
-  background: #5eff66dd;
-  box-shadow: 0 0 0 5px color-mix(in srgb, #5eff66dd 12%, transparent);
+  flex: none;
+  width: 6px;
+  height: 6px;
+  margin-top: 0.72em;
+  border-radius: 50%;
+  background: linear-gradient(135deg, #ffb86b, #c2610a);
 }
 
-a {
-  position: relative;
-  text-decoration: none;
+.page a {
+  color: var(--accent);
+  text-underline-offset: 3px;
 }
 
-a::before {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: color-mix(in srgb, var(--text-color) 50%, transparent);
-}
-
-a::after {
-  content: '';
-  position: absolute;
-  bottom: -2px;
-  left: 0;
-  width: 100%;
-  height: 1px;
-  background: var(--text-color);
-  transform: scaleX(0);
-  transform-origin: right;
-  transition: transform 0.5s ease;
-}
-
- a:hover::after {
-  transform: scaleX(1);
-  transform-origin: left;
+.page a:hover {
+  text-decoration: underline;
 }
 
 .footer {
   display: flex;
   justify-content: flex-end;
-  padding-top: 24px;
-  animation: legalRise 0.5s ease 0.35s both;
+  padding-top: 28px;
+  border-top: 1px solid var(--line);
 }
 
 .action {
-  min-height: 52px;
+  min-height: 48px;
   gap: 10px;
 }
 
 #agree-btn {
-  background: color-mix(in srgb, var(--bg) 80%, var(--text-color) 20%);
-  padding: 10px 20px;
-  border-radius: 50px;
   display: flex;
-  justify-content: center;
   align-items: center;
+  justify-content: center;
+  padding: 10px 22px;
+  border: 1px solid color-mix(in srgb, var(--accent) 45%, var(--line));
+  border-radius: 999px;
+  background: linear-gradient(135deg, color-mix(in srgb, var(--accent) 18%, var(--surface)), var(--surface));
+  font-weight: 600;
   cursor: pointer;
+  transition: border-color 0.2s ease;
+}
+
+#agree-btn:hover {
+  border-color: var(--accent);
 }
 
 @keyframes legalRise {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(12px);
   }
 
   to {
@@ -265,60 +235,9 @@ a::after {
   }
 }
 
-@keyframes legalItem {
-  from {
-    opacity: 0;
-    transform: translateX(-10px);
-  }
-
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
 @media (max-width: 760px) {
   .shell {
-    width: min(100% - 24px, 1080px);
-    padding: 34px 0 48px;
-  }
-
-  .hero {
-    grid-template-columns: 1fr;
-    align-items: start;
-    gap: 20px;
-  }
-
-  .title {
-    font-size: clamp(2.25rem, 15vw, 4.2rem);
-  }
-
-  .languageSwitch {
-    width: 100%;
-    align-items: stretch;
-    justify-content: space-between;
-    border-radius: 8px;
-  }
-
-  .languageOptions {
-    min-width: 154px;
-  }
-
-  .sectionHeader {
-    padding: 18px 18px 0;
-  }
-
-  .list {
-    padding: 18px;
-  }
-
-  .item {
-    gap: 10px;
-    line-height: 1.62;
-  }
-
-  .footer {
-    justify-content: stretch;
+    padding: 36px 0 48px;
   }
 
   .action {
@@ -328,14 +247,7 @@ a::after {
 
 @media (prefers-reduced-motion: reduce) {
   .hero,
-  .panel,
-  .item,
-  .footer {
+  .panel {
     animation: none;
-  }
-
-  .panel::after,
-  .languageButton {
-    transition: none;
   }
 }

@@ -69,10 +69,10 @@ export default function Footer() {
   const { listening, toggle, supported } = useStartRecording(setUserMessage);
   return (
     <div className="chat-footer center-flex">
-      <div className="relative w-full max-w-230 flex justify-center gap-4 items-end">
+      <div className="relative w-full max-w-200 flex justify-center gap-4 items-end">
         <ChatSyncStatus />
         <button
-          className="bg-(--glass-bg) rounded-full p-2 center-flex w-11 h-11 text-xl backdrop-blur-md transition duration-500 rotate-45 hover:rotate-135 add-btn"
+          className="rounded-full p-2 center-flex w-11 h-11 text-xl transition duration-500 rotate-45 hover:rotate-135 add-btn"
           onClick={() =>
             menuRef.afterAvail((menu) => menu.classList.remove("hide"))
           }
@@ -86,7 +86,7 @@ export default function Footer() {
           fileRef={fileRef}
         />
         <div
-          className="chat-capsule w-4/5! p-0!"
+          className="chat-capsule"
           onClick={() =>
             menuRef.afterAvail((menu) => menu.classList.toggle("hide"))
           }
@@ -104,7 +104,7 @@ export default function Footer() {
           <textarea
             name="message"
             id="message"
-            className="capsule-input p-[unset] h-0"
+            className="capsule-input h-0"
             value={userMessage}
             ref={textareaRef.set}
             placeholder={placeHolder}
@@ -128,7 +128,7 @@ export default function Footer() {
             aria-label={t("stopReply")}
             title={t("stopReply") as string}
             onClick={stopMessage}
-            className="bg-(--glass-bg) rounded-full p-2 center-flex w-11 h-11 text-xl backdrop-blur-md"
+            className="rounded-full p-2 center-flex w-11 h-11 text-xl"
           >
             <Square size={18} fill="currentColor" />
           </button>
@@ -137,7 +137,7 @@ export default function Footer() {
           <button
             aria-label={t("voice")}
             onClick={() => toggle()}
-            className="bg-(--glass-bg) rounded-full p-2 center-flex w-11 h-11 text-xl backdrop-blur-md"
+            className="rounded-full p-2 center-flex w-11 h-11 text-xl"
           >
             <Lordicon
               size={24}
@@ -148,7 +148,7 @@ export default function Footer() {
         )}
         {userMessage && !responding && (
           <button
-            className="bg-(--glass-bg) rounded-full p-2 center-flex w-11 h-11 text-xl backdrop-blur-md"
+            className="rounded-full p-2 center-flex w-11 h-11 text-xl"
             onClick={(e) => sendMessage(userMessage, e)}
             disabled={!upToDate}
           >

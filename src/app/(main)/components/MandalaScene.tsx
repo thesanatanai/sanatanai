@@ -133,7 +133,7 @@ export default function MandalaScene() {
     ).matches;
     const small = window.innerWidth < 768;
 
-    renderer.setClearColor(0x0d0b1e, 1);
+    renderer.setClearColor(0x0f0b08, 1);
     const scene = new THREE.Scene();
     const camera = new THREE.PerspectiveCamera(40, 1, 0.1, 60);
     camera.position.set(0, 0, 5);

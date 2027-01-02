@@ -129,7 +129,7 @@ const ChatItem: React.FC<ChatItemProps> = React.memo(
             </div>
           </div>
           {isError ? <Err /> : (<div className="row gap-2 mt-2">
-            <button className="icon ml-10" onClick={speak}>
+            <button className={isPC ? "icon ml-10" : "icon"} onClick={speak}>
               <Lordicon size={25} src="speak" />
             </button>
             <button
@@ -188,8 +188,8 @@ function Home() {
       <div className="imgWrapper">
         <Image
           src="/logo.png"
-          width={150}
-          height={150}
+          width={88}
+          height={88}
           alt="Sanatan Logo"
           loading="eager"
           preload
@@ -198,7 +198,7 @@ function Home() {
       <h3 className="font-display">
         <Language need="greetingHello" /> {name}
       </h3>
-      <h1 className="logoTxt animated-gradient-text fast-transition font-medium font-display">
+      <h1 className="logoTxt animated-gradient-text font-display">
         {heading}
       </h1>
     </div>

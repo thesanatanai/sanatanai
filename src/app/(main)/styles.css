@@ -1,19 +1,17 @@
 @import "tailwindcss";
 
+/* The palette of the Android app's dark theme. The names are kept so the markup reads the same. */
 @theme {
-  --color-night: #0d0b1e;
-  --color-dusk: #181433;
-  --color-ivory: #f3ecdc;
-  --color-ember: #f59a3c;
-  --color-lotus: #8f5fd0;
-  --color-water: #3a6fb5;
-  --color-rose: #c4508f;
+  --color-night: #0f0b08;
+  --color-dusk: #1c1510;
+  --color-ivory: #ede0d4;
+  --color-ember: #ffb86b;
+  --color-lotus: #c2610a;
+  --color-water: #8a3b24;
+  --color-rose: #ffb5a0;
   --font-seasons:
-    var(--font-the-seasons), var(--font-season), "Poppins", "Georgia",
-    "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS", sans-serif;
-  --font-sans:
-    "Hanken Grotesk Variable", "Noto Sans Devanagari Variable", system-ui,
-    -apple-system, "Segoe UI", sans-serif;
+    var(--font-the-seasons), var(--font-season), var(--font-deva-serif), Georgia, serif;
+  --font-sans: var(--font-manrope), var(--font-deva), system-ui, sans-serif;
 }
 
 @layer base {
@@ -131,7 +129,7 @@ lord-icon {
   transition: opacity 0.3s ease;
   background: radial-gradient(
     420px circle at var(--mx, 50%) var(--my, 50%),
-    rgba(245, 154, 60, 0.16),
+    rgba(255, 184, 107, 0.09),
     transparent 62%
   );
 }
@@ -139,42 +137,14 @@ lord-icon {
   opacity: 1;
 }
 
-/* Visit buttons: a slowly turning ring of the mandala's colours around a solid face */
-@property --angle {
-  syntax: "<angle>";
-  initial-value: 0deg;
-  inherits: false;
-}
-@keyframes ring-turn {
-  to {
-    --angle: 360deg;
-  }
-}
-.btn-ring {
-  position: absolute;
-  inset: -2px;
-  border-radius: 9999px;
-  background: conic-gradient(
-    from var(--angle),
-    var(--color-ember),
-    var(--color-rose),
-    var(--color-lotus),
-    var(--color-water),
-    var(--color-ember)
-  );
-  animation: ring-turn 5s linear infinite;
-  opacity: 0.9;
-  transition:
-    opacity 0.3s ease,
-    filter 0.3s ease;
-}
-.btn:hover .btn-ring,
-.btn:focus-visible .btn-ring {
-  opacity: 1;
-  filter: blur(6px);
-}
+/* Pill buttons with a gradient face */
 .btn .btn-face {
-  transition: transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+  transition:
+    transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+    box-shadow 0.35s ease;
+}
+.btn:hover .btn-face {
+  box-shadow: 0 14px 44px -12px rgba(255, 150, 60, 0.55);
 }
 .btn:active .btn-face {
   transform: scale(0.97);
@@ -184,6 +154,28 @@ lord-icon {
 }
 .btn:hover .btn-arrow {
   transform: translateX(4px);
+}
+
+/* A short gradient rule over each section heading */
+main h2[data-split]::before {
+  content: "";
+  display: block;
+  width: 3rem;
+  height: 3px;
+  margin-bottom: 1.5rem;
+  border-radius: 9999px;
+  background: linear-gradient(90deg, var(--color-ember), var(--color-lotus), var(--color-water));
+}
+main #start h2[data-split]::before {
+  margin-inline: auto;
+}
+
+.text-dawn {
+  background: linear-gradient(135deg, var(--color-ember), var(--color-rose));
+  background-clip: text;
+  -webkit-background-clip: text;
+  color: transparent;
+  width: fit-content;
 }
 
 /* Marquee */
@@ -198,14 +190,13 @@ lord-icon {
   align-items: center;
 }
 .marquee-word {
-  font-size: clamp(2.25rem, 6.5vw, 5.5rem);
-  line-height: 1.3;
+  font-size: clamp(1.5rem, 3vw, 2.25rem);
+  line-height: 1.4;
   white-space: nowrap;
-  padding-inline: clamp(1rem, 2.5vw, 2.25rem);
+  padding-inline: clamp(1rem, 2vw, 1.75rem);
 }
-.marquee-word.outline {
-  color: transparent;
-  -webkit-text-stroke: 1.2px rgba(243, 236, 220, 0.75);
+.marquee-word.accent {
+  color: var(--color-ember);
 }
 
 /* Floating demo chips and the rotating placeholder mandala */
@@ -239,7 +230,6 @@ details[open] .faq-plus {
   html {
     scroll-behavior: auto;
   }
-  .btn-ring,
   .slow-spin {
     animation: none;
   }

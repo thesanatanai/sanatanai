@@ -77,8 +77,8 @@ export default function Hero({ lang, t, hint }: Readonly<HeroProps>) {
     { scope: root },
   );
 
-  const sideSize = hindi ? "text-[clamp(2.25rem,7.5vw,7rem)]" : "text-[clamp(2.75rem,10vw,9.5rem)]";
-  const brandSize = hindi ? "text-[clamp(3.25rem,12vw,11rem)]" : "text-[clamp(3.5rem,15vw,13rem)]";
+  const sideSize = hindi ? "text-[clamp(2rem,6vw,5.5rem)]" : "text-[clamp(2.5rem,8vw,7.5rem)]";
+  const brandSize = hindi ? "text-[clamp(3rem,10vw,8.5rem)]" : "text-[clamp(3.25rem,11vw,9.5rem)]";
 
   return (
     <section
@@ -97,7 +97,7 @@ export default function Hero({ lang, t, hint }: Readonly<HeroProps>) {
           </h1>
           <p
             aria-hidden="true"
-            className="hero-sub mt-4 font-display opacity-0 text-[clamp(1.25rem,3vw,2.25rem)] text-ivory [text-shadow:0_0_30px_rgba(13,11,30,0.95)]"
+            className="hero-sub mt-4 font-display opacity-0 text-[clamp(1.25rem,3vw,2.25rem)] text-ivory [text-shadow:0_0_30px_rgba(15,11,8,0.95)]"
           >
             {t.sub}
           </p>

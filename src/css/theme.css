@@ -1,0 +1,75 @@
+/*
+ * The one palette of the site, taken from the Android app (ui/theme/Theme.kt): warm near-black or
+ * ivory, saffron, and a saffron-to-sindoor gradient. Dark is the default; `.light_mode` is set on
+ * <body> by the app's theme setting.
+ */
+:root,
+.light_mode {
+  --font-ui: var(--font-manrope), var(--font-deva), system-ui, sans-serif;
+  --font-display: var(--font-the-seasons), var(--font-season), var(--font-deva-serif), Georgia, serif;
+  --grad: linear-gradient(135deg, #c2610a, #8a3b24);
+  --grad-danger: linear-gradient(135deg, #c0392b, #8e2a20);
+  --radius-s: 12px;
+  --radius-m: 16px;
+  --radius-l: 24px;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #0f0b08;
+  --surface: #16100c;
+  --surface-2: #1c1510;
+  --surface-3: #251d16;
+  --line: #382e26;
+  --ink: #ede0d4;
+  --muted-ink: #b7a597;
+  --accent: #ffb86b;
+  --accent-2: #ffb5a0;
+  --success-color: #81c784;
+  --error-color: #ff8a80;
+  --warning-color: #ffcc80;
+  --info-color: #ffb86b;
+  --shadow: 0 24px 60px -24px rgba(0, 0, 0, 0.7);
+  --glow-a: rgba(255, 184, 107, 0.13);
+  --glow-b: rgba(255, 138, 112, 0.1);
+}
+
+.light_mode {
+  color-scheme: light;
+  --bg: #fffbf5;
+  --surface: #ffffff;
+  --surface-2: #f7f0e4;
+  --surface-3: #f2eadc;
+  --line: #e6dacb;
+  --ink: #211a12;
+  --muted-ink: #6b5c50;
+  --accent: #b85c00;
+  --accent-2: #8a3b24;
+  --success-color: #2e7d32;
+  --error-color: #ba1a1a;
+  --warning-color: #b26a00;
+  --info-color: #b85c00;
+  --shadow: 0 24px 60px -28px rgba(74, 40, 0, 0.35);
+  --glow-a: rgba(255, 153, 51, 0.16);
+  --glow-b: rgba(138, 59, 36, 0.08);
+}
+
+/* Names the components already use. */
+:root,
+.light_mode {
+  --primary-color: var(--bg);
+  --text-color: var(--ink);
+  --secondary-color: var(--surface-2);
+  --secondary-hover-color: var(--surface-3);
+  --subheading-color: var(--muted-ink);
+  --glass-bg: var(--surface);
+  --most-dark-color: var(--surface);
+  --selection-background: color-mix(in srgb, var(--accent) 30%, transparent);
+}
+
+/* A soft saffron and sindoor glow, as behind the Android app's welcome and new-chat screens. */
+.dawn {
+  background-image:
+    radial-gradient(60rem 40rem at 20% -10%, var(--glow-a), transparent 60%),
+    radial-gradient(50rem 36rem at 95% 110%, var(--glow-b), transparent 60%);
+}

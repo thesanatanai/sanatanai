@@ -6,7 +6,7 @@ import { Icon } from "@/components/Lordicon";
 /** A small reference to the Bhagavad Gita app: screenshot, one line, and a visit button. */
 export default function GitaCard({ t, externalLabel }: Readonly<{ t: Content["gita"]; externalLabel: string }>) {
   return (
-    <article id="gita" className="spot grid gap-6 rounded-3xl border border-ivory/15 bg-dusk/55 p-5 sm:grid-cols-[minmax(0,15rem)_1fr] sm:items-center md:gap-8 md:p-6">
+    <article id="gita" className="spot grid gap-6 rounded-3xl border border-ivory/10 bg-linear-to-br from-dusk to-night p-5 sm:grid-cols-[minmax(0,15rem)_1fr] sm:items-center md:gap-8 md:p-6">
       <Image
         src="/gita.webp"
         alt={t.imageAlt}

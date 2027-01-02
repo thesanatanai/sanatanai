@@ -11,7 +11,7 @@ interface ButtonLinkProps {
   className?: string;
 }
 
-/** Pill button with a slowly turning ring in the mandala's colours and a Lordicon arrow that leans forward on hover. */
+/** Gradient pill button with a Lordicon arrow that leans forward on hover. */
 export default function ButtonLink({
   href,
   children,
@@ -28,10 +28,9 @@ export default function ButtonLink({
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
       className={`btn group relative inline-flex ${className}`}
     >
-      <span className="btn-ring" aria-hidden="true" />
       <span
         className={`btn-face relative z-10 inline-flex items-center gap-3 rounded-full py-3.5 pl-7 pr-6 text-base font-medium md:text-lg ${
-          primary ? "bg-ember text-night" : "bg-dusk text-ivory"
+          primary ? "bg-linear-to-br from-[#ffd29c] to-[#ff9d4d] text-night" : "border border-ivory/20 bg-linear-to-br from-dusk to-night text-ivory"
         }`}
       >
         <span>{children}</span>

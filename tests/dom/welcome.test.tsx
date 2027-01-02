@@ -6,7 +6,6 @@ import { useAppStore } from "@/stores/appStore";
 import { fakeApi, json } from "../helpers/api";
 
 vi.mock("@/components/Lordicon", () => ({ default: () => null, Icon: () => null }));
-vi.mock("@/components/Particles", () => ({ ParticleBackground: () => null }));
 vi.mock("@/app/(root)/welcome/WelcomeStep", () => ({ default: () => <p>welcome step</p> }));
 
 const result = {

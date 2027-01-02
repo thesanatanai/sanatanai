@@ -86,7 +86,8 @@ function Button() {
       style={{
         position: "fixed",
         left: "50%",
-        bottom: "calc(env(safe-area-inset-bottom, 0px) + 16px)",
+        // On the chat page it sits above the message box, not on it.
+        bottom: `calc(env(safe-area-inset-bottom, 0px) + ${pathname.startsWith("/app") ? 88 : 16}px)`,
         transform: "translateX(-50%)",
         zIndex: 2147483000,
         display: "flex",
@@ -94,7 +95,7 @@ function Button() {
         gap: 4,
         padding: 4,
         borderRadius: 999,
-        background: "rgba(20,20,20,0.92)",
+        background: "rgba(22,16,12,0.94)",
         border: "1px solid rgba(255,255,255,0.18)",
         boxShadow: "0 6px 24px rgba(0,0,0,0.45)",
         backdropFilter: "blur(8px)",
@@ -108,8 +109,8 @@ function Button() {
           padding: "0 18px",
           borderRadius: 999,
           border: 0,
-          background: "linear-gradient(135deg,#ffb347,#f26a1b)",
-          color: "#1a0d00",
+          background: "linear-gradient(135deg,#c2610a,#8a3b24)",
+          color: "#fff",
           font: "600 14px system-ui, sans-serif",
           cursor: "pointer",
         }}

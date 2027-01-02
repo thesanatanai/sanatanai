@@ -29,9 +29,9 @@ export default function Story({ t }: Readonly<{ t: Content["story"] }>) {
   );
 
   return (
-    <section ref={root} id="about" aria-labelledby="about-title" className="relative px-5 py-28 md:px-8 md:py-44">
+    <section ref={root} id="about" aria-labelledby="about-title" className="relative px-5 py-24 md:px-8 md:py-32">
       <div className="mx-auto max-w-6xl">
-        <h2 id="about-title" data-split className="max-w-3xl text-[clamp(2.5rem,6vw,5.25rem)] leading-[1.02]">
+        <h2 id="about-title" data-split className="max-w-3xl text-[clamp(2.25rem,5vw,4rem)] leading-[1.08]">
           {t.title}
         </h2>
         <p className="mt-8 max-w-[58ch] text-lg text-ivory/80 md:text-xl">{t.body}</p>
@@ -40,12 +40,12 @@ export default function Story({ t }: Readonly<{ t: Content["story"] }>) {
           {t.pairs.map(([a, b]) => (
             <li
               key={a}
-              className="meet-row grid grid-cols-[1fr_auto_1fr] items-center gap-2 font-display text-[clamp(1.6rem,5.6vw,4.75rem)] leading-tight md:gap-8"
+              className="meet-row grid grid-cols-[1fr_auto_1fr] items-center gap-2 font-display text-[clamp(1.5rem,4vw,3rem)] leading-tight md:gap-8"
             >
               <span className="meet-l text-right">{a}</span>
               <span aria-hidden="true" className="relative block h-px w-[clamp(2rem,8vw,7rem)]">
-                <span className="meet-line absolute inset-0 origin-center bg-ember/70" />
-                <span className="meet-dot absolute left-1/2 top-1/2 size-2.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ember shadow-[0_0_18px_var(--color-ember)]" />
+                <span className="meet-line absolute inset-0 origin-center bg-linear-to-r from-water via-ember to-water" />
+                <span className="meet-dot absolute left-1/2 top-1/2 size-2 -translate-x-1/2 -translate-y-1/2 rounded-full bg-ember" />
               </span>
               <span className="meet-r">{b}</span>
               <span className="sr-only">{t.meets.replace("{a}", a).replace("{b}", b)}</span>

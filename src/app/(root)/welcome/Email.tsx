@@ -98,7 +98,7 @@ export default function Email(props: Record<string, Function>) {
               type="email"
               id="email"
               value={email}
-              className="modern-input font-poppins"
+              className="modern-input"
               onChange={(e) => setEmail(e.target.value)}
               autoComplete="email"
             />
@@ -121,7 +121,7 @@ export default function Email(props: Record<string, Function>) {
         <>
           {/* Sent-to row with edit email */}
           <div className="flex items-center justify-center gap-2 mt-2 text-sm">
-            <span className="max-w-[16rem] truncate font-poppins">{email}</span>
+            <span className="max-w-[16rem] truncate">{email}</span>
             <button
               type="button"
               onClick={editEmail}
@@ -138,7 +138,7 @@ export default function Email(props: Record<string, Function>) {
             <input
               type="text"
               id="otp"
-              className="modern-input font-poppins"
+              className="modern-input"
               autoComplete="one-time-code"
               maxLength={6}
               inputMode="numeric"
@@ -168,7 +168,7 @@ export default function Email(props: Record<string, Function>) {
 
           {/* Resend OTP */}
           {timeLeft > 0 && (
-            <p className="mt-4 text-sm text-white/60 tabular-nums font-poppins">
+            <p className="mt-4 text-sm text-(--muted-ink) tabular-nums">
               <Language need="requestOtpIn" />
               {countdown}
             </p>

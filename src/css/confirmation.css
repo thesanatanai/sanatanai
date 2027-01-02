@@ -1,29 +1,29 @@
 /* The fallbacks are for pages that do not load the app's theme variables. */
 .confirmation {
-  --accent: #3498db;
-  --accent-button: #2471a3;
+  --accent-c: var(--accent, #ffb86b);
+  --accent-button: var(--grad, linear-gradient(135deg, #c2610a, #8a3b24));
   margin: auto;
   width: min(92vw, 400px);
   padding: 0;
-  border-radius: 20px;
-  border: 1px solid color-mix(in srgb, var(--text-color, #e3e3e3) 14%, transparent);
-  background: var(--primary-color, #070707);
-  color: var(--text-color, #e3e3e3);
+  border-radius: 24px;
+  border: 1px solid var(--line, #382e26);
+  background: var(--surface, #16100c);
+  color: var(--ink, #ede0d4);
   box-shadow: 0 24px 70px rgba(0, 0, 0, 0.45);
 }
 
 .confirmation.success {
-  --accent: #2ecc71;
-  --accent-button: #1e8449;
+  --accent-c: var(--success-color, #81c784);
+  --accent-button: linear-gradient(135deg, #2e7d32, #1b5e20);
 }
 
 .confirmation.danger {
-  --accent: #e74c3c;
-  --accent-button: #c0392b;
+  --accent-c: var(--error-color, #ff8a80);
+  --accent-button: var(--grad-danger, linear-gradient(135deg, #c0392b, #8e2a20));
 }
 
 .confirmation::backdrop {
-  background: rgba(0, 0, 0, 0.65);
+  background: rgba(10, 6, 3, 0.65);
   backdrop-filter: blur(4px);
 }
 
@@ -36,7 +36,7 @@
   flex-direction: column;
   align-items: center;
   gap: 10px;
-  padding: 24px;
+  padding: 26px 24px;
   text-align: center;
   overflow-wrap: anywhere;
 }
@@ -47,17 +47,16 @@
   width: 52px;
   height: 52px;
   border-radius: 50%;
-  color: var(--accent);
-  background: color-mix(in srgb, var(--accent) 16%, transparent);
+  color: var(--accent-c);
+  background: color-mix(in srgb, var(--accent-c) 14%, transparent);
 }
 
 .confirmation h2 {
-  font-size: 1.35rem;
-  font-weight: 700;
+  font-size: 1.5rem;
 }
 
 .confirmation p {
-  opacity: 0.75;
+  color: var(--muted-ink, #b7a597);
   line-height: 1.6;
 }
 
@@ -71,19 +70,19 @@
 .confirmation-actions button {
   flex: 1;
   padding: 11px 16px;
-  border-radius: 30px;
-  font-weight: 500;
+  border-radius: 999px;
+  font-weight: 600;
   cursor: pointer;
   transition: filter 0.2s ease;
 }
 
 .confirmation-actions button:hover {
-  filter: brightness(1.15);
+  filter: brightness(1.12);
 }
 
 .confirmation-cancel {
-  border: 1px solid color-mix(in srgb, var(--text-color, #e3e3e3) 20%, transparent);
-  background: color-mix(in srgb, var(--text-color, #e3e3e3) 8%, transparent);
+  border: 1px solid var(--line, #382e26);
+  background: transparent;
 }
 
 .confirmation-accept {
@@ -112,7 +111,7 @@
 }
 
 .verify-error {
-  color: var(--accent);
+  color: var(--accent-c);
 }
 
 .confirmation-actions button:disabled {

@@ -7,12 +7,8 @@ import { ScrollTrigger } from "gsap/ScrollTrigger";
 
 gsap.registerPlugin(useGSAP, ScrollTrigger);
 
-function Star() {
-  return (
-    <svg viewBox="0 0 24 24" aria-hidden="true" className="size-6 shrink-0 fill-ember md:size-8">
-      <path d="M12 1.5l2.5 6.6 6.9-2.7-2.7 6.9 6.6 2.5-6.6 2.5 2.7 6.9-6.9-2.7L12 22.5l-2.5-6.6-6.9 2.7 2.7-6.9L.7 12l6.6-2.5-2.7-6.9 6.9 2.7L12 1.5z" />
-    </svg>
-  );
+function Dot() {
+  return <span aria-hidden="true" className="size-1.5 shrink-0 rounded-full bg-lotus" />;
 }
 
 function Row({ items, hidden = false }: Readonly<{ items: string[]; hidden?: boolean }>) {
@@ -20,8 +16,8 @@ function Row({ items, hidden = false }: Readonly<{ items: string[]; hidden?: boo
     <ul className="marquee-copy" aria-hidden={hidden || undefined}>
       {items.map((word, i) => (
         <li key={word} className="flex items-center">
-          <span className={`marquee-word ${i % 2 ? "outline" : ""}`}>{word}</span>
-          <Star />
+          <span className={`marquee-word ${i % 2 ? "accent" : ""}`}>{word}</span>
+          <Dot />
         </li>
       ))}
     </ul>
@@ -63,7 +59,7 @@ export default function Marquee({ items }: Readonly<{ items: string[] }>) {
   );
 
   return (
-    <div ref={root} className="relative z-10 overflow-hidden border-y border-ivory/10 bg-night/40 py-4 md:py-6">
+    <div ref={root} className="relative z-10 overflow-hidden border-y border-ivory/10 bg-linear-to-r from-night via-dusk/70 to-night py-3">
       <div className="marquee-track">
         <Row items={items} />
         <Row items={items} hidden />

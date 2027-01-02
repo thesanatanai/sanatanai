@@ -1,430 +1,344 @@
-@import url('animations.css');
-@import url('modern-ui.css');
+/* What a reply can hold, and small things the chat page shares. */
 @import url('menu.css');
-@import url('media.css');
 
 [data-streamdown="mermaid-block"] {
-  background: rgba(255, 255, 255, 0.05);
-  padding: 15px;
-  border-radius: 12px;
-  margin: 10px 0;
-  border: 1px solid rgba(255, 255, 255, 0.1);
+  margin: 12px 0;
+  padding: 14px;
+  border: 1px solid var(--line);
+  border-radius: var(--radius-m);
+  background: var(--surface);
 }
 
 [data-streamdown="mermaid-block"] * {
-    user-select: none;
-}
-
-.light_mode [data-streamdown="mermaid-block"] {
-  background: rgba(0, 0, 0, 0.03);
-  border: 1px solid rgba(0, 0, 0, 0.1);
+  user-select: none;
 }
 
 [data-streamdown*="block-actions"] {
-    border: 0;
+  border: 0;
 }
 
-/* Tables */
-table,
-td,
-th {
-    border: solid 1px var(--subheading-color);
-    color: var(--text-color);
-    border-collapse: collapse;
-    padding: 8px 12px;
+table {
+  width: 100%;
+  margin: 15px 0;
+  border-collapse: collapse;
 }
-th, td {
+
+th,
+td {
+  padding: 9px 12px;
+  border-bottom: 1px solid var(--line);
+  color: var(--ink);
   text-align: left;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
 }
+
 th {
-  color: var(--gradient-2);
-    background: var(--secondary-color);
-    font-weight: 600;
+  color: var(--accent);
+  font-weight: 700;
 }
 
 tr:last-child td {
   border-bottom: none;
 }
 
-table {
-  width: 100%;
-    margin: 15px 0;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
-}
-
-.material-symbols-rounded,
 .sanatan-symbol {
-    font-size: 24px;
+  font-size: 24px;
 }
 
-/* Ask prompt */
 .del {
-    border: none;
-    cursor: pointer;
-    padding: 12px 24px;
-    background: linear-gradient(135deg, #007bff, #0056b3);
-    color: white;
-    font-weight: 500;
-    text-align: center;
-    text-decoration: none;
-    border-radius: 30px;
-    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.3);
-    transition: all 0.3s ease;
-}
-
-.del:hover {
-    background: linear-gradient(135deg, #0069d9, #004494);
-    transform: translateY(-2px);
-    box-shadow: 0 6px 15px rgba(0, 123, 255, 0.4);
+  padding: 11px 22px;
+  border: none;
+  border-radius: 999px;
+  background: var(--grad);
+  color: #fff;
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .fullscreen {
-    width: 100vw !important;
-    height: 100svh !important;
-    align-items: center;
-    background: rgba(0, 0, 0, 0.75);
-    backdrop-filter: blur(5px);
-    z-index: 5;
-    top: 0;
-    left: 0;
-    position: fixed;
-    display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 5;
+  display: none;
+  align-items: center;
+  width: 100vw !important;
+  height: 100svh !important;
+  background: rgba(10, 6, 3, 0.6);
+  backdrop-filter: blur(6px);
 }
+
 .fullscreen.block {
-    display: block;
-}
-
-.scroll-button {
-    appearance: button;
-    position: fixed;
-    z-index: 4 !important;
-    bottom: 80px;
-    right: 40px;
-    transform: translateX(50%);
-    background: var(--secondary-color);
-    width: 32px;
-    height: 32px;
-    animation: scrollBtn 1s ease;
-    align-items: center;
-    justify-content: center;
-    border-radius: 50%;
-    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.2);
-    transition: all 0.3s ease;
-}
-
-.scroll-button:hover {
-  background: var(--secondary-hover-color);
+  display: block;
 }
 
 button,
 [type="button"],
-.material-symbols-rounded,
 .pointer {
-    cursor: pointer;
+  cursor: pointer;
 }
 
-/* Badge custom component */
-badge {
-    padding: 2px 10px;
-    background: #2ecc7180;
-    border-radius: 20px;
-}
-
-badge[type="error"] {
-    background: #e74c3c80;
-}
-
-badge[type="neutral"] {
-    background: #2e8bfd70;
-}
-
-/* Improve focus styles for accessibility */
 :not(textarea, input):focus-visible {
-    outline: 3px solid #2e8afd;
-    outline-offset: 2px;
-}
-
-
-/* Pulse Effect for Bot Avatar */
-img[alt="Sanatan Logo"] {
-    filter: drop-shadow(0 0 5px var(--glow-color));
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
 }
 
 lord-icon {
-    --lord-icon-primary: var(--text-color) !important;
-    --lord-icon-secondary: var(--text-color) !important;
+  --lord-icon-primary: var(--text-color) !important;
+  --lord-icon-secondary: var(--text-color) !important;
 }
 
+a:not(.not) {
+  color: var(--accent);
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 35%, transparent);
+  text-underline-offset: 3px;
+}
 
-/* Geeta Block Styles */
+a:not(.not):hover {
+  text-decoration-color: currentColor;
+}
+
+badge {
+  padding: 2px 10px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  color: var(--success-color);
+  font-size: 0.8em;
+}
+
+badge[type="error"] {
+  color: var(--error-color);
+}
+
+badge[type="neutral"] {
+  color: var(--accent);
+}
+
+/* The shloka card, as the Android app draws it. */
 .gita {
-    background: linear-gradient(135deg, rgba(255, 153, 51, 0.15), rgba(0, 0, 0, 0.2));
-    border: 1px solid rgba(255, 153, 51, 0.3);
-    border-left: 4px solid #ff9933;
-    border-radius: 12px;
-    padding: 25px;
-    margin: 25px 0;
-    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.2);
-    position: relative;
-    backdrop-filter: blur(5px);
-    overflow: hidden;
-    width: fit-content;
-}
-
-.gita .share-shloka {
-    display: flex;
-    margin-left: auto;
-    position: relative;
-    z-index: 1;
+  margin: 16px 0;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: linear-gradient(color-mix(in srgb, var(--accent) 8%, var(--surface)), var(--surface));
+  text-align: center;
 }
 
 .gita::before {
-    content: '🕉';
-    position: absolute;
-    right: -10px;
-    top: -20px;
-    font-size: 150px;
-    opacity: 0.05;
-    color: #ff9933;
-    pointer-events: none;
-    z-index: 0;
-    font-family: 'Poppins', Georgia, 'Times New Roman', Times, serif;
+  content: "ॐ";
+  display: block;
+  color: var(--accent);
+  font-size: 2.2rem;
+  line-height: 1.3;
 }
 
 .gita h1 {
-    color: #ff9933;
-    font-size: 1.6rem;
-    margin-bottom: 20px;
-    text-align: center;
-    font-weight: 600;
-    letter-spacing: 1px;
-    text-transform: uppercase;
-    position: relative;
-    z-index: 1;
-    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.3);
-    border-bottom: 1px solid rgba(255, 153, 51, 0.2);
-    padding-bottom: 15px;
+  margin: 4px 0 12px;
+  color: var(--accent);
+  font-family: var(--font-display);
+  font-size: 1.15rem;
 }
 
 .gita h2,
 .gita meaning {
-    color: var(--text-color);
-    margin: 12px 0;
-    line-height: 1.8;
-    position: relative;
-    z-index: 1;
-    display: block;
-    white-space: pre-line;
+  display: block;
+  white-space: pre-line;
 }
 
 .gita h2 {
-    font-size: 1.3rem;
-    font-weight: 500;
+  margin: 0;
+  font-family: var(--font-deva-serif), serif;
+  font-size: 1.3rem;
+  font-weight: 400;
+  line-height: 1.8;
 }
 
 .gita meaning {
-    font-size: 1rem;
-    font-weight: 500;
-    opacity: 0.9;
-    margin-left: 10px;
-    border-left: 2px solid rgba(255, 153, 51, 0.3);
-    padding-left: 15px;
+  margin-top: 14px;
+  color: var(--muted-ink);
+  line-height: 1.7;
+}
+
+.gita .share-shloka {
+  display: flex;
+  margin: 8px auto 0;
 }
 
 .gita:not(:has(h1, h2)) .share-shloka {
-    display: none;
+  display: none;
 }
 
 .canvas {
-    background: var(--secondary-color);
-    padding: 10px;
-    border-radius: 5px;
+  margin: 14px 0;
+  padding: 16px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
 }
 
 .timeline {
-  list-style: none;
   position: relative;
   max-width: fit-content;
   margin: 0 auto;
   padding: 0 0 0 30px;
+  list-style: none;
 }
 
 .timeline-block {
-  align-items: center;
-  padding-block: 1.5rem;
+  position: relative;
   margin-top: 10px;
-  padding: clamp(1.1rem, 2.4vw, 1.7rem);
-  border-radius: 1.25rem;
-  border: 1px solid #777;
-  background: #7775;
-  backdrop-filter: blur(10px);
+  padding: 14px 18px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: var(--surface);
 }
 
 .timeline-block::before {
-    content: "";
-    position: absolute;
+  content: "";
+  position: absolute;
   top: 0;
   bottom: 0;
   left: -22px;
   width: 2px;
   height: calc(100% + 12px);
   margin: 0;
-  background: var(--text-color);
+  background: var(--line);
 }
+
 .timeline-block:last-of-type::before {
-    top: calc(-50% - 12px);
+  top: calc(-50% - 12px);
 }
+
 .timeline-block:first-of-type::before {
-    top: 50%;
+  top: 50%;
 }
+
 /* A single event has nothing to be joined to. */
 .timeline-block:only-of-type::before {
-    display: none;
+  display: none;
 }
 
 .timeline-block time {
   display: block;
+  margin-bottom: 4px;
+  color: var(--accent);
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
 }
 
 .timeline-block h2 {
-  margin: 0 0 0.6rem;
-  font-family: var(--font-display);
+  margin: 0 0 4px;
+  font-size: 1.05rem;
   font-weight: 700;
-  font-size: clamp(1.4rem, 2.6vw, 2.1rem);
-  letter-spacing: -0.03em;
-  line-height: 1.05;
+  line-height: 1.4;
 }
 
 .timeline-block p {
   margin: 0;
-  font-family: var(--font-serif);
-  font-size: clamp(1.05rem, 0.95rem + 0.5vw, 1.3rem);
-  line-height: 1.35;
-  color: color-mix(in srgb, var(--text-color) 70%, #777 30%);
-}
-
-meter {
-  width: 250px;
-  height: 20px;
-  -webkit-appearance: none;
-  appearance: none;
-  background: var(--secondary-hover-color);
-  border-radius: 5px;
-  overflow: hidden;
-}
-
-/* --- WebKit (Chrome, Safari, Edge) --- */
-meter::-webkit-meter-bar {
-  background: color-mix(in srgb, var(--secondary-hover-color) 50%, var(--text-color) 50%);
-  border-radius: 5px;
-  padding: 2px;
-  border: none;
-}
-
-/* Optimal state (Green) */
-meter::-webkit-meter-optimum-value {
-  background: #22c55e;
-  border-radius: 8px;
-}
-
-/* Suboptimal state (Yellow/Orange) */
-meter::-webkit-meter-suboptimum-value {
-  background: #f59e0b;
-  border-radius: 8px;
-}
-
-/* Even less optimal state (Red) */
-meter::-webkit-meter-even-less-good-value {
-  background: #ef4444;
-  border-radius: 8px;
-}
-
-/* --- Firefox --- */
-meter::-moz-meter-bar {
-  border-radius: 8px;
-}
-
-meter:-moz-meter-optimum::-moz-meter-bar {
-  background: #22c55e;
-}
-
-meter:-moz-meter-sub-optimum::-moz-meter-bar {
-  background: #f59e0b;
-}
-
-meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
-  background: #ef4444;
-}
-
-time {
-  display: flex;
-  align-items: center;
-  gap: 0.7rem;
-  margin-bottom: 0.7rem;
-  font-size: 0.68rem;
-  letter-spacing: 0.26em;
-  text-transform: uppercase;
-  color: color-mix(in srgb, var(--text-color) 50%, #777 50%);
+  color: var(--muted-ink);
 }
 
 .tl-node {
   position: absolute;
   top: 50%;
-  left: -10px;
+  left: -21px;
   z-index: 2;
-  width: 24px;
-  height: 24px;
-  margin: -12px 0 0 -23px;
-  border-radius: 50%;
-  border: 2px solid var(--text-color);
-  display: grid;
-  place-items: center;
+  width: 10px;
+  height: 10px;
+  margin-top: -5px;
+  margin-left: -6px;
+  border-radius: 999px;
+  background: var(--accent);
 }
 
-.tl-node i {
-  width: 8px;
-  height: 8px;
-  border-radius: 50%;
-  background: var(--text-color);
-  transition: transform 0.5s;
+meter {
+  width: min(320px, 100%);
+  height: 10px;
+  overflow: hidden;
+  border-radius: 999px;
+  appearance: none;
+  background: var(--surface-3);
+}
+
+meter::-webkit-meter-bar {
+  border: none;
+  border-radius: 999px;
+  background: var(--surface-3);
+}
+
+meter::-webkit-meter-optimum-value {
+  background: var(--success-color);
+}
+
+meter::-webkit-meter-suboptimum-value {
+  background: var(--warning-color);
+}
+
+meter::-webkit-meter-even-less-good-value {
+  background: var(--error-color);
+}
+
+meter:-moz-meter-optimum::-moz-meter-bar {
+  background: var(--success-color);
+}
+
+meter:-moz-meter-sub-optimum::-moz-meter-bar {
+  background: var(--warning-color);
+}
+
+meter:-moz-meter-sub-sub-optimum::-moz-meter-bar {
+  background: var(--error-color);
 }
 
 .message-text button.chat-btn {
-    background: var(--secondary-hover-color);
-    color: var(--text-color);
-    box-shadow: none;
-    border: 0;
-    border-radius: 20px;
-    padding: 5px 20px;
-    margin: 10px;
+  margin: 4px 6px 4px 0;
+  padding: 7px 16px;
+  border: 1px solid color-mix(in srgb, var(--accent) 55%, transparent);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+  text-align: left;
+}
+
+.message-text button.chat-btn:hover {
+  background: color-mix(in srgb, var(--accent) 12%, transparent);
 }
 
 .message-text button.chat-btn:disabled {
-    opacity: 0.5;
-    cursor: default;
-}
-
-.hide {
-    animation: opacity .1s linear;
+  opacity: 0.5;
+  cursor: default;
 }
 
 .space-between {
-    justify-content: space-between;
+  justify-content: space-between;
 }
 
 .skeleton {
-    padding: 8px;
-    background-image: linear-gradient(to right, #7775, #fff5, #7775);
-    background-size: 200% 100%;
-    background-position: 100%;
-    border-radius: 10px;
-    margin: 10px;
-    animation: skeleton 5s linear infinite;
+  margin: 10px;
+  padding: 8px;
+  border-radius: 10px;
+  background-image: linear-gradient(to right, var(--surface-2), var(--surface-3), var(--surface-2));
+  background-size: 200% 100%;
+  animation: skeleton 5s linear infinite;
 }
 
 .user-message .skeleton {
-    margin: 0 10px 10px 10px;
+  margin: 0 10px 10px;
+}
+
+.error-content h3 {
+  color: var(--error-color);
+}
+
+@keyframes skeleton {
+  from {
+    background-position: 200% 0;
+  }
+  to {
+    background-position: 0 0;
+  }
 }

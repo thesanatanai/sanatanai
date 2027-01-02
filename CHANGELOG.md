@@ -1,3 +1,9 @@
+# 4.0.0
+- **Redesigned from scratch**, minimal, in the Android app's warm palette (saffron to sindoor gradients, dark and ivory light): landing page, chat, menus, dialogs, sign-in, terms, privacy, account deletion, error, 404, loading and offline pages. Animated icons are unchanged.
+- The particle background is replaced by a still glow. Fonts are Manrope and Noto Devanagari, served by the site; Poppins is removed.
+- Fix: narrow replies no longer shrink code blocks and tables, and wide diagrams stay inside the reply.
+- Fix: the fallback profile picture now loads on chat addresses.
+
 # 3.1.0
 - `<gita>` and `<timeline>` are now plain HTML elements (`<h1>`, `<h2>`, `<meaning>`, `<event>`, `<time>`, `<p>`) instead of bracket groups and JSON. Replies saved in the old format show as plain text inside the card. Needs the matching `sanatanai-api`; deploy this first.
 - Fix: tapping a follow-up button while a reply is being written no longer breaks both replies and hides Stop; the buttons are disabled until it ends. A follow-up no longer sends the attached files or clears the typed draft.

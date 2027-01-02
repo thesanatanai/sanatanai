@@ -85,7 +85,7 @@ export default function ChatDemo({
       ref={root}
       role="group"
       aria-label={label}
-      className="overflow-hidden rounded-3xl border border-ivory/15 bg-dusk/80 shadow-[0_30px_120px_-30px_rgba(143,95,208,0.45)]"
+      className="overflow-hidden rounded-3xl border border-ivory/10 bg-linear-to-b from-dusk to-night shadow-[0_30px_100px_-40px_rgba(194,97,10,0.45)]"
     >
       <div className="flex items-center justify-between gap-3 border-b border-ivory/10 px-5 py-3">
         <div className="flex items-center gap-3">
@@ -126,7 +126,7 @@ export default function ChatDemo({
 
       <div className="space-y-5 px-5 py-6 md:px-7" key={shown} lang={shown}>
         <div className="flex justify-end">
-          <p className="max-w-[85%] rounded-2xl rounded-br-md bg-lotus/35 px-4 py-3">
+          <p className="max-w-[85%] rounded-2xl rounded-br-md bg-linear-to-br from-lotus to-water px-4 py-3 text-white">
             {t.question}
           </p>
         </div>
@@ -135,7 +135,7 @@ export default function ChatDemo({
           <p className="stream text-ivory/90">{t.answer}</p>
           <blockquote
             lang="sa"
-            className="mt-4 rounded-2xl border-l-2 border-ember bg-night/60 px-5 py-4"
+            className="mt-4 rounded-2xl border border-ember/25 bg-ember/6 px-5 py-4 text-center"
           >
             <p className="stream font-display text-xl leading-relaxed md:text-2xl">
               कर्मण्येवाधिकारस्ते मा फलेषु कदाचन।

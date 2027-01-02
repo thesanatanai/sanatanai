@@ -51,7 +51,7 @@ export default function Auth(props: Record<string, Function>) {
       <h1 className="welcome-title animated-gradient-text">
         <Language need="welcomeSeeker" />
       </h1>
-      <h2 className="welcome-subtext font-display text-center">
+      <h2 className="welcome-subtext">
         <Language need="loginJourney" />
       </h2>
 
@@ -59,16 +59,16 @@ export default function Auth(props: Record<string, Function>) {
         <>
           <Google setStep={props.setStep} setIsLoading={setIsLoading} />
           <span className="center-flex gap-2">
-            <span className="w-25 bg-[#777] h-px flex"></span>
+            <span className="w-25 bg-(--line) h-px flex"></span>
             <span>or</span>
-            <span className="w-25 bg-[#777] h-px flex"></span>
+            <span className="w-25 bg-(--line) h-px flex"></span>
           </span>
         </>
       )}
       <Email setStep={props.setStep} setIsLoading={setIsLoading} />
       {isLoading && (
         <div className="w-full h-full absolute z-50 backdrop-blur-[1px] center-flex">
-          <div className="w-10 h-10 border-4 border-t-blue-400! animate-spin rounded-[50%] shadow-2xl ring-8 ring-black" />
+          <div className="w-10 h-10 border-4 border-t-(--accent)! animate-spin rounded-[50%]" />
         </div>
       )}
     </>

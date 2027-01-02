@@ -12,25 +12,25 @@ gsap.registerPlugin(useGSAP, ScrollTrigger);
 export default function Features({ t }: Readonly<{ t: Content["features"] }>) {
   const root = useRef<HTMLElement>(null);
   return (
-    <section ref={root} id="features" aria-labelledby="features-title" className="relative px-5 py-28 md:px-8 md:py-40">
+    <section ref={root} id="features" aria-labelledby="features-title" className="relative px-5 py-24 md:px-8 md:py-32">
       <div className="mx-auto grid max-w-6xl gap-14 lg:grid-cols-[5fr_7fr] lg:gap-24">
         <div className="lg:sticky lg:top-32 lg:self-start">
-          <h2 id="features-title" data-split className="text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.05]">
+          <h2 id="features-title" data-split className="text-[clamp(2rem,4vw,3.25rem)] leading-[1.1]">
             {t.title}
           </h2>
           <p className="mt-6 max-w-[44ch] text-lg text-ivory/75">{t.body}</p>
         </div>
 
-        <div className="space-y-6 md:space-y-8">
+        <div className="border-b border-ivory/10">
           {t.items.map((f) => (
             <article
               key={f.id}
-              className="feature spot items-center grid grid-cols-[3.5rem_1fr] gap-6 rounded-3xl border border-ivory/10 bg-dusk/40 p-6 md:grid-cols-[4.5rem_1fr] md:gap-8 md:p-8"
+              className="feature spot items-center grid grid-cols-[3.5rem_1fr] gap-6 border-t border-ivory/10 px-2 py-8 md:gap-8"
             >
-              <Icon src={f.id} target="parent" className="size-14 md:size-18" />
+              <Icon src={f.id} target="parent" className="size-14" />
               <div>
-                <h3 className="text-3xl md:text-4xl">{f.title}</h3>
-                <p className="mt-3 max-w-[52ch] text-lg text-ivory/75">{f.body}</p>
+                <h3 className="text-2xl md:text-3xl">{f.title}</h3>
+                <p className="mt-2 max-w-[52ch] text-ivory/75">{f.body}</p>
               </div>
             </article>
           ))}

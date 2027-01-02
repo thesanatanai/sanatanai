@@ -98,7 +98,7 @@ function paintTheme(newTheme: theme) {
   const meta = document.querySelector(`meta[name="theme-color"]`) as HTMLMetaElement | null;
   if (!meta) return;
   document.body?.classList[newTheme === "light" ? "add" : "remove"]("light_mode");
-  meta.content = newTheme === "light" ? "#ffffff" : "#000000";
+  meta.content = newTheme === "light" ? "#fffbf5" : "#0f0b08";
 }
 
 let systemQuery: MediaQueryList | undefined;

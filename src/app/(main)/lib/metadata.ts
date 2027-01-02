@@ -3,7 +3,7 @@ import { getContent } from "./content";
 import { otherLang, paths, type Lang } from "./constants";
 
 export const viewportConfig: Viewport = {
-  themeColor: "#0d0b1e",
+  themeColor: "#0f0b08",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,

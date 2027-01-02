@@ -15,7 +15,6 @@ import { fakeApi, json } from "../helpers/api";
 const mocks = vi.hoisted(() => ({ stream: vi.fn() }));
 vi.mock("@/utils/message", () => ({ default: mocks.stream, stopMessage: vi.fn() }));
 vi.mock("@/components/Lordicon", () => ({ default: () => null, Icon: () => null }));
-vi.mock("@/components/Particles", () => ({ ParticleBackground: () => null }));
 vi.mock("@/components/Memory", () => ({ default: () => <p>memory panel</p> }));
 
 const chat = (id: string, title: string, timestamp = Date.now()) => ({ id, title, timestamp, index: 1 });

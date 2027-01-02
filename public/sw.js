@@ -1,4 +1,4 @@
-const STATIC_CACHE = "sanatanai";
+const STATIC_CACHE = "sanatanai-4";
 const OFFLINE_URLs = ["/offline.html", "/manifest.webmanifest", "/favicon.ico"];
 const offlineFallbackResponse = () =>
   caches.open(STATIC_CACHE).then((cache) => cache.match(OFFLINE_URLs[0]));

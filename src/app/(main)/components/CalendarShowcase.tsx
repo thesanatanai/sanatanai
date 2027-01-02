@@ -92,13 +92,13 @@ export default function CalendarShowcase({ t, url, externalLabel }: Readonly<Cal
           <Icon src="calendar" size={44} />
           <h3 className="text-3xl md:text-4xl">{t.name}</h3>
         </div>
-        <p className="mt-6 font-display text-2xl text-ember md:text-3xl">{t.title}</p>
+        <p className="mt-6 text-dawn font-display text-2xl md:text-3xl">{t.title}</p>
         <p className="mt-5 max-w-[54ch] text-lg text-ivory/80">{t.body}</p>
 
         <ul className="mt-8 space-y-3 text-ivory/85">
           {t.points.map((point) => (
             <li key={point} className="flex gap-3">
-              <span aria-hidden="true" className="mt-[0.7em] size-2 shrink-0 rotate-45 bg-ember" />
+              <span aria-hidden="true" className="mt-[0.7em] size-1.5 shrink-0 rounded-full bg-ember" />
               <span className="max-w-[52ch]">{point}</span>
             </li>
           ))}
@@ -118,7 +118,7 @@ export default function CalendarShowcase({ t, url, externalLabel }: Readonly<Cal
             <div ref={tilt} className="relative aspect-video" style={{ transformStyle: "preserve-3d" }}>
               <div
                 aria-hidden="true"
-                className="absolute inset-[-10%] rounded-[3rem] bg-[radial-gradient(closest-side,rgba(245,154,60,0.32),rgba(196,80,143,0.14)_60%,transparent)] blur-2xl"
+                className="absolute inset-[-10%] rounded-[3rem] bg-[radial-gradient(closest-side,rgba(194,97,10,0.3),rgba(138,59,36,0.14)_60%,transparent)] blur-2xl"
                 style={{ transform: "translateZ(-380px)" }}
               />
               {t.tabs.map((tab, i) => (
@@ -163,7 +163,7 @@ export default function CalendarShowcase({ t, url, externalLabel }: Readonly<Cal
               aria-pressed={i === active}
               onClick={() => setActive(i)}
               className={`rounded-full border px-5 py-2 text-sm transition-colors ${
-                i === active ? "border-ember bg-ember text-night" : "border-ivory/25 text-ivory/80 hover:border-ember hover:text-ember"
+                i === active ? "border-transparent bg-linear-to-br from-lotus to-water text-white" : "border-ivory/25 text-ivory/80 hover:border-ember hover:text-ember"
               }`}
             >
               {tab.label}

@@ -57,9 +57,9 @@ export default function Cta({ t, externalLabel }: Readonly<{ t: Content["cta"]; 
   );
 
   return (
-    <section ref={root} id="start" aria-labelledby="cta-title" className="relative px-5 py-32 text-center md:px-8 md:py-48">
+    <section ref={root} id="start" aria-labelledby="cta-title" className="relative px-5 py-28 text-center md:px-8 md:py-40">
       <div className="mx-auto max-w-4xl">
-        <h2 id="cta-title" data-split className="text-[clamp(2.75rem,8vw,7rem)] leading-none">
+        <h2 id="cta-title" data-split className="text-[clamp(2.5rem,6vw,4.75rem)] leading-[1.08]">
           {t.title}
         </h2>
         <p className="mx-auto mt-6 max-w-[46ch] text-lg text-ivory/80 md:text-xl">{t.body}</p>

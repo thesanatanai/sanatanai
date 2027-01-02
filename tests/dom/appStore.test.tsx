@@ -94,7 +94,7 @@ describe("app store: theme", () => {
     localStorage.setItem("theme", "light");
     start();
     expect(document.body.classList.contains("light_mode")).toBe(true);
-    expect(document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content).toBe("#ffffff");
+    expect(document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content).toBe("#fffbf5");
   });
 
   it("styles the page and the browser's theme colour for the dark theme", () => {
@@ -102,7 +102,7 @@ describe("app store: theme", () => {
     document.body.classList.add("light_mode");
     start();
     expect(document.body.classList.contains("light_mode")).toBe(false);
-    expect(document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content).toBe("#000000");
+    expect(document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')!.content).toBe("#0f0b08");
   });
 
   it("switches and saves the theme when the user picks one", () => {

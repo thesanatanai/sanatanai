@@ -35,6 +35,10 @@ const MenuBar = () => {
       </button>
       {/*eslint-disable-next-line react-hooks/refs*/}
       <div ref={menuRef.set} className="menuBar makeSmall">
+        <div className="menu-brand font-display">
+          <Image src="/192x192.png" alt="" width={28} height={28} />
+          Sanatan AI
+        </div>
         <div className="chat-i center-flex actions col">
           <div id="chat-list" className="chat-list col">
             {chatSections}
@@ -50,7 +54,7 @@ const MenuBar = () => {
               width={50}
               height={50}
               unoptimized
-              src={src || "user.png"}
+              src={src || "/user.png"}
               alt="User's Profile"
               className="profile-img w-11.25 h-11.25"
             />
@@ -142,7 +146,7 @@ function chatList(
       <Fragment key={group}>
         {Chats?.length ? (
           <>
-            <div className="pt-2.5 pb-2.5 pl-3.75 mt-2.5 text-[0.8rem] pr-3.75 text-(--subheading-color) font-semibold uppercase chat-group-header">
+            <div className="chat-group-header">
               <Language need={groupName} />
             </div>
             {Chats}

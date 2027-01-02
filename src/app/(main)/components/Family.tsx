@@ -15,9 +15,9 @@ export default function Family({
   externalLabel: string;
 }>) {
   return (
-    <section id="calendar" aria-labelledby="family-title" className="relative px-5 py-28 md:px-8 md:py-40">
+    <section id="calendar" aria-labelledby="family-title" className="relative px-5 py-24 md:px-8 md:py-32">
       <div className="mx-auto max-w-6xl">
-        <h2 id="family-title" data-split className="text-[clamp(2.25rem,5vw,4.25rem)] leading-[1.05]">
+        <h2 id="family-title" data-split className="text-[clamp(2rem,4vw,3.25rem)] leading-[1.1]">
           {t.title}
         </h2>
         <p className="mt-6 max-w-[48ch] text-lg text-ivory/75">{t.body}</p>

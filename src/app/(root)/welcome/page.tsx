@@ -1,7 +1,6 @@
 "use client";
 
 import WelcomeStep from "./WelcomeStep";
-import { ParticleBackground } from "@/components/Particles";
 import "@/css/onboarding.css";
 import { useEffect, useState } from "react";
 import { signOut } from "@/utils/api";
@@ -23,10 +22,9 @@ const Welcome = () => {
     }, []);
 
     return (
-        <div className="welcome col animated-gradient center-flex">
-            <div className="welcome-content glass-dark font-display">
+        <div className="welcome dawn col">
+            <div className="welcome-content">
                 <WelcomeStep step={step} setStep={setStep} />
-                <ParticleBackground />
             </div>
         </div>
     );
