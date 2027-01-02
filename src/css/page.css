@@ -392,6 +392,15 @@
   color: var(--error-color);
 }
 
+/* The icon of a non-image attachment is a label, not the remove button. */
+.file-preview-mini .file.other .sanatan-symbol.center-flex {
+  padding: 0;
+  font-size: 20px;
+  color: inherit;
+  cursor: default;
+  opacity: 1;
+}
+
 .scroll-button {
   position: fixed;
   right: 20px;

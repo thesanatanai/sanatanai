@@ -57,13 +57,8 @@
 /* Names the components already use. */
 :root,
 .light_mode {
-  --primary-color: var(--bg);
   --text-color: var(--ink);
-  --secondary-color: var(--surface-2);
-  --secondary-hover-color: var(--surface-3);
-  --subheading-color: var(--muted-ink);
   --glass-bg: var(--surface);
-  --most-dark-color: var(--surface);
   --selection-background: color-mix(in srgb, var(--accent) 30%, transparent);
 }
 

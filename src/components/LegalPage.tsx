@@ -112,7 +112,6 @@ export default function LegalPage({
                     <li
                       className="item"
                       key={typeof item == "string" ? item : itemIndex}
-                      style={{ "--item-index": itemIndex } as CSSProperties}
                     >
                       <span className="marker" aria-hidden="true" />
                       <span>{item}</span>

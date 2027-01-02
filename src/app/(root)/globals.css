@@ -55,10 +55,6 @@ lord-icon {
   letter-spacing: 0.01em;
 }
 
-.font-poppins {
-  font-family: var(--font-ui);
-}
-
 ::-webkit-scrollbar {
   width: 8px;
   height: 8px;
